@@ -68,11 +68,12 @@ def plot_trees(report, output=OUTPUT):
     assert all(digest(Path(path)) == checksum for path, checksum in sources.items())
     output.mkdir(exist_ok=True)
     backup = output / "before-side-by-side"
-    for name in ["learned-sequencing-trees.pdf", "learned-sequencing-trees.png", "tree-figure-nodes.csv", "figure-validation.json"]:
-        source = output / name
-        if source.exists() and not (backup / name).exists():
-            backup.mkdir(exist_ok=True)
-            shutil.copy2(source, backup / name)
+    if output == OUTPUT:
+        for name in ["learned-sequencing-trees.pdf", "learned-sequencing-trees.png", "tree-figure-nodes.csv", "figure-validation.json"]:
+            source = output / name
+            if source.exists() and not (backup / name).exists():
+                backup.mkdir(exist_ok=True)
+                shutil.copy2(source, backup / name)
 
     roots, spans, depths = [], [], []
     for entry in sequencing:
@@ -156,11 +157,13 @@ def plot_trees(report, output=OUTPUT):
         axis.set_ylim(-depth - .75, .85)
         axis.set_aspect("equal", adjustable="box")
         axis.axis("off")
-    legend = [Line2D([0], [0], color=PALETTE["A"][0], linewidth=2, label=r"A: $100\,\mathrm{NOR}\,w_2-\mathrm{SL}$  (S1, S3)"),
-              Line2D([0], [0], color=PALETTE["B"][0], linewidth=2, label=r"B: $\mathrm{W}+100w_2$  (S3, S5)"),
-              Line2D([0], [0], color=INK, linewidth=2, label="U1 / U3 / U5: task-specific modules"),
-              Line2D([0], [0], marker="s", color=INK, markerfacecolor=PREFERENCE_FILLS["Pone"], linewidth=0, label=r"$w_1$: objective 1"),
-              Line2D([0], [0], marker="s", color=INK, markerfacecolor=PREFERENCE_FILLS["Ptwo"], linewidth=0, label=r"$w_2$: objective 2")]
+    legend_labels = report.get("ModuleLegend", {
+        "A": r"A: $100\,\mathrm{NOR}\,w_2-\mathrm{SL}$  (S1, S3)",
+        "B": r"B: $\mathrm{W}+100w_2$  (S3, S5)", "U": "U1 / U3 / U5: task-specific modules"})
+    legend = [Line2D([0], [0], color=PALETTE[style][0], linewidth=2, label=label)
+              for style, label in legend_labels.items()]
+    legend.extend([Line2D([0], [0], marker="s", color=INK, markerfacecolor=PREFERENCE_FILLS["Pone"], linewidth=0, label=r"$w_1$: objective 1"),
+                   Line2D([0], [0], marker="s", color=INK, markerfacecolor=PREFERENCE_FILLS["Ptwo"], linewidth=0, label=r"$w_2$: objective 2")])
     figure.legend(handles=legend, loc="lower center", bbox_to_anchor=(.5, .012), ncol=2, frameon=False, fontsize=11,
                   handlelength=2, columnspacing=2, labelspacing=.65)
     figure.canvas.draw()
@@ -168,8 +171,10 @@ def plot_trees(report, output=OUTPUT):
     for index, (scenario, path, patch, label) in enumerate(patches):
         box = patch.get_window_extent(renderer)
         extent = label.get_window_extent(renderer)
-        factor = min(1., .94 * box.width / extent.width, .94 * box.height / extent.height)
-        if factor < 1:
+        for _ in range(8):
+            factor = min(1., .94 * box.width / extent.width, .94 * box.height / extent.height)
+            if factor == 1:
+                break
             label.set_fontsize(label.get_fontsize() * factor)
             extent = label.get_window_extent(renderer)
         assert box.contains(*extent.get_points()[0]) and box.contains(*extent.get_points()[1]), (scenario, path, "text overflow")
@@ -192,12 +197,16 @@ def plot_trees(report, output=OUTPUT):
                 found = True
                 break
         assert found, (scenario, path, "module badge placement")
-    assert len(plotted) == 139 and sum(entry["Preference"] for entry in plotted) == 14
+    counts = [entry["Nodes"] for entry in sequencing]
+    preferences = sum(entry["Preference"] for entry in plotted)
+    assert len(plotted) == sum(counts)
+    if "ModuleLegend" not in report:
+        assert counts == [37, 31, 71] and preferences == 14
     for suffix, options in [("pdf", {}), ("png", {"dpi": 240})]:
         figure.savefig(output / f"learned-sequencing-trees.{suffix}", bbox_inches="tight", pad_inches=.08, **options)
     plt.close(figure)
     pd.DataFrame(plotted).to_csv(output / "tree-figure-nodes.csv", index=False)
-    validation = {"Nodes": 139, "Edges": 136, "PreferenceLeaves": 14, "OriginalTreeNodeCounts": [37, 31, 71],
+    validation = {"Nodes": sum(counts), "Edges": sum(counts) - len(counts), "PreferenceLeaves": preferences, "OriginalTreeNodeCounts": counts,
                   "NodeLabelCollisions": 0, "ModuleBadgeCollisions": 0, "CompleteOrderedTrees": True,
                   "PanelRows": 2, "TopRowScenarios": [1, 3], "BottomRowScenario": 5,
                   "PreferenceDisplayLabels": ["w_1", "w_2"], "PreferenceTerminalScale": 100,
@@ -207,7 +216,8 @@ def plot_trees(report, output=OUTPUT):
                   "Renderer": "Python matplotlib:circle operators,rounded terminal boxes,orthogonal edges",
                   "PDFSHA256": digest(output / "learned-sequencing-trees.pdf"), "PNGSHA256": digest(output / "learned-sequencing-trees.png")}
     (output / "figure-validation.json").write_text(json.dumps(validation, indent=2), encoding="utf-8")
-    print("PASS:139original nodes/136edges/14preference leaves;ordered compact tree layout;no label/badge collisions;PDF/PNG generated.")
+    print(f"PASS: {sum(counts)} nodes, {sum(counts) - len(counts)} edges, {preferences} preference leaves; "
+          "ordered compact layout; no node-label or module-badge collisions.")
     return validation
 
 

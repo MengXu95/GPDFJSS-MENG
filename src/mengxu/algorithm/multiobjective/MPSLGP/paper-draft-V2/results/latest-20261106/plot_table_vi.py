@@ -23,13 +23,13 @@ def digest(path):
 
 
 def plot_comparison(root=ROOT, methods=METHODS, expected_means=38, expected_runs=1140,
-                    stem="table-vi-quality", protected_names=PROTECTED):
+                    stem="table-vi-quality", protected_names=PROTECTED, generation=49, focal_method="Full"):
     protected = {name: digest(root / name) for name in protected_names}
     means = pd.read_csv(root / "mean-std.csv", float_precision="round_trip")
     runs = pd.read_csv(root / "per-run.csv", float_precision="round_trip")
     assert len(means) == expected_means and len(runs) == expected_runs
-    assert set(runs.Method) == {method for method, _, _, _ in methods} and set(runs.ActualGeneration) == {49}
-    targets = means[means.Method == "Full"].assign(Order=lambda frame: frame.Group.map(GROUPS.index)).sort_values(["Order", "Task"])
+    assert set(runs.Method) == {method for method, _, _, _ in methods} and set(runs.ActualGeneration) == {generation}
+    targets = means[means.Method == focal_method].assign(Order=lambda frame: frame.Group.map(GROUPS.index)).sort_values(["Order", "Task"])
     assert len(targets) == 18
     plt.rcParams.update({
         "font.family": "serif", "font.serif": ["Times New Roman", "DejaVu Serif"],
@@ -51,7 +51,7 @@ def plot_comparison(root=ROOT, methods=METHODS, expected_means=38, expected_runs
             for entry in targets.itertuples():
                 selected = means[(means.Method == method) & (means.Scenario == entry.Scenario)]
                 samples = runs[(runs.Method == method) & (runs.Scenario == entry.Scenario)]
-                if method == "Full" or set(selected.Group) != {"Independent"}:
+                if method == focal_method or set(selected.Group) != {"Independent"}:
                     selected = selected[(selected.Group == entry.Group) & (selected.Task == entry.Task)]
                     samples = samples[(samples.Group == entry.Group) & (samples.Task == entry.Task)]
                 assert len(selected) == 1 and len(samples) == 30 and set(samples.Seed) == set(range(30))

@@ -43,7 +43,7 @@ def generational_distance(points, reference):
     normalized = (points - reference["Minimum"]) / (np.asarray(reference["Maximum"]) - reference["Minimum"])
     return float(cKDTree(np.asarray(reference["Front"])).query(normalized)[0].mean())
 
-def plot_attainment(records, helpers):
+def plot_attainment(records, helpers, output=ROOT, method="Full"):
     helpers["plt"].rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "DejaVu Serif"],
                                     "font.size": 15, "axes.labelsize": 15, "axes.titlesize": 16,
                                     "text.color": "black", "axes.labelcolor": "black", "axes.edgecolor": "black",
@@ -53,10 +53,11 @@ def plot_attainment(records, helpers):
     for scenario, axis in zip((1, 5), axes):
         fronts = {}
         for group in ("R4", "H3"):
-            inputs = sorted([entry for entry in records if entry["Method"] == "Full" and entry["Group"] == group
+            inputs = sorted([entry for entry in records if entry["Method"] == method and entry["Group"] == group
                              and entry["Scenario"] == scenario], key=lambda entry: entry["Seed"])
             assert len(inputs) == 30
-            fronts[group] = [helpers["nondominated"](pd.read_csv(entry["Source"])[["TestFitness0", "TestFitness1"]].to_numpy()) for entry in inputs]
+            fronts[group] = [helpers["nondominated"](entry["Points"] if method != "Full" else
+                             pd.read_csv(entry["Source"])[["TestFitness0", "TestFitness1"]].to_numpy()) for entry in inputs]
         thresholds = np.unique(np.concatenate([front[:, 0] for group_fronts in fronts.values() for front in group_fronts]))
         for group, ink in (("R4", helpers["BLUE"]), ("H3", helpers["ORANGE"])):
             attained = np.array([[np.min(front[front[:, 0] <= threshold, 1], initial=np.inf)
@@ -80,13 +81,14 @@ def plot_attainment(records, helpers):
             spine.set_linewidth(.7)
     figure.tight_layout(h_pad=1.4)
     for suffix, options in [("pdf", {}), ("png", {"dpi": 210})]:
-        figure.savefig(ROOT / f"mpslgp-empirical-attainment.{suffix}", bbox_inches="tight", pad_inches=.06, **options)
+        figure.savefig(output / f"mpslgp-empirical-attainment.{suffix}", bbox_inches="tight", pad_inches=.06, **options)
     helpers["plt"].close(figure)
     curve = pd.DataFrame(rows)
-    previous = pd.read_csv(ROOT.parent / "latest-20261103/empirical-attainment-data.csv")
-    assert curve.shape == previous.shape and np.array_equal(curve.Group, previous.Group)
-    assert np.allclose(curve.drop(columns="Group"), previous.drop(columns="Group"), rtol=0, atol=1e-8)
-    curve.to_csv(ROOT / "mpslgp-attainment-data.csv", index=False)
+    if output == ROOT:
+        previous = pd.read_csv(ROOT.parent / "latest-20261103/empirical-attainment-data.csv")
+        assert curve.shape == previous.shape and np.array_equal(curve.Group, previous.Group)
+        assert np.allclose(curve.drop(columns="Group"), previous.drop(columns="Group"), rtol=0, atol=1e-8)
+    curve.to_csv(output / "mpslgp-attainment-data.csv", index=False)
 
 def build():
     gd_archive = ROOT / "before-gd-addition"

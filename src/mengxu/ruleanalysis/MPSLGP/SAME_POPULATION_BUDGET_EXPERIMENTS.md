@@ -2,7 +2,7 @@
 
 ## Scope
 
-The corrected `comparison.protocol=aligned-v2-generation50` requires fresh training and held-out testing of all three methods. Each method evaluates generations 0--50 (`generations=51`, including generation 0) and tests the final generation-50 output. Do not reuse the previous MPSLGP trees, SameBudget baselines or aligned-v1 generation-49 results: the source protocol and final generation must match. Existing training/test data and all manuscript Results remain historical records and must not be overwritten or relabelled. Manuscript changes belong only in `paper-draft-V2`; revised method/experiment settings use `\key{}`, while Results await the rerun.
+The `comparison.protocol=aligned-v2-generation50` batch trains all three methods through generations 0--50 (`generations=51`, including generation 0) and tests the generation-50 output. Do not reuse previous MPSLGP trees, SameBudget baselines or aligned-v1 generation-49 results: the protocol and generation must match. The aligned completed batch now supplies the main comparison and the Further Analysis section in `paper-draft-V2`, with updated text, tables and captions marked by `\mm{}`. The generation-49 Full/no-transfer ablation remains separate and is labelled historical.
 
 The independent baseline entry point remains `mengxu.ruleanalysis.MPSLGP.NSGPIIPaperExperimentMain`: `--method PSLGP` selects PSLGP-I and `--method NSGPII` selects NSGPII. MPSLGP uses `mengxu.algorithm.multiobjective.MPSLGP.MPSLGPPaperTrainingMain` and `mengxu.ruleanalysis.MPSLGP.MPSLGPPaperTestMain`. Both builders fingerprint the aligned protocol and use a separate `same-population-budget-aligned-v2-generation50` root. MPSLGP testing refuses training without the current marker; baseline reuse requires the new configuration fingerprint.
 
@@ -84,19 +84,19 @@ After an interruption, stop the old coordinator/workers, reload the IDEA configu
 
 The original NSGPII configurations and default output root are unchanged. The new formal output directories are ignored by Git; the local IDEA directory is also ignored by the repository's existing policy.
 
-## Historical Completed Analysis (Before Alignment)
+## Generation-50 Analysis
 
-The pre-alignment V2 analysis is in [same-population-budget-20261120](../../algorithm/multiobjective/MPSLGP/paper-draft-V2/results/same-population-budget-20261120). It reads only the old generation-49 outputs and is not an analysis of `aligned-v2-generation50`. Do not change its input paths to mix protocols. From the repository root, using the existing scientific-analysis dependencies (`numpy`, `pandas`, `scipy`, `javaproperties`, `matplotlib`), its historical commands are:
+The active analysis is in [aligned-generation50-20261130](../../algorithm/multiobjective/MPSLGP/paper-draft-V2/results/aligned-generation50-20261130). From the repository root, use the existing analysis dependencies (`numpy`, `pandas`, `scipy`, `javaproperties`, `matplotlib`, `bigtree`, `pyparsing`, `sympy`):
 
 ```powershell
-python src\mengxu\algorithm\multiobjective\MPSLGP\paper-draft-V2\results\same-population-budget-20261120\analyze_same_budget.py --self-test
-python src\mengxu\algorithm\multiobjective\MPSLGP\paper-draft-V2\results\same-population-budget-20261120\analyze_same_budget.py
+python src\mengxu\algorithm\multiobjective\MPSLGP\paper-draft-V2\results\aligned-generation50-20261130\analyze_generation50.py
+python src\mengxu\algorithm\multiobjective\MPSLGP\paper-draft-V2\results\aligned-generation50-20261130\analyze_generation50.py --validate
 ```
 
-After compiling `paper-draft-V2/mpslgp-method.tex`, use the same analysis command with `--validate` to cross-check the indicators with dense pairwise distances, exact tests with SciPy, all formatted table cells and the compiled PDF. This final validation also uses the existing `pymupdf` dependency.
+The script audits 1,320 training runs and 1,620 task tests, verifies protocol, quotas, final selection, source hashes and timing logs, and rebuilds all scenario references from valid generation-50 outcomes. One MPSLGP preference outcome (H3/S8, seed 27) and five PSLGP outcomes (R5/S9, seed 24) are excluded at the outcome level; all 30 seeds are retained. The validator cross-checks the indicators using dense distances and a rectangle sweep, verifies paired Wilcoxon results against SciPy, and checks formatted quality cells and training time summaries.
 
-The script verifies the 1,080 new baseline training/test completion records and source/configuration hashes, population quotas, generation-49 selection, held-out protocol, and 540 reused MPSLGP task outcomes. Scenario-specific bounds/reference fronts are rebuilt from only these three matched-budget inputs; old normalized indicators are not reused. All 30 training seeds remain the independent units for each of the 18 group/scenario comparisons. Sample standard deviations use `ddof=1`; the 108 exact two-sided paired Wilcoxon tests omit exact-zero differences, use tied absolute midranks and alpha 0.05 without multiple-comparison correction, matching Table VI. Significant direction comes from paired rank sums, not the mean ordering.
+Outputs include per-run and mean/sample-SD metrics, 108 unadjusted paired tests, group timings, source hashes, LaTeX table rows and all four updated figures. MPSLGP group time counts each joint run once, while baseline task times are summed. The figures keep the previous layouts and colours; the tree case and preference plot share the same lower-median seed, and attainment uses all 30 seed-level fronts per group/scenario. Compile the manuscript with `latexmk -pdf mpslgp-method.tex` from `paper-draft-V2` after generating the outputs.
 
-Outputs include raw-source SHA256 provenance (`input-manifest.csv`), per-run metrics, 54 mean/SD summaries, paired-test details, comparison counts, ten scenario reference fronts, the protocol JSON and a Table VI-style LaTeX table. The V2 Results subsection includes the completed analysis and table while preserving the original unequal-allocation table.
+## Historical Analysis (Before Alignment)
 
-The 76 invalid PSLGP preferences (one in R2/scenario 3, seed 26; 75 in R5/scenario 8, seed 23) are excluded only at the objective-pair level; neither seed is dropped. MPSLGP and NSGPII have no invalid outcomes. Reported indicators are conditional on valid outcomes. Group training time uses logged generation 0--49 elapsed seconds, counting joint MPSLGP once and summing independent task times; these cross-batch timings are not parallel makespan or proof of hardware-independent speedup.
+The previous matched-budget comparison is archived in [same-population-budget-20261120](../../algorithm/multiobjective/MPSLGP/paper-draft-V2/results/same-population-budget-20261120). Its archived data and tables use the old generation-49 protocol and should not be pooled with the current results. The historical Full/no-transfer table likewise uses a separately pooled reference and must not be interpreted as a generation-50 transfer comparison.

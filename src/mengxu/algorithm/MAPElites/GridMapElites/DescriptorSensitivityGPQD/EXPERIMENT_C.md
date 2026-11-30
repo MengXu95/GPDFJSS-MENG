@@ -167,6 +167,47 @@ It refuses existing build directories and never writes to the original
 `src`, `bin`, `out` or `.git`. Use its generated `runtime-classpath.txt` for
 standalone Java invocation. No additional libraries are installed.
 
+## Sampled-library test quality (archived study)
+
+From the Java project root, check the archived inputs without simulations:
+
+```powershell
+& .\src\mengxu\algorithm\MAPElites\GridMapElites\DescriptorSensitivityGPQD\run-dc-sampled-test.ps1 -Preflight
+```
+
+Omit `-Preflight` to run the test. Use `-Resume` after an interruption:
+completed libraries are verified and skipped; an interrupted library starts a
+new attempt. Keep the original IDEA class output and recovery certificate. The
+script compiles only the new entry point so it does not change the classes
+used to verify the archived study.
+
+For IntelliJ IDEA, select **QDGPf Sampled Library Test** in the run
+configuration dropdown. Keep **Before launch** empty. If the new entry
+point is missing or needs recompiling, prepare only that class from the Java
+project root before clicking Run:
+
+```powershell
+& .\src\mengxu\algorithm\MAPElites\GridMapElites\DescriptorSensitivityGPQD\run-dc-sampled-test.ps1 -PrepareIdea
+```
+
+In IDEA, append `--dry-run` to **Program arguments** for preflight only or
+`--resume` to continue an interrupted run. Remove `--dry-run` to run the tests.
+
+The runner reuses the saved pre-evaluation samples (200 distinct heuristics
+per library, or all 81 for `(2,3)`). All samples use the same 50 unseen
+instances as the training-selected best heuristic. The runner reproduces
+each original best-heuristic outcome before scoring that library. There is no
+new training, validation, projection or test-based reselection.
+
+Results go to `sampled-test-v1` beside `training` and `test`. `run_results.csv`
+contains one row per library; `summary.csv` reports the mean and population SD
+across five libraries per setting. `sample_test_mean_all` includes test
+failures as infinity, which makes the SD unavailable (`NA`).
+`sample_test_mean_complete_finite` averages only heuristics with finite
+outcomes on all 50 test instances. Use it with the reported failure counts,
+not as an unconditional mean. Per-heuristic and per-instance CSVs retain the
+underlying outcomes.
+
 ## Matching and descriptor sampling
 
 Within run ID `r`, every setting uses the same GP seed and fixed training

@@ -49,14 +49,14 @@ def properties(path):
         return javaproperties.load(stream)
 
 
-def plot_preference_response(representative, protocol):
+def plot_preference_response(representative, protocol, output=OUTPUT, seed=20):
     import matplotlib.pyplot as plt
 
     plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "DejaVu Serif"],
                          "font.size": 15, "axes.labelsize": 15, "axes.titlesize": 16,
                          "text.color": "black", "axes.labelcolor": "black", "axes.edgecolor": "black",
                          "xtick.color": "black", "ytick.color": "black", "pdf.fonttype": 42})
-    assert len(representative) == 1200 and set(representative.Seed) == {20}
+    assert len(representative) == 1200 and set(representative.Seed) == {seed}
     figure, axes = plt.subplots(3, 2, figsize=(6.8, 8.7), sharex=True)
     for group_index, group in enumerate(("R4", "H3")):
         for task in range(3):
@@ -84,7 +84,7 @@ def plot_preference_response(representative, protocol):
                   bbox_to_anchor=(.53, .005), fontsize=14)
     figure.tight_layout(rect=(0, .065, 1, 1), h_pad=1.1, w_pad=.5)
     for suffix, options in [("pdf", {}), ("png", {"dpi": 240})]:
-        figure.savefig(OUTPUT / f"latest-preference-response.{suffix}", bbox_inches="tight", pad_inches=.06, **options)
+        figure.savefig(output / f"latest-preference-response.{suffix}", bbox_inches="tight", pad_inches=.06, **options)
     plt.close(figure)
     print("PASS: Fig7 uses all1200stored preference outcomes;three rows/two group columns;black text/axes;data unchanged.")
 

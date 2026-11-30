@@ -33,13 +33,13 @@ def frame(path):
     return pd.read_csv(path, float_precision="round_trip")
 
 
-def elapsed(directory, seed, remember):
+def elapsed(directory, seed, remember, generation=49):
     path = directory / f"job.{seed}.time.csv"
     cumulative = directory / f"job.{seed}.timeSumGen.csv"
     remember(path)
     remember(cumulative)
     times, totals = frame(path), frame(cumulative)
-    assert np.array_equal(times.Gen, np.arange(50)), path
+    assert np.array_equal(times.Gen, np.arange(generation + 1)), path
     assert np.array_equal(totals.Gen, times.Gen), cumulative
     assert np.isfinite(times.Time).all() and (times.Time >= 0).all(), path
     assert np.allclose(times.Time.cumsum(), totals.timeSumGen, rtol=0, atol=1e-8), path
@@ -48,8 +48,10 @@ def elapsed(directory, seed, remember):
     return seconds
 
 
-def training_records(text, heading):
-    final = text[text.rfind("Generation: 49"):]
+def training_records(text, heading, generation=49):
+    headers = list(re.finditer(rf"(?m)^Generation: {generation}[ \t]*$", text))
+    assert headers, f"Missing generation {generation}"
+    final = text[headers[-1].start():]
     assert heading in final
     final = final[final.rfind(heading) + len(heading):]
     return re.findall(r"Evaluated: true\s*\nFitness: \[([^\]]+)\]\s*\n(?:Rank: [^\n]+\nSparsity: [^\n]+\n)?Tree 0:\s*\n([^\n]+)"
@@ -215,12 +217,12 @@ def load_inputs():
     return records, training, sources
 
 
-def make_record(method, group, task, scenario, seed, data, source):
+def make_record(method, group, task, scenario, seed, data, source, generation=49):
     points = data[["TestFitness0", "TestFitness1"]].to_numpy()
     valid = np.isfinite(points).all(axis=1) & (points >= 0).all(axis=1)
     assert valid.any(), f"All-invalid run must not be silently excluded: {source}"
     return {"Method": method, "Group": group, "Task": task, "Scenario": scenario, "Seed": seed,
-            "ActualGeneration": 49, "InputRows": len(points), "InvalidRows": int((~valid).sum()),
+            "ActualGeneration": generation, "InputRows": len(points), "InvalidRows": int((~valid).sum()),
             "Source": str(source), "Points": points[valid]}
 
 
@@ -250,7 +252,10 @@ def self_test():
 
 def analyze():
     self_test()
-    records, training, sources = load_inputs()
+    write_statistics(*load_inputs())
+
+
+def write_statistics(records, training, sources, output=ROOT, generation=49, protocol_updates=None):
     references = {}
     for scenario in range(1, 11):
         points = np.concatenate([entry["Points"] for entry in records if entry["Scenario"] == scenario])
@@ -258,12 +263,13 @@ def analyze():
         assert (maximum > minimum).all()
         front = SHARED["nondominated"]((points - minimum) / (maximum - minimum))
         references[scenario] = {"Minimum": minimum.tolist(), "Maximum": maximum.tolist(), "Front": front.tolist()}
-        pd.DataFrame(front, columns=["NormalizedObjective0", "NormalizedObjective1"]).to_csv(ROOT / f"scenario-{scenario}-reference.csv", index=False)
+        pd.DataFrame(front, columns=["NormalizedObjective0", "NormalizedObjective1"]).to_csv(output / f"scenario-{scenario}-reference.csv", index=False)
     runs = pd.DataFrame([{key: value for key, value in entry.items() if key != "Points"}
                          | SHARED["indicators"](entry["Points"], references[entry["Scenario"]])
                          | {"GD": NATIVE["generational_distance"](entry["Points"], references[entry["Scenario"]])}
                         for entry in records])
     assert not runs.duplicated(["Method", "Group", "Task", "Seed"]).any()
+    assert set(runs.ActualGeneration) == {generation}
     assert np.isfinite(runs[METRICS]).all().all() and (runs[METRICS] >= 0).all().all() and (runs.HV <= 1).all()
     means = runs.groupby(["Method", "Group", "Task", "Scenario"], sort=False).agg(
         Runs=("Seed", "size"), HVMean=("HV", "mean"), HVStd=("HV", "std"), IGDMean=("IGD", "mean"),
@@ -326,9 +332,9 @@ def analyze():
         Runs=("Seed", "size"), MeanMinutes=("Minutes", "mean"), SDMinutes=("Minutes", "std")).reset_index()
     for name, result in [("per-run", runs), ("mean-std", means), ("paired-tests", tests), ("comparison-summary", wins),
                          ("training-grouped-per-seed", grouped), ("training-mean-std", times)]:
-        result.to_csv(ROOT / f"{name}.csv", index=False)
-    (ROOT / "table-rows.tex").write_text("\\newcommand{\\SameBudgetQualityRows}{%\n" + "\n".join(rows) + "\n}\n", encoding="utf-8")
-    protocol = {"Methods": METHODS, "Groups": GROUPS, "TrainingSeeds": list(range(30)), "ActualGeneration": 49,
+        result.to_csv(output / f"{name}.csv", index=False)
+    (output / "table-rows.tex").write_text("\\newcommand{\\SameBudgetQualityRows}{%\n" + "\n".join(rows) + "\n}\n", encoding="utf-8")
+    protocol = {"Methods": METHODS, "Groups": GROUPS, "TrainingSeeds": list(range(30)), "ActualGeneration": generation,
                 "Runs": runs.groupby("Method").size().to_dict(), "GroupPopulation": 1000,
                 "Normalization": "Per-scenario min/max over valid outcomes of ONLY these matched-budget inputs, all groups and seeds",
                 "ReferenceFront": "Distinct normalized nondominated union of those same inputs",
@@ -344,31 +350,33 @@ def analyze():
                 "Selection": {"MPSLGP": "First final task-ranked Top-N heuristic, reused raw held-out outcomes",
                               "PSLGP": "First final training-ranked Top-N heuristic; 200 held-out preferences",
                               "NSGPII": "All final population Pareto-front heuristics, no external archive"},
-                "TrainingTime": "Sum of logged generation 0--49 elapsed seconds; joint MPSLGP once per group/seed; independent task times summed, not parallel batch makespan",
+                "TrainingTime": f"Sum of logged generation 0--{generation} elapsed seconds; joint MPSLGP once per group/seed; independent task times summed, not parallel batch makespan",
                 "Limitations": "Population allocation and generations matched, not all simulation calls or wall time; native methods differ beyond transfer; unadjusted tests lack family-wise error control; reference family differs from Table VI",
                 "References": references}
-    (ROOT / "protocol.json").write_text(json.dumps(protocol, indent=2) + "\n", encoding="utf-8")
+    protocol.update(protocol_updates or {})
+    (output / "protocol.json").write_text(json.dumps(protocol, indent=2) + "\n", encoding="utf-8")
     for path, checksum in sources.items():
         assert digest(Path(path)) == checksum, path
-    pd.DataFrame([{"Path": path, "SHA256": checksum} for path, checksum in sorted(sources.items())]).to_csv(ROOT / "input-manifest.csv", index=False)
+    pd.DataFrame([{"Path": path, "SHA256": checksum} for path, checksum in sorted(sources.items())]).to_csv(output / "input-manifest.csv", index=False)
     print(wins.to_string(index=False))
     print("Invalid rows:", protocol["InvalidRows"])
     print(times.to_string(index=False))
-    print("PASS: 1,080 matched baseline training/test pairs and 540 reused MPSLGP task tests; 54 summaries; 108 paired comparisons.")
+    print(f"PASS: {len(records)} generation-{generation} task tests; {len(training)} training times; 54 summaries; 108 paired comparisons.")
+    return runs, times
 
 
-def validate():
-    import pymupdf
+def validate_statistics(output=ROOT):
     from scipy.spatial.distance import cdist
     from scipy.stats import wilcoxon
 
     self_test()
-    manifest = frame(ROOT / "input-manifest.csv")
+    manifest = frame(output / "input-manifest.csv")
     for entry in manifest.itertuples():
         assert digest(Path(entry.Path)) == entry.SHA256, entry.Path
-    protocol = json.loads((ROOT / "protocol.json").read_text(encoding="utf-8"))
-    runs, means, tests = (frame(ROOT / f"{name}.csv") for name in ["per-run", "mean-std", "paired-tests"])
+    protocol = json.loads((output / "protocol.json").read_text(encoding="utf-8"))
+    runs, means, tests = (frame(output / f"{name}.csv") for name in ["per-run", "mean-std", "paired-tests"])
     assert len(runs) == 1620 and len(means) == 54 and len(tests) == 108
+    assert set(runs.ActualGeneration) == {protocol["ActualGeneration"]}
     pools = {scenario: [] for scenario in range(1, 11)}
     for entry in runs.itertuples():
         raw = frame(Path(entry.Source))[["TestFitness0", "TestFitness1"]].to_numpy()
@@ -392,7 +400,7 @@ def validate():
         normalized = (points - reference["Minimum"]) / (np.asarray(reference["Maximum"]) - reference["Minimum"])
         front = SHARED["nondominated"](normalized)
         assert np.array_equal(front, reference["Front"])
-        assert np.array_equal(front, frame(ROOT / f"scenario-{scenario}-reference.csv").to_numpy())
+        assert np.array_equal(front, frame(output / f"scenario-{scenario}-reference.csv").to_numpy())
     for entry in means.itertuples():
         selected = runs[(runs.Method == entry.Method) & (runs.Group == entry.Group) & (runs.Task == entry.Task)]
         assert set(selected.Seed) == set(range(30)) and len(selected) == entry.Runs == 30
@@ -416,7 +424,7 @@ def validate():
         assert entry.Symbol == expected and entry.Runs == 30 and entry.Correction == "none"
         assert abs(entry.MeanGain - gains.mean()) < 1e-12
     assert scipy_checks > 0
-    rows = (ROOT / "table-rows.tex").read_text(encoding="utf-8").splitlines()[1:-1]
+    rows = (output / "table-rows.tex").read_text(encoding="utf-8").splitlines()[1:-1]
     assert len(rows) == 18
     for row, (group, scenario) in zip(rows, [(group, scenario) for group, values in GROUPS.items() for scenario in values]):
         cells = row.removesuffix(r" \\").split(" & ")
@@ -434,12 +442,22 @@ def validate():
                                    & (tests.Baseline == method)].Symbol.item()
                     expected += "$(" + symbol + ")$"
                 assert cells[2 + 3 * index + offset] == expected, (group, scenario, metric, method)
-    times, grouped = frame(ROOT / "training-mean-std.csv"), frame(ROOT / "training-grouped-per-seed.csv")
+    times, grouped = frame(output / "training-mean-std.csv"), frame(output / "training-grouped-per-seed.csv")
     assert len(times) == 24 and len(grouped) == 720 and (times.Runs == 30).all()
     for entry in times.itertuples():
         values = grouped[(grouped.Method == entry.Method) & (grouped.Group == entry.Group)].Minutes.to_numpy()
         assert len(values) == 30 and abs(values.mean() - entry.MeanMinutes) < 1e-12
         assert abs(values.std(ddof=1) - entry.SDMinutes) < 1e-12
+    assert protocol["InvalidRows"] == runs.groupby("Method").InvalidRows.sum().to_dict()
+    print(f"PASS: {len(manifest)} source hashes; 4,860 independent metric checks; 54 sample-SD summaries;"
+          f" {scipy_checks} SciPy exact-test cross-checks; 162 table cells, arrows and bold; 720 group timing records.")
+    return means
+
+
+def validate():
+    import pymupdf
+
+    means = validate_statistics()
     text = (PAPER / "mpslgp-method.tex").read_text(encoding="utf-8")
     section = text.split(r"\label{sec:matched-population-budget}", 1)[1].split(r"\subsection", 1)[0]
     assert "pending" not in section and r"\input{results/same-population-budget-20261120/table.tex}" in section
@@ -447,7 +465,6 @@ def validate():
     for entry in summary.itertuples():
         counts = f"{entry.SignificantlyBetter}/{entry.SignificantlyWorse}/{entry.Nonsignificant}"
         assert counts in section
-    assert protocol["InvalidRows"] == runs.groupby("Method").InvalidRows.sum().to_dict()
     aux = (PAPER / "mpslgp-method.aux").read_text(encoding="utf-8")
     log = (PAPER / "mpslgp-method.log").read_text(encoding="utf-8")
     assert not re.search(r"Overfull|undefined references|LaTeX Warning|^!", log, re.MULTILINE), "Inspect the final LaTeX log"
@@ -463,9 +480,7 @@ def validate():
                 assert f"{getattr(entry, metric + 'Mean'):.3f}({getattr(entry, metric + 'Std'):.3f})" in table_text
         for block in page.get_text("blocks"):
             assert block[0] >= -1 and block[1] >= -1 and block[2] <= page.rect.width + 1 and block[3] <= page.rect.height + 1
-    print(f"PASS: {len(manifest)} source hashes; 4,860 independent metric checks; 54 sample-SD summaries;"
-          f" {scipy_checks} SciPy exact-test cross-checks; 162 table cells, arrows and bold;"
-          f" 720 group timing records; compiled Table {table_match.group(1)} on PDF page {page_number}.")
+    print(f"PASS: compiled Table {table_match.group(1)} on PDF page {page_number}.")
 
 
 if __name__ == "__main__":

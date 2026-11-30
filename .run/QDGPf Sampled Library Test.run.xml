@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="QDGPf Sampled Library Test" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="mengxu.algorithm.MAPElites.GridMapElites.DescriptorSensitivityGPQD.DcSampledTest" />
+    <module name="GPDFJSS-MENG" />
+    <option name="ALTERNATIVE_JRE_PATH" value="$USER_HOME$\.jdks\openjdk-26.0.1" />
+    <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <option name="VM_PARAMETERS" value="-Xmx4g -Ddc.io.compatibility=D:\research\Response\ACM-TELO-2025-90\revision-results\experiment-C-qdgpf-dc-v1\io-recovery-v1\compatibility.properties" />
+    <option name="PROGRAM_PARAMETERS" value="&quot;D:\research\Response\ACM-TELO-2025-90\revision-results\experiment-C-qdgpf-dc-v1\sampled-test-v1&quot; --config &quot;D:\research\Response\ACM-TELO-2025-90\revision-results\experiment-C-qdgpf-dc-v1\test\resolved-test.properties&quot;" />
+    <method v="2" />
+  </configuration>
+</component>

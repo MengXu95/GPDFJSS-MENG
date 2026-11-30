@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Archive Voting Ensemble Study" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="mengxu.algorithm.MAPElites.GridMapElites.ArchiveVotingEnsembleStudy" />
+    <module name="GPDFJSS-MENG" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <option name="PROGRAM_PARAMETERS" value="&quot;C:\Users\xumen\Desktop\2026Paper\QDGP\Paper2025GECCO\Paper2025GECCO\NewResults3&quot; &quot;archive-voting-table8-protocol.csv&quot; 30" />
+    <option name="VM_PARAMETERS" value="-Xmx2g" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

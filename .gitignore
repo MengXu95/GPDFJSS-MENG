@@ -30,6 +30,10 @@ src/mengxu/ruleanalysis/MPSLGP/same-population-budget-aligned-v2-generation50/
 *.csv
 *.stat
 *.pdf
+!/src/mengxu/algorithm/multiobjective/MPSLGP/paper-draft-V2/results/aligned-generation50-20261130/learned-sequencing-trees.pdf
+!/src/mengxu/algorithm/multiobjective/MPSLGP/paper-draft-V2/results/aligned-generation50-20261130/latest-preference-response.pdf
+!/src/mengxu/algorithm/multiobjective/MPSLGP/paper-draft-V2/results/aligned-generation50-20261130/mpslgp-empirical-attainment.pdf
+!/src/mengxu/algorithm/multiobjective/MPSLGP/paper-draft-V2/results/aligned-generation50-20261130/table-vi-quality.pdf
 *.zip
 *.png
 /presentation/MPSLGP_Algorithm_Flowchart.pptx

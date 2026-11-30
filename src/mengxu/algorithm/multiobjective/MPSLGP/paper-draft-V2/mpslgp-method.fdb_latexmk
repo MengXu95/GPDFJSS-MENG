@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex mpslgp-method"] 1795318385.79439 "mpslgp-method.aux" "mpslgp-method.bbl" "mpslgp-method" 1795318389.78413 0
+["bibtex mpslgp-method"] 1796038316.67302 "mpslgp-method.aux" "mpslgp-method.bbl" "mpslgp-method" 1796038575.93386 0
   "./reference.bib" 1794710379 15752 08884ca444db0ec7df82aed71e53d967 ""
   "c:/texlive/2026/texmf-dist/bibtex/bst/ieeetran/IEEEtran.bst" 1778550072 57748 7c8250ecf02814ce6ddc0cdbb63df1dd ""
-  "mpslgp-method.aux" 1795318388 23503 ea07c9e205f29ade523c3757c52dd612 "pdflatex"
+  "mpslgp-method.aux" 1796038574 22052 f5e34240754190ace54609c28361ea43 "pdflatex"
   (generated)
   "mpslgp-method.bbl"
   "mpslgp-method.blg"
   (rewritten before read)
-["pdflatex"] 1795318386.32311 "mpslgp-method.tex" "mpslgp-method.pdf" "mpslgp-method" 1795318389.78484 0
+["pdflatex"] 1796038573.7777 "mpslgp-method.tex" "mpslgp-method.pdf" "mpslgp-method" 1796038575.93465 0
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1778550570 2375 baa924870cfb487815765f9094cf3728 ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc" 1778550570 3486 c7eadf5dcc57b3b2d11736679f6636ba ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc" 1778550570 2405 5dcf2c1b967ee25cc46c58cd52244aed ""
@@ -177,16 +177,18 @@
   "c:/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1778553439 3648453 db3f98ad1868042003bc542959491ea7 ""
   "c:/texlive/2026/texmf.cnf" 1778553357 713 e69b156964470283e0530f5060668171 ""
   "figures/MPSLGP_Editable_Figures.pdf" 1795180951 283227 db89aa074b30ccd4629b61902d55aa33 ""
-  "mpslgp-method.aux" 1795318388 23503 ea07c9e205f29ade523c3757c52dd612 "pdflatex"
-  "mpslgp-method.bbl" 1795318386 11742 0761912eabac5f849c1775abb5953267 "bibtex mpslgp-method"
-  "mpslgp-method.out" 1795318388 7034 8fd92e85707b793a23e7d73444720c39 "pdflatex"
-  "mpslgp-method.tex" 1795318277 86061 a1a629e773bb6c3b0c0c9251888a7e4d ""
-  "results/latest-20261106/ablation-full-no-transfer/latest-preference-response.pdf" 1794114014 59728 bc396e8b4a55bb4e19ed02041fbfc5a7 ""
-  "results/latest-20261106/mpslgp-empirical-attainment.pdf" 1794114059 40596 4a9026d7f8632ac7edb29d67ee80cb77 ""
-  "results/latest-20261106/table-vi-quality.pdf" 1794386037 48213 400dd1a647e6f1cc32303365bf33ef36 ""
-  "results/latest-20261106/tree-case-study/learned-sequencing-trees.pdf" 1794279350 85635 cde974282bf1e32d2f21c7a9a94efefc ""
-  "results/same-population-budget-20261120/table-rows.tex" 1795136686 4045 8869e9835dd7fcd53a45475ad1d24638 ""
-  "results/same-population-budget-20261120/table.tex" 1795137270 1348 156918b7f0d30d00e38f7552df338a7e ""
+  "mpslgp-method.aux" 1796038574 22052 f5e34240754190ace54609c28361ea43 "pdflatex"
+  "mpslgp-method.bbl" 1796038317 11742 0761912eabac5f849c1775abb5953267 "bibtex mpslgp-method"
+  "mpslgp-method.out" 1796038574 7034 8fd92e85707b793a23e7d73444720c39 "pdflatex"
+  "mpslgp-method.tex" 1796038274 70819 f5c2a83fd595c47765e157d130c3437f ""
+  "results/aligned-generation50-20261130/latest-preference-response.pdf" 1796038561 50003 2ef0d24038f79c6f44edee5e56dbbe5e ""
+  "results/aligned-generation50-20261130/learned-sequencing-trees.pdf" 1796038564 86736 07fb8da8c6209a812d9ac9b5c0774766 ""
+  "results/aligned-generation50-20261130/main-table.tex" 1796036937 1075 95b4f68a8113f4cdb5028c4f679c372d ""
+  "results/aligned-generation50-20261130/mpslgp-empirical-attainment.pdf" 1796038567 39713 fa3fe63b7ccf5ef9a63630aa6c3ce6a3 ""
+  "results/aligned-generation50-20261130/table-rows.tex" 1796038565 4229 793a8a1829952e654b2dde05c0c44d55 ""
+  "results/aligned-generation50-20261130/table-vi-quality.pdf" 1796038567 48688 4618edda3cfa5abb0a378d8e1f11b5a1 ""
+  "results/aligned-generation50-20261130/training-rows.tex" 1796038566 516 37b864b5ca0df98b1ac562cb58f0865f ""
+  "results/aligned-generation50-20261130/training-table.tex" 1796036937 558 7626509fc0b1b6439c58c692161766ff ""
   (generated)
   "mpslgp-method.aux"
   "mpslgp-method.log"
