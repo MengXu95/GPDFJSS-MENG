@@ -375,6 +375,12 @@ INPUT results/aligned-generation50-20261130/training-table.tex
 INPUT ./results/aligned-generation50-20261130/training-rows.tex
 INPUT ./results/aligned-generation50-20261130/training-rows.tex
 INPUT results/aligned-generation50-20261130/training-rows.tex
+INPUT ./results/aligned-generation50-20261130/ablation-full-no-transfer/table.tex
+INPUT ./results/aligned-generation50-20261130/ablation-full-no-transfer/table.tex
+INPUT results/aligned-generation50-20261130/ablation-full-no-transfer/table.tex
+INPUT ./results/aligned-generation50-20261130/ablation-full-no-transfer/table-rows.tex
+INPUT ./results/aligned-generation50-20261130/ablation-full-no-transfer/table-rows.tex
+INPUT results/aligned-generation50-20261130/ablation-full-no-transfer/table-rows.tex
 INPUT ./results/aligned-generation50-20261130/learned-sequencing-trees.pdf
 INPUT ./results/aligned-generation50-20261130/learned-sequencing-trees.pdf
 INPUT ./results/aligned-generation50-20261130/learned-sequencing-trees.pdf

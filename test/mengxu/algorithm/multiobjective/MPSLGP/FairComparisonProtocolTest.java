@@ -20,9 +20,7 @@ import yimei.jss.rule.operation.weighted.WSPT;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.TreeMap;
-import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.stream.Stream;
 
 public final class FairComparisonProtocolTest {
     private static int assertions;
@@ -42,17 +40,8 @@ public final class FairComparisonProtocolTest {
 
     private static void savedConfigurations() throws Exception {
         String[] names = {"MPSLGP Paper Training", "MPSLGP Paper Test", "PSLGP Training", "PSLGP Test",
-                "NSGPII Training", "NSGPII Test"};
-        try (Stream<Path> files = Files.list(Path.of(".run"))) {
-            check(files.filter(path -> path.getFileName().toString().endsWith(".run.xml")).count() == 6,
-                    "Exactly six shared IDEA configurations");
-        }
-        if (Files.isDirectory(Path.of(".idea", "runConfigurations"))) {
-            try (Stream<Path> files = Files.list(Path.of(".idea", "runConfigurations"))) {
-                check(files.noneMatch(path -> path.getFileName().toString().endsWith(".xml")),
-                        "No duplicate or obsolete .idea configurations");
-            }
-        }
+                "NSGPII Training", "NSGPII Test", "MPSLGP No-Transfer Training", "MPSLGP No-Transfer Test"};
+        Map<String, Map<String, String>> savedOptions = new TreeMap<>();
         for (String name : names) {
             org.w3c.dom.Document xml = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder()
                     .parse(Path.of(".run", name + ".run.xml").toFile());
@@ -74,12 +63,20 @@ public final class FairComparisonProtocolTest {
             check(options.get("VM_PARAMETERS").contains("-Xmx2g"), "Bounded coordinator heap");
             check(options.get("WORKING_DIRECTORY").equals("$PROJECT_DIR$"), "Project working directory");
             if (name.startsWith("MPSLGP")) {
-                check(args.contains("--algorithms full") && args.contains("--indicators IGD"), "Full MPSLGP comparison");
+                String profile = name.startsWith("MPSLGP No-Transfer") ? "no-transfer" : "full";
+                check(args.contains("--algorithms " + profile + " ") && args.contains("--indicators IGD"), "Matched MPSLGP profile");
+                savedOptions.put(name, options);
                 if (name.endsWith("Training")) { check(args.contains("--generations 51"), "Final generation50 includes generation0"); }
             } else {
                 check(args.contains("--method " + name.split(" ")[0]) && args.contains("--budget matched"), "Independent matched baseline");
                 check(args.contains("--action " + (name.endsWith("Training") ? "train" : "test")), "Matching training/test action");
             }
+        }
+        for (String action : Arrays.asList("Training", "Test")) {
+            Map<String, String> expected = new TreeMap<>(savedOptions.get("MPSLGP Paper " + action));
+            expected.compute("PROGRAM_PARAMETERS", (key, value) -> value.replace("--algorithms full ", "--algorithms no-transfer "));
+            check(expected.equals(savedOptions.get("MPSLGP No-Transfer " + action)),
+                    "No-transfer " + action + " differs from Full only by profile");
         }
         check(FairComparisonProtocol.FINAL_GENERATION == 50 && FairComparisonProtocol.EVALUATED_GENERATIONS == 51,
                 "Final-generation convention is not confused with evaluated-generation count");

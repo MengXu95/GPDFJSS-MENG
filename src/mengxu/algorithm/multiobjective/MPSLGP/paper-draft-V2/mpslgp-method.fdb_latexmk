@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex mpslgp-method"] 1796038316.67302 "mpslgp-method.aux" "mpslgp-method.bbl" "mpslgp-method" 1796038575.93386 0
+["bibtex mpslgp-method"] 1796346126.94986 "mpslgp-method.aux" "mpslgp-method.bbl" "mpslgp-method" 1796346129.61029 0
   "./reference.bib" 1794710379 15752 08884ca444db0ec7df82aed71e53d967 ""
   "c:/texlive/2026/texmf-dist/bibtex/bst/ieeetran/IEEEtran.bst" 1778550072 57748 7c8250ecf02814ce6ddc0cdbb63df1dd ""
-  "mpslgp-method.aux" 1796038574 22052 f5e34240754190ace54609c28361ea43 "pdflatex"
+  "mpslgp-method.aux" 1796346128 22203 72dd47443574fea13acd5d703b88590e "pdflatex"
   (generated)
   "mpslgp-method.bbl"
   "mpslgp-method.blg"
   (rewritten before read)
-["pdflatex"] 1796038573.7777 "mpslgp-method.tex" "mpslgp-method.pdf" "mpslgp-method" 1796038575.93465 0
+["pdflatex"] 1796346127.37037 "mpslgp-method.tex" "mpslgp-method.pdf" "mpslgp-method" 1796346129.61092 0
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1778550570 2375 baa924870cfb487815765f9094cf3728 ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc" 1778550570 3486 c7eadf5dcc57b3b2d11736679f6636ba ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc" 1778550570 2405 5dcf2c1b967ee25cc46c58cd52244aed ""
@@ -177,10 +177,12 @@
   "c:/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1778553439 3648453 db3f98ad1868042003bc542959491ea7 ""
   "c:/texlive/2026/texmf.cnf" 1778553357 713 e69b156964470283e0530f5060668171 ""
   "figures/MPSLGP_Editable_Figures.pdf" 1795180951 283227 db89aa074b30ccd4629b61902d55aa33 ""
-  "mpslgp-method.aux" 1796038574 22052 f5e34240754190ace54609c28361ea43 "pdflatex"
-  "mpslgp-method.bbl" 1796038317 11742 0761912eabac5f849c1775abb5953267 "bibtex mpslgp-method"
-  "mpslgp-method.out" 1796038574 7034 8fd92e85707b793a23e7d73444720c39 "pdflatex"
-  "mpslgp-method.tex" 1796038274 70819 f5c2a83fd595c47765e157d130c3437f ""
+  "mpslgp-method.aux" 1796346128 22203 72dd47443574fea13acd5d703b88590e "pdflatex"
+  "mpslgp-method.bbl" 1796346127 11742 0761912eabac5f849c1775abb5953267 "bibtex mpslgp-method"
+  "mpslgp-method.out" 1796346128 7034 8fd92e85707b793a23e7d73444720c39 "pdflatex"
+  "mpslgp-method.tex" 1796346006 69120 0cad404c024fcf6bc42ed4d26139e3a9 ""
+  "results/aligned-generation50-20261130/ablation-full-no-transfer/table-rows.tex" 1796346123 2826 bc61c2997050de03b672cc5ca4225794 ""
+  "results/aligned-generation50-20261130/ablation-full-no-transfer/table.tex" 1796345331 1104 b0d8cd6b273563f9cd7ae7347783f0ed ""
   "results/aligned-generation50-20261130/latest-preference-response.pdf" 1796038561 50003 2ef0d24038f79c6f44edee5e56dbbe5e ""
   "results/aligned-generation50-20261130/learned-sequencing-trees.pdf" 1796038564 86736 07fb8da8c6209a812d9ac9b5c0774766 ""
   "results/aligned-generation50-20261130/main-table.tex" 1796036937 1075 95b4f68a8113f4cdb5028c4f679c372d ""

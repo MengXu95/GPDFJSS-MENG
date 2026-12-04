@@ -2,7 +2,7 @@
 
 ## Scope
 
-The `comparison.protocol=aligned-v2-generation50` batch trains all three methods through generations 0--50 (`generations=51`, including generation 0) and tests the generation-50 output. Do not reuse previous MPSLGP trees, SameBudget baselines or aligned-v1 generation-49 results: the protocol and generation must match. The aligned completed batch now supplies the main comparison and the Further Analysis section in `paper-draft-V2`, with updated text, tables and captions marked by `\mm{}`. The generation-49 Full/no-transfer ablation remains separate and is labelled historical.
+The `comparison.protocol=aligned-v2-generation50` batch trains all three methods through generations 0--50 (`generations=51`, including generation 0) and tests the generation-50 output. Do not reuse previous MPSLGP trees, SameBudget baselines or aligned-v1 generation-49 results: the protocol and generation must match. The aligned completed batch supplies the main comparison and the Further Analysis section in `paper-draft-V2`. The current Full/No-transfer ablation uses matched generation-50 outcomes and its own scenario references. The generation-49 ablation remains archived.
 
 The independent baseline entry point remains `mengxu.ruleanalysis.MPSLGP.NSGPIIPaperExperimentMain`: `--method PSLGP` selects PSLGP-I and `--method NSGPII` selects NSGPII. MPSLGP uses `mengxu.algorithm.multiobjective.MPSLGP.MPSLGPPaperTrainingMain` and `mengxu.ruleanalysis.MPSLGP.MPSLGPPaperTestMain`. Both builders fingerprint the aligned protocol and use a separate `same-population-budget-aligned-v2-generation50` root. MPSLGP testing refuses training without the current marker; baseline reuse requires the new configuration fingerprint.
 
@@ -14,7 +14,7 @@ PSLGP and MPSLGP share the original objective-specific benchmark mapping: MAX_FL
 
 ## IDEA Run Order
 
-Exactly six shared configurations remain in `.run`. Other project configurations in `.run` and `.idea/runConfigurations`, plus stale workspace RunManager entries, were removed while IDEA was closed. Reopen IDEA, then **Build > Rebuild Project**. The module is `GPDFJSS-MENG`, and the working directory is the project root. Do not rebuild while workers are running.
+The six shared main-comparison configurations are in `.run`. Reopen IDEA or reload the project files if needed, then **Build > Rebuild Project**. The module is `GPDFJSS-MENG`, and the working directory is the project root. Do not rebuild while workers are running.
 
 | Configuration | Purpose |
 |---|---|
@@ -28,6 +28,12 @@ Exactly six shared configurations remain in `.run`. Other project configurations
 Run each method's Training to completion before its Test. All six configurations set `--parallel 8 --heap 2g` and `-Xmx2g` for the coordinator. Each worker is an isolated JVM with single-threaded algorithm evaluation/breeding. Training schedules up to eight seed runs; MPSLGP held-out testing schedules up to eight task jobs (not necessarily eight distinct seeds). The worker cap is per coordinator, not a machine-wide limit.
 
 The inspected computer has a Core Ultra 9 275HX with 24 physical/logical cores and about 64 GB RAM, with about 26 GB free at inspection. Eight workers allow up to 16 GB worker heaps plus a 2 GB coordinator heap, JVM/native memory and OS/IDE headroom. Eight is feasible for one batch under that snapshot, but smoke tests are not proof of full-size peak memory or linear speedup. Do not launch multiple eight-worker batches simultaneously; if other programs consume the free memory, reduce concurrency to five or four or close them before starting. Fixed heap limits do not cover all native memory.
+
+### Current-protocol transfer ablation
+
+Run **MPSLGP No-Transfer Training** (240 joint group/seed runs), then **MPSLGP No-Transfer Test** (540 task tests). Both use the same settings and `aligned-v2-generation50` root as the completed Full runs, with `--algorithms no-transfer` as the only argument change. The runner disables adaptive transfer and sets both the cross-task transfer probability and its ceiling to zero; crossover stays within each task. Joint population, protected elites, IGD, task-local selection/surrogate, seeds 0--29 and the generation-50 held-out protocol remain unchanged. Testing uses the same first task-ranked heuristic convention, 200 preference vectors, 30 replications and held-out seed 968356. Both configurations use `--parallel 8 --heap 2g --skip-existing`; run only one batch at a time.
+
+The launchers write to `MPSLGP\training\no-transfer\IGD` and `MPSLGP\tests\no-transfer\IGD` under the aligned root, separately from `full\IGD`. Reuse the completed aligned Full runs; neither Full nor the independent baselines need retraining. For the ablation, pair Full and no-transfer by group, task and seed, and rebuild per-scenario indicator references from just those two profiles. Do not use the historical generation-49 no-transfer results or the three-method comparison's normalised indicators.
 
 ## Matched Allocations
 
@@ -96,6 +102,21 @@ python src\mengxu\algorithm\multiobjective\MPSLGP\paper-draft-V2\results\aligned
 The script audits 1,320 training runs and 1,620 task tests, verifies protocol, quotas, final selection, source hashes and timing logs, and rebuilds all scenario references from valid generation-50 outcomes. One MPSLGP preference outcome (H3/S8, seed 27) and five PSLGP outcomes (R5/S9, seed 24) are excluded at the outcome level; all 30 seeds are retained. The validator cross-checks the indicators using dense distances and a rectangle sweep, verifies paired Wilcoxon results against SciPy, and checks formatted quality cells and training time summaries.
 
 Outputs include per-run and mean/sample-SD metrics, 108 unadjusted paired tests, group timings, source hashes, LaTeX table rows and all four updated figures. MPSLGP group time counts each joint run once, while baseline task times are summed. The figures keep the previous layouts and colours; the tree case and preference plot share the same lower-median seed, and attainment uses all 30 seed-level fronts per group/scenario. Compile the manuscript with `latexmk -pdf mpslgp-method.tex` from `paper-draft-V2` after generating the outputs.
+
+### Reproducing the generation-50 ablation table
+
+After building the Java classes in IDEA, run from the project root with `JAVA_HOME` pointing at the JDK:
+
+```powershell
+$root = 'src\mengxu\ruleanalysis\MPSLGP\same-population-budget-aligned-v2-generation50\MPSLGP'
+$java = Join-Path $env:JAVA_HOME 'bin\java.exe'
+$audit = Join-Path $env:TEMP ('mpslgp-ablation-' + [guid]::NewGuid())
+& $java --add-opens java.base/java.lang=ALL-UNNAMED -cp 'out\production\GPDFJSS-MENG;libraries\*' mengxu.ruleanalysis.MPSLGP.MPSLGPTransferAblationMain --generation 50 --algorithms full,no-transfer --tests (Join-Path $root 'tests') --training-root (Join-Path $root 'training') --output $audit --invalid-outcomes valid-only
+if ($LASTEXITCODE -ne 0) { throw 'Ablation audit failed' }
+python src\mengxu\algorithm\multiobjective\MPSLGP\paper-draft-V2\results\aligned-generation50-20261130\ablation-full-no-transfer\publish_ablation.py $audit
+```
+
+The Java audit reads the completed runs without starting simulations. It checks matching training parameters, the selected generation, output hashes and the paired seeds. The publisher verifies the indicators against the raw outcomes and writes the LaTeX rows and CSVs. The 54 exact two-sided paired Wilcoxon tests use unadjusted p-values at 0.05 per comparison, as in the main comparison. Eight invalid outcomes (one Full, seven No-transfer) are excluded before pooling; all seeds are retained. The ablation table and manuscript revisions use green, leaving the main figures and table unchanged.
 
 ## Historical Analysis (Before Alignment)
 

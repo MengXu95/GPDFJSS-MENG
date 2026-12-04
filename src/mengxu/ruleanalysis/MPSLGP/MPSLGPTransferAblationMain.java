@@ -37,6 +37,7 @@ public final class MPSLGPTransferAblationMain {
             System.out.println("MPSLGPTransferAblationMain [--output NEW_DIRECTORY] [--tests PATH] [--training-root PATH]");
             System.out.println("  [--scenarios R1,R2,R3,R4,R5,H1,H2,H3] [--runs 30] [--start-run 0]");
             System.out.println("  [--algorithms full,no-transfer,fixed-transfer]; default full,no-transfer");
+            System.out.println("  [--generation 49|50]; default 49");
             System.out.println("  [--invalid-outcomes valid-only|reject]; no training or simulations.");
             return;
         }
@@ -55,7 +56,7 @@ public final class MPSLGPTransferAblationMain {
         Map<String, Map<String, Sample>> pairs = new LinkedHashMap<>();
         Map<Path, String> inputHashes = new TreeMap<>();
         for (MPSLGPPaperTestMain.Job job : jobs) {
-            Run run = read(job, config.validOnly);
+            Run run = read(job, config.validOnly, config.finalGeneration);
             inputRuns.add(run);
             Sample sample = new Sample(job.algorithm, run, readProperties(Paths.get(job.spec.get("source.params"))));
             samples.add(sample);
@@ -118,15 +119,14 @@ public final class MPSLGPTransferAblationMain {
                 for (int metric = 0; metric < METRICS.length; metric++) { comparisons.add(new Comparison(target, metric, method)); }
             }
         }
-        double[] adjusted = MPSLGPPairedStatistics.holm(comparisons.stream().mapToDouble(test -> test.test.pValue).toArray());
-        for (int i = 0; i < comparisons.size(); i++) { comparisons.get(i).adjusted = adjusted[i]; }
         Files.createDirectories(config.output);
         writeSamples(config.output, samples);
         writeTables(config.output, targets, config.methods);
         writeComparisons(config.output, comparisons);
         Map<String, String> protocol = new TreeMap<>();
-        protocol.put("format", "mpslgp-transfer-ablation-v2");
+        protocol.put("format", "mpslgp-transfer-ablation-v3");
         protocol.put("preference.runtime.version", runtimeVersion);
+        protocol.put("final.generation", Integer.toString(config.finalGeneration));
         protocol.put("scope", String.join(" versus ", config.methods) + "; IGD training; groups " + String.join(",", scope.scenarios)
                 + "; seeds " + scope.startRun + "-" + (scope.startRun + scope.runs - 1));
         protocol.put("normalisation", "Per-target min/max over ALL selected methods, every selected group and seed, valid preference vectors only");
@@ -140,7 +140,7 @@ public final class MPSLGPTransferAblationMain {
         protocol.put("statistical.unit", "One paired training seed for a fixed group/task target");
         protocol.put("standard.deviation", "Sample standard deviation, denominator n-1; n=" + scope.runs);
         protocol.put("paired.test", "Exact two-sided conditional signed-rank test; zero gains omitted; absolute ties midranked; sign-permutation DP");
-        protocol.put("multiple.testing", "Holm correction across ALL " + comparisons.size() + " group/task/metric comparisons; family-wise alpha0.05");
+        protocol.put("multiple.testing", "Unadjusted p-values; alpha=0.05 per comparison");
         protocol.put("gain.direction", "Positive means Full better: HVFull-HVControl; distancesControl-distancesFull");
         protocol.put("training.control", "No-transfer differs only in three transfer-control fields; fixed-transfer differs only in adaptive-transfer");
         protocol.put("table.references", "All selected methods recomputed jointly; not interchangeable with earlier Full-only or two-method scores");
@@ -192,7 +192,7 @@ public final class MPSLGPTransferAblationMain {
         atomicWrite(config.output.resolve("completed.properties"), serialize(completed));
         System.out.println("Validated " + samples.size() + " task runs / " + pairs.size() + " matched group/task/seed sets.");
         System.out.println("Saved " + targets.size() + " target comparisons and " + comparisons.size()
-                + " Holm-corrected paired tests: " + config.output);
+                + " unadjusted paired tests: " + config.output);
     }
 
     static void requireMatchedTraining(Properties full, Properties none) throws IOException {
@@ -301,7 +301,7 @@ public final class MPSLGPTransferAblationMain {
     }
 
     private static void writeComparisons(Path output, List<Comparison> comparisons) throws IOException {
-        StringBuilder tests = new StringBuilder("Group,Task,Scenario,Comparator,Metric,Runs,NonzeroPairs,FullMean,ControlMean,MeanGain,PositiveRankSum,NegativeRankSum,PValue,HolmPValue,Decision\n");
+        StringBuilder tests = new StringBuilder("Group,Task,Scenario,Comparator,Metric,Runs,NonzeroPairs,FullMean,ControlMean,MeanGain,PositiveRankSum,NegativeRankSum,PValue,Decision\n");
         StringBuilder gains = new StringBuilder("Group,Task,Scenario,Seed,Comparator,Metric,Full,Control,Gain\n");
         Map<String, int[][]> counts = new LinkedHashMap<>();
         for (Comparison comparison : comparisons) {
@@ -310,11 +310,11 @@ public final class MPSLGPTransferAblationMain {
             double f = mean(values(full, comparison.metric)), n = mean(values(control, comparison.metric));
             double averageGain = mean(comparison.gains);
             int direction = comparison.test.positiveRankSum > comparison.test.negativeRankSum ? 1 : -1;
-            boolean significant = comparison.adjusted <= .05;
+            boolean significant = comparison.test.pValue <= .05;
             String decision = significant ? (direction > 0 ? "Full better" : comparison.control + " better") : "Not significant";
             tests.append(csv(target.group, target.task, target.scenario, comparison.control, METRICS[comparison.metric], full.size(),
                     comparison.test.nonzeroPairs, f, n, averageGain, comparison.test.positiveRankSum,
-                    comparison.test.negativeRankSum, comparison.test.pValue, comparison.adjusted, decision)).append('\n');
+                    comparison.test.negativeRankSum, comparison.test.pValue, decision)).append('\n');
             int[][] count = counts.computeIfAbsent(comparison.control, ignored -> new int[3][6]);
             count[comparison.metric][averageGain > 0 ? 0 : averageGain < 0 ? 2 : 1]++;
             count[comparison.metric][significant ? (direction > 0 ? 3 : 5) : 4]++;
@@ -388,7 +388,6 @@ public final class MPSLGPTransferAblationMain {
         final String control;
         final double[] gains;
         final MPSLGPPairedStatistics.Result test;
-        double adjusted;
         Comparison(Target target, int metric, String control) throws IOException {
             this.target = target; this.metric = metric; this.control = control;
             List<Sample> full = target.byMethod.get("full"), none = target.byMethod.get(control);
@@ -407,6 +406,7 @@ public final class MPSLGPTransferAblationMain {
         Path output = Paths.get("src", "mengxu", "algorithm", "multiobjective", "MPSLGP",
                 "paper-draft", "results", "full-vs-no-transfer-thirty-seeds").toAbsolutePath().normalize();
         String scenarios = "R1,R2,R3,R4,R5,H1,H2,H3", runs = "30", start = "0";
+        int finalGeneration = 49;
         List<String> methods = Arrays.asList("full", "no-transfer");
         boolean validOnly = true, help;
         static Config parse(String[] args) {
@@ -425,6 +425,9 @@ public final class MPSLGPTransferAblationMain {
                     case "--scenarios": config.scenarios = value; break;
                     case "--runs": config.runs = value; break;
                     case "--start-run": config.start = value; break;
+                    case "--generation":
+                        if (!value.equals("49") && !value.equals("50")) { throw new IllegalArgumentException("--generation must be 49 or 50."); }
+                        config.finalGeneration = Integer.parseInt(value); break;
                     case "--algorithms":
                         List<String> methods = new ArrayList<>();
                         for (String item : value.toLowerCase(Locale.ROOT).split(",", -1)) {

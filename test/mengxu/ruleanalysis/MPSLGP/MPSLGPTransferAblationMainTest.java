@@ -26,7 +26,7 @@ public final class MPSLGPTransferAblationMainTest {
         check(three.scope().algorithms.size() == 3
                 && three.output.endsWith("full-vs-no-vs-fixed-transfer-thirty-seeds"), "separate three-method scope/output");
         for (String[] invalid : Arrays.asList(new String[]{"--runs", "1"}, new String[]{"--runs", "61"},
-                new String[]{"--runs"}, new String[]{"--runs", "3", "--runs", "4"},
+                new String[]{"--runs"}, new String[]{"--runs", "3", "--runs", "4"}, new String[]{"--generation", "51"},
                 new String[]{"--scenarios", "R6"}, new String[]{"--invalid-outcomes", "ignore"},
                 new String[]{"--algorithms", "fixed-transfer"}, new String[]{"--algorithms", "full,full"},
                 new String[]{"--algorithms", "full,unknown"})) {
@@ -43,12 +43,18 @@ public final class MPSLGPTransferAblationMainTest {
                 fixture(training, "H3", new int[]{1,5,8}, seed);
             }
             String[] options = {"--tests", tests.toString(), "--training-root", training.toString(),
-                    "--scenarios", "R1,H3", "--runs", "2", "--output", output.toString()};
+                    "--scenarios", "R1,H3", "--runs", "2", "--generation", "50", "--output", output.toString()};
             List<MPSLGPPaperTestMain.Job> jobs = MPSLGPPaperTestMain.plan(MPSLGPTransferAblationMain.Config.parse(options).scope());
             for (MPSLGPPaperTestMain.Job job : jobs) {
                 MPSLGPTestSummaryMainTest.testFixture(job, job.algorithm.equals("no-transfer") && job.task == 1 && job.run == 1 ? 1 : 0);
                 if (job.algorithm.equals("no-transfer")) { shiftTest(job, 10); }
             }
+            String[] wrongGeneration = options.clone();
+            wrongGeneration[Arrays.asList(options).indexOf("--generation") + 1] = "49";
+            boolean wrongGenerationRejected = false;
+            try { MPSLGPTransferAblationMain.main(wrongGeneration); }
+            catch (IOException e) { wrongGenerationRejected = e.getMessage().contains("Expected generation 49, found 50"); }
+            check(wrongGenerationRejected && !Files.exists(output), "generation-50 data must not enter a generation-49 report");
             MPSLGPTransferAblationMain.main(options);
             check(rows(output, "per-run.csv").size() == 20, "20 task/method/seed rows");
             check(rows(output, "mean-std.csv").size() == 10 && rows(output, "table-comparison.csv").size() == 5,
@@ -66,13 +72,14 @@ public final class MPSLGPTransferAblationMainTest {
             for (Map<String, String> row : rows(output, "paired-tests.csv")) {
                 check(Double.parseDouble(row.get("MeanGain")) > 0 && row.get("Runs").equals("2"),
                         "known inferior no-transfer synthetic outcomes and correct pairing");
-                check(Double.parseDouble(row.get("HolmPValue")) == 1
-                        && row.get("Decision").equals("Not significant"), "small synthetic sample not declared significant");
+                check(Double.parseDouble(row.get("PValue")) == .5 && row.size() == 14
+                        && row.get("Decision").equals("Not significant"), "small synthetic sample reports only its exact p-value");
             }
             Properties protocol = readProperties(output.resolve("protocol.properties"));
+            check(protocol.getProperty("final.generation").equals("50"), "audited final generation");
             check(protocol.getProperty("no-transfer.invalid.rows").equals("2")
                     && protocol.getProperty("full.invalid.rows").equals("0"), "method-specific invalid counts");
-            check(protocol.getProperty("multiple.testing").contains("15"), "joint correction family");
+            check(protocol.getProperty("multiple.testing").contains("Unadjusted"), "per-comparison significance policy");
             check(protocol.getProperty("scenario.1.max").contains("12.0"), "bounds pool both methods, including inferior outcomes");
             check(Files.readString(output.resolve("table-rows.tex")).contains("\\textbf{"), "formatted comparison table");
             boolean rejected = false;
@@ -108,9 +115,9 @@ public final class MPSLGPTransferAblationMainTest {
             check(rows(threeOutput, "table-comparison.csv").get(0).containsKey("FixedTransferHV"),
                     "three-column comparison for every metric");
             Properties threeProtocol = readProperties(threeOutput.resolve("protocol.properties"));
-            check(threeProtocol.getProperty("multiple.testing").contains("30")
+            check(threeProtocol.getProperty("multiple.testing").equals(protocol.getProperty("multiple.testing"))
                     && threeProtocol.getProperty("fixed-transfer.invalid.rows").equals("4"),
-                    "one correction family and fixed-transfer invalid audit");
+                    "same per-comparison policy and fixed-transfer invalid audit");
             Properties full = readProperties(training.resolve("full/IGD/R1/run00/attempt-0001/effective.params"));
             Properties none = readProperties(training.resolve("no-transfer/IGD/R1/run00/attempt-0001/effective.params"));
             MPSLGPTransferAblationMain.requireMatchedTraining(full, none);
@@ -135,7 +142,7 @@ public final class MPSLGPTransferAblationMainTest {
     }
 
     private static void fixture(Path training, String group, int[] targets, int seed) throws IOException {
-        MPSLGPTestSummaryMainTest.trainingFixture(training, group, targets, seed);
+        MPSLGPTestSummaryMainTest.trainingFixture(training, group, targets, seed, 50);
         Path full = training.resolve("full/IGD").resolve(group).resolve(String.format("run%02d", seed));
         Path fullAttempt = full.resolve("attempt-0001");
         Properties source = readProperties(fullAttempt.resolve("effective.params"));

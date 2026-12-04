@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.12)  30 NOV 2026 19:36
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.12)  4 DEC 2026 09:02
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -512,7 +512,7 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 \Hy@SectionHShift=\skip61
 )
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 41
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 42
 .
 
 (c:/texlive/2026/texmf-dist/tex/latex/lm/t1lmr.fd
@@ -525,24 +525,24 @@ File: l3backend-pdftex.def 2026-02-18 L3 backend support: PDF output (pdfTeX)
 (./mpslgp-method.aux)
 \openout1 = `mpslgp-method.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 41.
-LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
 
 -- Lines per column: 58 (exact).
 (c:/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
@@ -567,13 +567,13 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-LaTeX Info: Redefining \microtypecontext on input line 41.
-Package microtype Info: Applying patch `item' on input line 41.
-Package microtype Info: Applying patch `toc' on input line 41.
-Package microtype Info: Applying patch `eqnum' on input line 41.
-Package microtype Info: Applying patch `footnote' on input line 41.
-Package microtype Info: Applying patch `verbatim' on input line 41.
-LaTeX Info: Redefining \microtypesetup on input line 41.
+LaTeX Info: Redefining \microtypecontext on input line 42.
+Package microtype Info: Applying patch `item' on input line 42.
+Package microtype Info: Applying patch `toc' on input line 42.
+Package microtype Info: Applying patch `eqnum' on input line 42.
+Package microtype Info: Applying patch `footnote' on input line 42.
+Package microtype Info: Applying patch `verbatim' on input line 42.
+LaTeX Info: Redefining \microtypesetup on input line 42.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -589,7 +589,7 @@ Package microtype Info: No adjustment of character kerning.
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-Package hyperref Info: Link coloring OFF on input line 41.
+Package hyperref Info: Link coloring OFF on input line 42.
 
 (./mpslgp-method.out) (./mpslgp-method.out)
 \@outlinefile=\write3
@@ -599,40 +599,40 @@ Package microtype Info: Character `029' is missing
 (microtype)             in font `T1/lmr/m/sc/10'.
 (microtype)             Ignoring protrusion settings for this character.
 
-Underfull \hbox (badness 2753) in paragraph at lines 60--61
+Underfull \hbox (badness 2753) in paragraph at lines 61--62
 []\T1/lmr/m/n/10 (+20) Cross-task ex-change must ac-count for preference-
  []
 
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 6
-4.
+5.
 (c:/texlive/2026/texmf-dist/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 6
-4.
+5.
 
 (c:/texlive/2026/texmf-dist/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-64.
+65.
 
 (c:/texlive/2026/texmf-dist/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-64.
+65.
 
 (c:/texlive/2026/texmf-dist/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 64.
+(Font)              <10> on input line 65.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 64.
+(Font)              <7> on input line 65.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 64.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 64.
+(Font)              <5> on input line 65.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 65.
 
 
 (c:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
@@ -641,7 +641,7 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 (c:/texlive/2026/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 64.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 65.
 
 
 (c:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -654,12 +654,12 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 
 
 {c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}]
-Underfull \hbox (badness 3312) in paragraph at lines 70--72
+Underfull \hbox (badness 3312) in paragraph at lines 71--73
 []\T1/lmr/m/it/10 (+20) Experimental eval-u-a-tion and struc-tural anal-y-sis.
  []
 
 
-Underfull \hbox (badness 1406) in paragraph at lines 109--112
+Underfull \hbox (badness 1406) in paragraph at lines 110--113
 []\T1/lmr/m/n/10 (+20) PSLGP learns one preference-conditioned heuris-tic
  []
 
@@ -670,18 +670,18 @@ dvips/lm/lm-mathex.enc}]
 File: figures/MPSLGP_Editable_Figures.pdf Graphic file (type pdf)
 <use figures/MPSLGP_Editable_Figures.pdf, page 1>
 Package pdftex.def Info: figures/MPSLGP_Editable_Figures.pdf , page1 used on in
-put line 163.
+put line 164.
 (pdftex.def)             Requested size: 516.0pt x 315.32584pt.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 164.
+(Font)              <8> on input line 165.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 164.
+(Font)              <6> on input line 165.
  [3]
 <figures/MPSLGP_Editable_Figures.pdf, id=280, page=3, 1951.29pt x 1192.455pt>
 File: figures/MPSLGP_Editable_Figures.pdf Graphic file (type pdf)
 <use figures/MPSLGP_Editable_Figures.pdf, page 3>
 Package pdftex.def Info: figures/MPSLGP_Editable_Figures.pdf , page3 used on in
-put line 186.
+put line 187.
 (pdftex.def)             Requested size: 516.0pt x 315.32584pt.
  [4 <./figures/MPSLGP_Editable_Figures.pdf>]
 [5 <./figures/MPSLGP_Editable_Figures.pdf>]
@@ -689,16 +689,16 @@ put line 186.
 File: figures/MPSLGP_Editable_Figures.pdf Graphic file (type pdf)
 <use figures/MPSLGP_Editable_Figures.pdf, page 2>
 Package pdftex.def Info: figures/MPSLGP_Editable_Figures.pdf , page2 used on in
-put line 234.
+put line 235.
 (pdftex.def)             Requested size: 516.0pt x 315.32584pt.
 <figures/MPSLGP_Editable_Figures.pdf, id=348, page=4, 1951.29pt x 1192.455pt>
 File: figures/MPSLGP_Editable_Figures.pdf Graphic file (type pdf)
 <use figures/MPSLGP_Editable_Figures.pdf, page 4>
 Package pdftex.def Info: figures/MPSLGP_Editable_Figures.pdf , page4 used on in
-put line 241.
+put line 242.
 (pdftex.def)             Requested size: 516.0pt x 315.32584pt.
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 2
-69.
+70.
 
 (c:/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -709,12 +709,12 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             See the microtype manual for details.
  [6]
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
-put line 307.
+put line 308.
+ [7 <./figures/MPSLGP_Editable_Figures.pdf>]
 Package microtype Info: Character `029' is missing
 (microtype)             in font `T1/lmr/m/sc/8'.
 (microtype)             Ignoring protrusion settings for this character.
- [7 <./figures/MPSLGP_Editable_Figures.pdf>] [8 <./figures/MPSLGP_Editable_Figu
-res.pdf>]
+ [8 <./figures/MPSLGP_Editable_Figures.pdf>]
 (./results/aligned-generation50-20261130/main-table.tex
 (./results/aligned-generation50-20261130/table-rows.tex)
 LaTeX Font Info:    Calculating math sizes for size <6.5> on input line 20.
@@ -731,27 +731,30 @@ File: results/aligned-generation50-20261130/table-vi-quality.pdf Graphic file (
 type pdf)
 <use results/aligned-generation50-20261130/table-vi-quality.pdf>
 Package pdftex.def Info: results/aligned-generation50-20261130/table-vi-quality
-.pdf  used on input line 526.
+.pdf  used on input line 527.
 (pdftex.def)             Requested size: 516.0pt x 284.21083pt.
  [9]
 (./results/aligned-generation50-20261130/training-table.tex
 (./results/aligned-generation50-20261130/training-rows.tex)) [10]
-<results/aligned-generation50-20261130/learned-sequencing-trees.pdf, id=499, 98
+(./results/aligned-generation50-20261130/ablation-full-no-transfer/table.tex
+(./results/aligned-generation50-20261130/ablation-full-no-transfer/table-rows.t
+ex))
+<results/aligned-generation50-20261130/learned-sequencing-trees.pdf, id=500, 98
 2.87201pt x 549.91997pt>
 File: results/aligned-generation50-20261130/learned-sequencing-trees.pdf Graphi
 c file (type pdf)
 <use results/aligned-generation50-20261130/learned-sequencing-trees.pdf>
 Package pdftex.def Info: results/aligned-generation50-20261130/learned-sequenci
-ng-trees.pdf  used on input line 594.
+ng-trees.pdf  used on input line 563.
 (pdftex.def)             Requested size: 516.0pt x 288.71231pt.
  [11]
-<results/aligned-generation50-20261130/latest-preference-response.pdf, id=509, 
+<results/aligned-generation50-20261130/latest-preference-response.pdf, id=508, 
 466.91063pt x 611.30121pt>
 File: results/aligned-generation50-20261130/latest-preference-response.pdf Grap
 hic file (type pdf)
 <use results/aligned-generation50-20261130/latest-preference-response.pdf>
 Package pdftex.def Info: results/aligned-generation50-20261130/latest-preferenc
-e-response.pdf  used on input line 629.
+e-response.pdf  used on input line 598.
 (pdftex.def)             Requested size: 252.0pt x 329.92984pt.
  [12 <./results/aligned-generation50-20261130/table-vi-quality.pdf>]
 <results/aligned-generation50-20261130/mpslgp-empirical-attainment.pdf, id=553,
@@ -760,10 +763,10 @@ File: results/aligned-generation50-20261130/mpslgp-empirical-attainment.pdf Gra
 phic file (type pdf)
 <use results/aligned-generation50-20261130/mpslgp-empirical-attainment.pdf>
 Package pdftex.def Info: results/aligned-generation50-20261130/mpslgp-empirical
--attainment.pdf  used on input line 668.
+-attainment.pdf  used on input line 637.
 (pdftex.def)             Requested size: 252.0pt x 291.70453pt.
 
-(./mpslgp-method.bbl [13] [14 <./results/aligned-generation50-20261130/learned-
+[13] (./mpslgp-method.bbl [14 <./results/aligned-generation50-20261130/learned-
 sequencing-trees.pdf>] [15 <./results/aligned-generation50-20261130/latest-pref
 erence-response.pdf> <./results/aligned-generation50-20261130/mpslgp-empirical-
 attainment.pdf>]
@@ -783,13 +786,13 @@ Package rerunfilecheck Info: File `mpslgp-method.out' has not changed.
 (rerunfilecheck)             Checksum: 8FD92E85707B793A23E7D73444720C39;7034.
  ) 
 Here is how much of TeX's memory you used:
- 15083 strings out of 467349
- 240658 string characters out of 5419862
- 735896 words of memory out of 5000000
- 43440 multiletter control sequences out of 15000+600000
- 888311 words of font info for 355 fonts, out of 8000000 for 9000
+ 15101 strings out of 467349
+ 241617 string characters out of 5419862
+ 735121 words of memory out of 5000000
+ 43447 multiletter control sequences out of 15000+600000
+ 888558 words of font info for 358 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,13n,79p,1489b,611s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,13n,79p,1678b,611s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><c:/texlive/2026
 /texmf-dist/fonts/type1/public/lm/lmbx7.pfb><c:/texlive/2026/texmf-dist/fonts/t
 ype1/public/lm/lmbx8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx
@@ -811,10 +814,10 @@ pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri8.pfb><c:/texlive/202
 /type1/public/lm/lmsy7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lm
 sy8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><c:/texliv
 e/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on mpslgp-method.pdf (16 pages, 1038231 bytes).
+Output written on mpslgp-method.pdf (16 pages, 1039535 bytes).
 PDF statistics:
- 795 PDF objects out of 1000 (max. 8388607)
- 624 compressed objects within 7 object streams
+ 796 PDF objects out of 1000 (max. 8388607)
+ 625 compressed objects within 7 object streams
  145 named destinations out of 1000 (max. 500000)
  66385 words of extra memory for PDF output out of 74296 (max. 10000000)
 

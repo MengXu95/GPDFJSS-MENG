@@ -22,7 +22,8 @@
 \newcommand{\innovation}[1]{\textcolor{innovation}{\textbf{#1}}}
 \newcommand{\safeguard}[1]{\textcolor{safeguard}{\textbf{#1}}}
 \newcommand{\revision}[1]{\textcolor{black}{#1}}
-\newcommand{\ablationrevision}[1]{\textcolor{black}{#1}}
+\definecolor{ablationgreen}{RGB}{0,112,60}
+\newcommand{\ablationrevision}[1]{\textcolor{ablationgreen}{#1}}
 \definecolor{resultrevision}{RGB}{0,0,0}
 \newcommand{\resultrevision}[1]{\textcolor{resultrevision}{#1}}
 \newcommand{\mm}[1]{\textcolor{red}{#1}}
@@ -45,7 +46,7 @@
 \maketitle
 
 \begin{abstract}
-Pareto set learning genetic programming learns sequencing and routing rules conditioned on objective preferences. Related scheduling tasks can share useful rule structures, but the value of a transferred subtree depends on the receiving task and the requested trade-off. We propose multitask Pareto set learning genetic programming (MPSLGP) for dynamic flexible job shop scheduling. A shared, task-labelled population exchanges subtrees while maintaining task-specific simulations, surrogate samples and objective references. A preference-region-aware gate controls donor selection and transfer frequency through directed task-pair utilities. These utilities are updated from offspring survival and improvement relative to a same-task, same-generation baseline. Node-contribution-based task inheritance aligns feedback with the child's evaluation task, using existing simulation outcomes. \mm{Across 18 group--scenario cases with matched population and elite quotas, MPSLGP has lower mean inverted generational distance than both independent baselines on every case. The paired differences are significant on all 18 cases against NSGPII and on nine against PSLGP at the unadjusted 0.05 level. MPSLGP takes longer in recorded mean group training time than NSGPII in all eight groups and than PSLGP in seven. Analyses of the learned rules reveal shared and task-specific subtrees, but also show that a preference terminal need not change scheduling decisions.}
+Pareto set learning genetic programming learns sequencing and routing rules conditioned on objective preferences. Related scheduling tasks can share useful rule structures, but the value of a transferred subtree depends on the receiving task and the requested trade-off. We propose multitask Pareto set learning genetic programming (MPSLGP) for dynamic flexible job shop scheduling. A shared, task-labelled population exchanges subtrees while maintaining task-specific simulations, surrogate samples and objective references. A preference-region-aware gate controls donor selection and transfer frequency through directed task-pair utilities. These utilities are updated from offspring survival and improvement relative to a same-task, same-generation baseline. Node-contribution-based task inheritance aligns feedback with the child's evaluation task, using existing simulation outcomes. \mm{Across 18 group--scenario cases with matched population and elite quotas, MPSLGP has lower mean inverted generational distance than both independent baselines on every case. The paired differences are significant on all 18 cases against NSGPII and on nine against PSLGP at the unadjusted 0.05 level.} \ablationrevision{The matched ablation shows higher mean hypervolume with transfer in all 18 cases, with significant paired differences in ten at the same unadjusted level.} \mm{MPSLGP takes longer in recorded mean group training time than NSGPII in all eight groups and than PSLGP in seven. Analyses of the learned rules reveal shared and task-specific subtrees, but also show that a preference terminal need not change scheduling decisions.}
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -68,7 +69,7 @@ We address these challenges with multitask PSLGP (MPSLGP), which jointly learns 
     \item \emph{Task-preserving cooperative Pareto set learning.}
     We develop a shared-population framework that exchanges rule subtrees while retaining task-specific objective observations, surrogate neighbours, Pareto ranks and normalisation references. Balanced retention maintains search effort across tasks, supporting the joint evolution of distinct preference-conditioned heuristics under a common population budget.
     \item \emph{Experimental evaluation and structural analysis.}
-    \mm{Matched-budget experiments on ten DFJSS scenarios measure the approximation gains and additional recorded training time of joint learning. Analyses of evolved trees distinguish shared subtrees, task-specific structure and the effects of preference inputs. A separate earlier ablation provides exploratory evidence on transfer.}
+    \mm{Matched-budget experiments on ten DFJSS scenarios measure the approximation gains and additional recorded training time of joint learning. Analyses of evolved trees distinguish shared subtrees, task-specific structure and the effects of preference inputs.} \ablationrevision{A matched ablation examines how disabling cross-task mating changes held-out approximation quality.}
 \end{itemize}
 
 The remainder of this paper is organized as follows. Section~\ref{sec:background} introduces the problem formulation and reviews related work. Section~\ref{sec:method} details the proposed MPSLGP method, followed by the experimental design in Section~\ref{sec:experiment-design}. Section~\ref{sec:results} presents and analyzes the experimental results, and finally, Section~\ref{sec:conclusions} concludes the paper.
@@ -329,7 +330,7 @@ Transfer utility and cross-preference fitness provide complementary learning sig
 
 \section{Experiment Design}
 \label{sec:experiment-design}
-The experiments use the ten DFJSS scenarios from~\cite{xu2026pslgp}, organised into eight multitask groups. \mm{The main comparison uses 30 seeds per group--scenario for MPSLGP, PSLGP~\cite{xu2026pslgp} and NSGPII~\cite{zhang2019evolving}, with matched group-level population and elite quotas. MPSLGP and PSLGP use IGD-based cross-preference fitness aggregation. Each supplies its first training-ranked generation-50 heuristic per task, evaluated across 200 preference vectors; NSGPII supplies the complete nondominated heuristic set from its final population. A separate historical ablation compares Full with no-transfer under an earlier protocol and is not pooled with the main comparison.} Quality measures are reported as means and standard deviations over 30 runs. For each group--scenario target and indicator, statistical differences are assessed using an exact two-sided paired Wilcoxon signed-rank test at a significance level of $\alpha=0.05$ \cite{zimmerman1993relative}.
+The experiments use the ten DFJSS scenarios from~\cite{xu2026pslgp}, organised into eight multitask groups. \mm{The main comparison uses 30 seeds per group--scenario for MPSLGP, PSLGP~\cite{xu2026pslgp} and NSGPII~\cite{zhang2019evolving}, with matched group-level population and elite quotas. MPSLGP and PSLGP use IGD-based cross-preference fitness aggregation. Each supplies its first training-ranked generation-50 heuristic per task, evaluated across 200 preference vectors; NSGPII supplies the complete nondominated heuristic set from its final population.} \ablationrevision{The ablation uses the same generation-50 training and testing protocol. It pairs the full MPSLGP method (Full) with a No-transfer variant that retains the shared population and task-local learning but restricts mating to parents from the same task.} Quality measures are reported as means and standard deviations over 30 runs. For each group--scenario target and indicator, statistical differences are assessed using an exact two-sided paired Wilcoxon signed-rank test at a significance level of $\alpha=0.05$ \cite{zimmerman1993relative}.
 % MPSLGP is denoted Full in the transfer ablation study.
 
 \subsection{Dataset}
@@ -412,7 +413,7 @@ After training, the learned heuristics are evaluated on 30 distinct DFJSS instan
 
 \subsection{Parameter Setting}
 Table~\ref{tab:common-parameters} lists the GP-based methods settings and population allocation. 
-\mm{The following settings apply to the main generation-50 comparison and the Further Analysis section. The historical ablation is reported separately.}
+\ablationrevision{The following settings apply to the generation-50 comparison, the transfer ablation and the analyses of the learned heuristics. The two MPSLGP variants differ only in whether cross-task mating and its adaptive control are enabled.}
 The terminal set includes \texttt{NIQ}, \texttt{WIQ}, \texttt{MWT}, \texttt{PT}, \texttt{NPT}, \texttt{OWT}, \texttt{WKR}, \texttt{NOR}, \texttt{rDD}, \texttt{SL}, \texttt{W}, \texttt{TIS}, and \texttt{TRANT}. The function set includes $+$, $-$, $\times$, protected division, $\max$, and $\min$; division is protected and returns 1 when its denominator is zero. Both PSLGP and MPSLGP receive the preference terminals \texttt{$w_1$} and \texttt{$w_2$}.
 
 \begin{table*}[t]
@@ -541,45 +542,13 @@ The distance indicators use arithmetic means, following PSLGP~\cite{xu2026pslgp}
 \input{results/aligned-generation50-20261130/training-table.tex}
 
 \subsection{Ablation Study}
-\mm{Table~\ref{tab:latest-ablation-quality} is a historical, exploratory comparison of Full and no-transfer from generation~49 under the earlier protocol, before aligning crossover, parent sampling and elitism. Both variants use common ablation-specific reference fronts. Full achieves better mean HV, IGD and GD on 15, 14 and 16 targets, respectively. The paired tests yield 2/0/16 significant better/worse/nonsignificant outcomes for HV, 3/0/15 for IGD and 5/0/13 for GD. This suggests a proximity benefit from transfer under the earlier setup. There is no matched no-transfer rerun under the current generation-50 protocol, so this table does not isolate the effect of transfer in the current comparison.}
+\ablationrevision{Table~\ref{tab:latest-ablation-quality} compares the generation-50 outputs of Full and No-transfer on the same 30 seeds for each of the 18 group--scenario cases. Both variants retain the same population and elite quotas, objective preferences and simulation budgets. We recompute the bounds and reference front for each scenario from the two variants alone, so the resulting indicator values are not directly comparable with those in Table~\ref{tab:latest-main-quality}. One Full outcome (H3/S8, seed~27) and seven No-transfer outcomes (six on H1/S10, seed~19, and one on H2/S6, seed~7) are invalid. We exclude these outcomes but retain all seeds.}
 
-\begin{table*}[t]
-\centering
-\color{resultrevision}
-\caption{\mm{Historical generation-49 ablation (earlier protocol):} mean(std) of HV, IGD and GD for Full and no-transfer over 30 runs. References are pooled over the two variants. At no-transfer entries, arrows denote Full's significant advantage or disadvantage, and $(=)$ a nonsignificant difference under the unadjusted paired Wilcoxon test at $\alpha=0.05$. Bold marks the best unrounded mean.}
-\label{tab:latest-ablation-quality}
-\footnotesize
-\setlength{\tabcolsep}{2pt}
-\newcommand{\UnifiedAblationRows}{%
-R1 & 1 & 0.900(0.028)$(=)$ & \textbf{0.906(0.030)} & 0.058(0.019)$(=)$ & \textbf{0.052(0.020)} & 0.060(0.018)$(=)$ & \textbf{0.054(0.020)} \\
-R1 & 2 & 0.975(0.012)$(=)$ & \textbf{0.978(0.006)} & 0.024(0.013)$(=)$ & \textbf{0.020(0.004)} & 0.014(0.010)$(=)$ & \textbf{0.013(0.009)} \\
-R2 & 3 & 0.965(0.009)$(=)$ & \textbf{0.968(0.012)} & 0.023(0.005)$(=)$ & \textbf{0.022(0.006)} & 0.014(0.005)$(=)$ & \textbf{0.014(0.009)} \\
-R2 & 4 & \textbf{0.922(0.024)}$(=)$ & 0.920(0.023) & \textbf{0.050(0.016)}$(=)$ & 0.055(0.014) & 0.035(0.026)$(=)$ & \textbf{0.027(0.012)} \\
-R3 & 6 & \textbf{0.803(0.066)}$(=)$ & 0.802(0.075) & \textbf{0.121(0.041)}$(=)$ & 0.127(0.055) & \textbf{0.116(0.052)}$(=)$ & 0.123(0.048) \\
-R3 & 7 & 0.985(0.004)$(=)$ & \textbf{0.986(0.006)} & \textbf{0.007(0.003)}$(=)$ & 0.007(0.006) & 0.044(0.196)$(=)$ & \textbf{0.007(0.006)} \\
-R4 & 1 & 0.885(0.040)$(\uparrow)$ & \textbf{0.905(0.028)} & 0.073(0.041)$(\uparrow)$ & \textbf{0.054(0.019)} & 0.113(0.178)$(\uparrow)$ & \textbf{0.057(0.017)} \\
-R4 & 3 & 0.956(0.012)$(\uparrow)$ & \textbf{0.964(0.011)} & 0.027(0.009)$(\uparrow)$ & \textbf{0.023(0.006)} & 0.021(0.006)$(\uparrow)$ & \textbf{0.016(0.005)} \\
-R4 & 5 & 0.973(0.007)$(=)$ & \textbf{0.975(0.007)} & 0.016(0.004)$(=)$ & \textbf{0.015(0.007)} & 0.014(0.006)$(=)$ & \textbf{0.011(0.005)} \\
-R5 & 8 & 0.872(0.029)$(=)$ & \textbf{0.884(0.044)} & 0.074(0.023)$(=)$ & \textbf{0.066(0.034)} & 0.063(0.026)$(\uparrow)$ & \textbf{0.050(0.025)} \\
-R5 & 9 & \textbf{0.945(0.016)}$(=)$ & 0.944(0.014) & 0.031(0.010)$(=)$ & \textbf{0.031(0.008)} & 0.029(0.013)$(=)$ & \textbf{0.026(0.015)} \\
-H1 & 1 & 0.902(0.029)$(=)$ & \textbf{0.905(0.040)} & \textbf{0.058(0.021)}$(=)$ & 0.059(0.035) & \textbf{0.060(0.018)}$(=)$ & 0.073(0.104) \\
-H1 & 10 & 0.910(0.025)$(=)$ & \textbf{0.920(0.020)} & 0.051(0.021)$(=)$ & \textbf{0.044(0.014)} & 0.041(0.036)$(=)$ & \textbf{0.030(0.011)} \\
-H2 & 5 & 0.974(0.009)$(=)$ & \textbf{0.976(0.005)} & 0.016(0.007)$(=)$ & \textbf{0.014(0.004)} & 0.026(0.081)$(\uparrow)$ & \textbf{0.008(0.003)} \\
-H2 & 6 & 0.787(0.072)$(=)$ & \textbf{0.813(0.046)} & 0.132(0.057)$(=)$ & \textbf{0.114(0.030)} & 0.129(0.053)$(=)$ & \textbf{0.115(0.036)} \\
-H3 & 1 & 0.898(0.022)$(=)$ & \textbf{0.911(0.021)} & 0.060(0.017)$(\uparrow)$ & \textbf{0.051(0.013)} & 0.063(0.020)$(=)$ & \textbf{0.058(0.019)} \\
-H3 & 5 & 0.972(0.008)$(=)$ & \textbf{0.975(0.006)} & 0.017(0.007)$(=)$ & \textbf{0.014(0.004)} & 0.013(0.007)$(=)$ & \textbf{0.012(0.005)} \\
-H3 & 8 & 0.856(0.037)$(=)$ & \textbf{0.871(0.040)} & 0.088(0.032)$(=)$ & \textbf{0.074(0.033)} & 0.083(0.044)$(\uparrow)$ & \textbf{0.056(0.025)} \\
-}
-\begin{tabular}{@{}lc*{6}{c}@{}}
-\toprule
- & & \multicolumn{2}{c}{HV (higher is better)} & \multicolumn{2}{c}{IGD (lower is better)} & \multicolumn{2}{c}{GD (lower is better)} \\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
-Group & Scenario & No-transfer & Full & No-transfer & Full & No-transfer & Full \\
-\midrule
-\UnifiedAblationRows
-\bottomrule
-\end{tabular}
-\end{table*}
+\ablationrevision{Full has higher mean HV in all 18 cases and lower mean IGD and GD in 17 and 16 cases, respectively. The unadjusted paired tests favour Full in 10 cases for HV, nine for IGD and 10 for GD; none favours No-transfer significantly. On H3/S1, for example, Full raises HV from 0.913 (0.024) to 0.935 (0.021) and reduces IGD from 0.052 (0.021) to 0.035 (0.014). The associated GD also falls, from 0.067 (0.089) to 0.038 (0.009). The pattern is less clear on R2/S3. Full has a slightly higher mean GD there, 0.013 (0.021) versus 0.012 (0.004), although the paired test favours Full ($p=0.036$). One Full run has a GD of 0.122, while the median is lower for Full. The mean and the ranks thus describe different features of the same results.}
+
+\ablationrevision{The consistent direction of the mean HV differences suggests that enabling transfer improves approximation quality under the matched settings. The unadjusted tests describe evidence for individual cases rather than simultaneous significance across all 54 tests. This comparison tests the transfer mechanism as a whole; it does not separate the effects of the gate, feedback and task inheritance.}
+
+\input{results/aligned-generation50-20261130/ablation-full-no-transfer/table.tex}
 
 \section{Further Analysis}
 
@@ -676,7 +645,7 @@ The 50\% boundary summarises trade-offs attained by at least 15 of the 30 runs. 
 \label{sec:conclusions}
 This paper proposed MPSLGP for jointly learning one preference-conditioned scheduling heuristic for each multiobjective dynamic scheduling task. The framework combines preference adaptation within a task with selective structural exchange across tasks. Directed task-pair utilities, conditioned on preference regions, regulate donor selection and transfer frequency. Offspring survival and improvement under matched task conditions update these utilities using simulation outcomes, while node-contribution-based inheritance aligns feedback with the child's receiving task. Task-local evaluation and balanced retention preserve distinct heuristics within the shared population.
 
-\mm{Under the aligned generation-50 protocol, MPSLGP has lower mean IGD than both independent baselines on all 18 cases and significantly lower IGD and GD than NSGPII on every case at the unadjusted 0.05 level. It takes longer in recorded mean group training time than NSGPII in all groups and than PSLGP in seven of eight. Tree and attainment analyses show shared structure and task-dependent trade-offs, while the preference sweeps show that the learned rules do not always respond in the requested direction. The comparison therefore supports an approximation-quality benefit with a training-time cost under the matched population budget. A current-protocol no-transfer rerun is needed to isolate the contribution of transfer; the historical ablation is exploratory.}
+\mm{Under the aligned generation-50 protocol, MPSLGP has lower mean IGD than both independent baselines on all 18 cases and significantly lower IGD and GD than NSGPII on every case at the unadjusted 0.05 level. It takes longer in recorded mean group training time than NSGPII in all groups and than PSLGP in seven of eight. Tree and attainment analyses show shared structure and task-dependent trade-offs, while the preference sweeps show that the learned rules do not always respond in the requested direction. The comparison therefore supports an approximation-quality benefit with a training-time cost under the matched population budget.} \ablationrevision{In the matched ablation, enabling transfer improves mean HV on all 18 cases, and the unadjusted paired tests favour Full on ten HV, nine IGD and ten GD comparisons. These gains support retaining cross-task exchange but do not identify which part of the transfer mechanism accounts for the improvement.}
 
 Future work will extend the transfer controller from fixed task labels and preference regions to contextual utility models that can adapt to changing workloads, newly introduced tasks and higher-dimensional preferences. Another direction is to extend MPSLGP to other domains, e.g., dynamic vehicle routing and cloud--edge resource scheduling, by incorporating domain-specific state features and constraint-handling mechanisms while retaining preference-conditioned heuristics and offspring-based transfer feedback.
 

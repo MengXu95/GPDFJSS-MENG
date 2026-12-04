@@ -4,15 +4,15 @@ This package contains an isolated implementation of multitask Pareto set learnin
 
 ## Aligned comparison protocol
 
-The corrected training/test builders now use `comparison.protocol=aligned-v2-generation50` and fresh roots under `src\mengxu\ruleanalysis\MPSLGP\same-population-budget-aligned-v2-generation50`. All three methods finish at generation 50: `generations=51` includes generation 0, and tests select the final generation-50 outputs. Joint runs use `MPSLGP\training` and task tests use `MPSLGP\tests`. All methods must be retrained; existing preference-v2, SameBudget and aligned-v1 generation-49 results remain historical and are not relabelled.
+The current paper uses `comparison.protocol=aligned-v2-generation50` under `src\mengxu\ruleanalysis\MPSLGP\same-population-budget-aligned-v2-generation50`. All three methods finish at generation 50: `generations=51` includes generation 0, and tests select the final generation-50 outputs. Joint runs use `MPSLGP\training` and task tests use `MPSLGP\tests`. The completed aligned Full and No-Transfer runs can be analysed without retraining. The earlier preference-v2, SameBudget and aligned-v1 generation-49 results remain historical and must not be mixed with this protocol.
 
 PSLGP, MPSLGP and NSGPII share `AllIndexAllSwapCrossoverPipeline`, probabilities 0.80/0.15/0.05, and seven-candidate sampling-with-replacement tournaments. MPSLGP selects the task by its population share before drawing all seven candidates inside that task; local or donor mating also draws seven candidates inside the selected task. Each method retains its own fitness comparator. The group elite total is ten, split 5/5 or rotating 4/3/3, selected task-wise and protected in the next evaluated population. The conditioned learners preselect only the other offspring; elite copies are re-evaluated on the current instance/preference.
 
 MPSLGP now uses the original PSLGP objective-specific manual bounds (SPT/WSPT, ATC/WATC, WIQ) in aligned mode. Native PSLGP caches independent phenotype/fitness snapshots, fixing label misalignment after sorting. The marker gates revised selection, normalization and protected elitism; older unmarked parameter snapshots are legacy mechanics, not eligible corrected test inputs.
 
-IDEA now retains exactly six shared configurations in `.run`: Training and Test for MPSLGP, PSLGP and NSGPII. MPSLGP defaults to `full/IGD`. Every configuration uses `--parallel 8 --heap 2g`, with a 2 GB coordinator heap. On the inspected 24-core, approximately 64 GB machine, eight workers per batch fit the CPU/memory budget (about 26 GB RAM was available); this is not a guarantee of eightfold speedup or full-size peak memory usage. Do not start multiple eight-worker batches at once. Training runs eight seeds concurrently; held-out testing runs eight task jobs concurrently. Run each method's Test only after its Training completes, and do not rebuild while workers are running.
+The main comparison has six shared IDEA configurations in `.run`: Training and Test for MPSLGP, PSLGP and NSGPII. The MPSLGP pair uses `full/IGD`. The separate **MPSLGP No-Transfer Training** and **MPSLGP No-Transfer Test** configurations select `no-transfer/IGD` for the matched ablation without overwriting Full. These configurations use `--parallel 8 --heap 2g`, with a 2 GB coordinator heap. On the inspected 24-core, approximately 64 GB machine, eight workers per batch fit the CPU/memory budget (about 26 GB RAM was available); this is not a guarantee of eightfold speedup or full-size peak memory usage. Do not start multiple eight-worker batches at once. Training runs up to eight seeds concurrently; held-out testing runs up to eight task jobs concurrently. Run each profile's Test only after its Training completes, and do not rebuild while workers are running.
 
-See [SAME_POPULATION_BUDGET_EXPERIMENTS.md](../../../ruleanalysis/MPSLGP/SAME_POPULATION_BUDGET_EXPERIMENTS.md) for the six configurations and recovery details. The preference-runtime history below remains relevant, but its old output roots, configuration inventory and experiment claims are superseded by this protocol. No Results numbers are updated before the rerun.
+For the configuration matrix, recovery guidance, and commands to regenerate the main comparison and transfer ablation from completed runs, see [SAME_POPULATION_BUDGET_EXPERIMENTS.md](../../../ruleanalysis/MPSLGP/SAME_POPULATION_BUDGET_EXPERIMENTS.md). Use the archived sections below only for historical context, not as the protocol for the current paper.
 
 Main entry points:
 
@@ -34,31 +34,26 @@ Shared terminal evaluation, simulation-state binding, decision-time normalisatio
 
 Before training or testing, an automatic self-check runs the actual loaded GP nodes, both training-evaluator overloads and routing/sequencing phenotype code on fixed inputs. It checks `20/80` and `80/20`, rejects missing contexts, and starts no scheduling simulation. A stale terminal or phenotype class causes an explicit `Rebuild Project` error. The same check runs inside each worker JVM and in direct MPSLGP state setup.
 
-Use **Build > Rebuild Project** before starting a batch. Both saved configurations run the preference self-check automatically. For a standalone check without an experiment, run the `mengxu.algorithm.multiobjective.MPSLGP.MPSLGPPreferenceRuntimeCheck` main class directly; it prints the loaded class location and class-file hashes. New run metadata records the check and critical class hashes. If those class files change during a training/test task, the task fails rather than being marked completed; do not rebuild while an experiment is running.
+Use **Build > Rebuild Project** before starting a batch. The saved MPSLGP configurations run the preference self-check automatically. For a standalone check without an experiment, run the `mengxu.algorithm.multiobjective.MPSLGP.MPSLGPPreferenceRuntimeCheck` main class directly; it prints the loaded class location and class-file hashes. New run metadata records the check and critical class hashes. If those class files change during a training/test task, the task fails rather than being marked completed; do not rebuild while an experiment is running.
 
 These checks guard the specified input and execution paths; they are not a proof that every future algorithm change is correct. The regressions deliberately place stale classes first on a child JVM's classpath and confirm that startup refuses them. Single-generation training uses the valid midpoint preference `(0.5,0.5)` rather than an undefined grid.
 
 Final output is also checked with the strict task-rule reader before training is marked completed. The final generation writes its Top-N/front section once, even when it falls on a periodic reporting generation. Duplicate, incomplete or ambiguous selected-rule sections fail validation and remain retryable attempts.
 
-**All MPSLGP profiles need fresh training and held-out testing.** Testing the old trees again cannot repair how they were trained. Keep the old runs and their analyses as legacy records; they are not evidence for the corrected learner. No old experiment or paper result is automatically overwritten or regenerated.
+Current training snapshots contain both `mpslgp.preference-runtime-version = 2` and `comparison.protocol = aligned-v2-generation50`. The first identifies how preferences reach the trees; the second identifies the aligned experiment. The historical `paper-runs-preference-v2` and `paper-tests-preference-v2` folders may carry the runtime marker but are not the current training/test roots. Testing old trees again cannot repair how they were trained. Do not copy or relabel historical completions to bypass the protocol and fingerprint checks, including when using `--skip-existing`.
 
-New training snapshots contain `mpslgp.preference-runtime-version = 2`, which changes their configuration fingerprints. The v1 file-format labels are unchanged; use the runtime marker to identify corrected runs. The default roots are now:
-
-- Training: `src\mengxu\ruleanalysis\MPSLGP\paper-runs-preference-v2`.
-- Held-out tests: `src\mengxu\ruleanalysis\MPSLGP\paper-tests-preference-v2`.
-
-Pointing corrected training at a legacy run is a configuration error, including with `--skip-existing`. The test launcher rejects training without the v2 marker before writing test outputs or starting workers. The low-level worker checks it too. Historical analysis remains read-only, prints a legacy warning and records its version; it cannot pool legacy and corrected runs. For corrected summaries, pass both new roots explicitly. Analysis tools remain available as Java entry points rather than saved IDEA configurations.
-
-Only two MPSLGP IDEA configurations are kept:
+The shared MPSLGP IDEA configurations for the current aligned protocol are:
 
 | Configuration | Work |
 | --- | --- |
-| [MPSLGP Paper Training](../../../../../.run/MPSLGP%20Paper%20Training.run.xml) | Selected algorithm, all eight groups, seeds 0--29, IGD; 240 training jobs per algorithm, up to five child JVMs. |
-| [MPSLGP Paper Test](../../../../../.run/MPSLGP%20Paper%20Test.run.xml) | Matching 540 task tests per algorithm, each with 200 preferences and 30 replications; up to five child JVMs. Run only after the selected training finishes. |
+| [MPSLGP Paper Training](../../../../../.run/MPSLGP%20Paper%20Training.run.xml) | Full/IGD: 240 training jobs (eight groups, seeds 0--29). |
+| [MPSLGP Paper Test](../../../../../.run/MPSLGP%20Paper%20Test.run.xml) | Full/IGD: 540 generation-50 held-out task tests. |
+| [MPSLGP No-Transfer Training](../../../../../.run/MPSLGP%20No-Transfer%20Training.run.xml) | Same training budget as Full, with cross-task transfer disabled. |
+| [MPSLGP No-Transfer Test](../../../../../.run/MPSLGP%20No-Transfer%20Test.run.xml) | Same held-out protocol as Full: 200 preferences and 30 replications per task test. |
 
-Both default to `--algorithms full`, use the new roots explicitly, build before launch, and include `--parallel 5 --heap 2g --skip-existing`. Change the `--algorithms` value in **both** configurations to select a profile. The seven choices are `full`, `no-transfer`, `fixed-transfer`, `task-pair`, `survival-only`, `no-gate` and `primary-task`. A comma-separated list such as `full,no-transfer,fixed-transfer` schedules those methods under the same global five-worker cap. Do not change the roots back to the legacy directories. Other shared run configurations, including GPMain, are removed; their Java entry points remain available.
+All four build before launch, use the aligned generation-50 roots explicitly, and include `--parallel 8 --heap 2g --skip-existing`. Run the matching Training before Test. For other profiles, the launchers also accept `fixed-transfer`, `task-pair`, `survival-only`, `no-gate` and `primary-task`. A comma-separated profile list shares the worker cap of that launcher. Do not change the roots back to the legacy directories.
 
-IDEA also stores temporary configurations locally in `.idea/workspace.xml`. To remove old entries there, close IDEA first, remove only obsolete RunManager configurations/list entries, then reopen the project. Keep the two shared configurations above; do not remove their program arguments. The project-local list has been cleaned to select Training by default.
+IDEA also stores temporary configurations locally in `.idea/workspace.xml`. To remove old entries there, close IDEA first, remove only obsolete RunManager configurations/list entries, then reopen the project. Keep the shared configurations and their program arguments above.
 
 Start with a dry run and a small smoke run, not the full batch. The regression checks below cover actual GP-node values, both evaluation-model overloads, replication loops, routing/sequencing phenotype contexts, original-test numerical parity, and rejection of legacy completion records.
 
@@ -70,7 +65,7 @@ The default batch is **7 algorithms × 8 scenarios × 30 runs × 1 indicator = 1
 
 ### Paper settings and algorithm profiles
 
-All profiles share one total population of **1,000 individuals across all tasks**, **50 evaluated generations including the initial population**, configured elite count **10** (`breed.elite.0`), brood candidate population **5N**, and **101 preference samples**. The default indicator is **IGD**. `--smoke` uses a separate result namespace and overrides the population to **24**, generations to **3**, recorded jobs to **200**, warmup jobs to **50**, preference samples to **5**, configured elite count to **2**, and transfer start to **1**; smoke results are not paper results.
+All formal profiles share one total population of **1,000 individuals across all tasks**, **51 evaluated generations (0–50)**, **10 protected elites per group**, a brood candidate population of **5N**, and **101 preference samples** for cross-preference estimation. The default indicator is **IGD**. `--smoke` uses a separate result namespace and defaults to 24 individuals, 3 evaluated generations, 200 recorded jobs, 50 warmup jobs, 5 preference samples and transfer start at generation 1. Smoke results are not paper results.
 
 Paper-mode simulation workloads use **5,000 recorded jobs** and **1,000 warmup jobs**, with the minimum number of operations per job explicitly set to **2** (maximum **10**). Per-run reporting uses **`output-top-N = 1`** with **`topN-from-pareto-front = false`**; this is a training-output setting, not a request for held-out testing.
 
@@ -101,9 +96,9 @@ Run indices are zero-based: `--start-run 0 --runs 30` schedules indices/seeds `0
 | `--scenarios LIST` | Comma-separated scenario IDs; default all eight. |
 | `--runs N` | Number of runs per selected algorithm/indicator/scenario; default `30`. |
 | `--start-run N` | First zero-based run index/seed; default `0`. |
-| `--parallel N` | Concurrent child JVMs; default `1`. |
+| `--parallel N` | Concurrent child JVMs; default `8`. |
 | `--heap SIZE` | Heap limit per child JVM; default `2g`. Account for all children and JVM overhead before increasing parallelism. |
-| `--results PATH` | Result root; default repo-relative `src\mengxu\ruleanalysis\MPSLGP\paper-runs-preference-v2`. Smoke runs use a separate namespace. |
+| `--results PATH` | Default: `src\mengxu\ruleanalysis\MPSLGP\same-population-budget-aligned-v2-generation50\MPSLGP\training`. Smoke runs use a separate namespace. |
 | `--param PATH` | Optional base parameter file. Profile, scenario, and command-line settings are materialized into each run's full `effective.params`; no source parameter file needs editing. |
 | `--skip-existing` | Skip only a matching, verified successful run. The spelling `--skip existing` is also accepted. |
 | `--dry-run` | Write per-run `effective.params`, `run.properties`, and `command.txt` without starting training. |
@@ -154,17 +149,17 @@ To train every profile under every indicator, use `--indicators IGD,HV,GD` witho
 
 ### IntelliJ run configurations
 
-The shared configurations in `.run` use module **GPDFJSS-MENG**, main class **`mengxu.algorithm.multiobjective.MPSLGP.MPSLGPPaperTrainingMain`**, working directory **`$PROJECT_DIR$`**, VM option **`--add-opens java.base/java.lang=ALL-UNNAMED`**, and **Make** before launch:
+The shared training configurations in `.run` use module **GPDFJSS-MENG**, main class **`mengxu.algorithm.multiobjective.MPSLGP.MPSLGPPaperTrainingMain`**, working directory **`$PROJECT_DIR$`**, VM options **`--add-opens java.base/java.lang=ALL-UNNAMED -Xmx2g`**, and **Make** before launch:
 
 Select [MPSLGP Paper Training](../../../../../.run/MPSLGP%20Paper%20Training.run.xml). Its saved program arguments are:
 
 ```text
---algorithms full --indicators IGD --scenarios R1,R2,R3,R4,R5,H1,H2,H3 --runs 30 --start-run 0 --parallel 5 --heap 2g --skip-existing --results src\mengxu\ruleanalysis\MPSLGP\paper-runs-preference-v2
+--algorithms full --indicators IGD --scenarios R1,R2,R3,R4,R5,H1,H2,H3 --runs 30 --start-run 0 --generations 51 --parallel 8 --heap 2g --skip-existing --results src\mengxu\ruleanalysis\MPSLGP\same-population-budget-aligned-v2-generation50\MPSLGP\training
 ```
 
-Edit `--algorithms` in **Run > Edit Configurations > Program arguments**. Changing it to `no-transfer`, for example, trains that profile across all eight groups and seeds 0--29. Each profile has 240 training jobs. Five independent group/seed jobs can overlap; a free worker starts the next queued job. The formal population, generation and simulation budgets are unchanged.
+Select **MPSLGP No-Transfer Training** for the paired control. Its arguments differ only in `--algorithms no-transfer`. Each profile has 240 group/seed runs, with up to eight in progress at once. The population, generation and simulation settings match.
 
-The child heap is controlled by `--heap`, not by the launcher's own IDEA heap. Five children can use **10 GB** of heap in total, plus JVM and IDE overhead. Training does not start held-out testing automatically. `--skip-existing` skips only matching, verified completed jobs; its supported alias is `--skip existing`, not `-skip existing`.
+The child heap is controlled by `--heap`, not by the coordinator's IDEA heap. Eight children have up to **16 GB** of heap in total, plus coordinator, JVM and IDE overhead. Training does not start held-out testing automatically. `--skip-existing` skips only matching, verified completed jobs; its supported alias is `--skip existing`, not `-skip existing`.
 
 ### Results, completion checks, and resuming
 
@@ -174,13 +169,13 @@ The result root contains one logical run folder per algorithm/indicator/scenario
 
 Each invocation writes a separate batch report under **`batches\batch-*`**, including the summary and **`algorithm-configurations.csv`**. Summaries identify the actual attempt paths, including those referenced by skipped completed runs. Console events **START**, **GEN**, **DONE**, **FAILED**, and **SKIP** identify algorithm, indicator, scenario, run, and seed, so parallel jobs can be distinguished.
 
-**Budget reporting is not a simulator-call audit.** A paper run has a configured retained-population budget of `1000 x 50 = 50,000` population slots across all tasks. The runner checks recorded output budgets and final statistics/fronts; these checks do not instrument every actual simulation call. Phenotype characterization, normalization baselines, and other evaluation work must not be inferred from that product alone. Transfer diagnostics describe observed offspring credit and survival, not an independent total-call counter. Compare paper-quality training results only after checking effective configurations and the compatible evaluation/testing protocol.
+**Budget reporting is not a simulator-call audit.** A paper run has a configured retained-population budget of `1000 x 51 = 51,000` population slots across all tasks. The runner checks recorded output budgets and final statistics/fronts; these checks do not instrument every actual simulation call. Phenotype characterization, normalization baselines, and other evaluation work must not be inferred from that product alone. Transfer diagnostics describe observed offspring credit and survival, not an independent total-call counter. Compare paper-quality training results only after checking effective configurations and the compatible evaluation/testing protocol.
 
 ## Paper held-out testing
 
 [`MPSLGPPaperTestMain`](../../../ruleanalysis/MPSLGP/MPSLGPPaperTestMain.java) tests **existing completed MPSLGP training artifacts only**. It does not retrain, execute PSLGP, modify training artifacts, or select individuals using test scores. There is no `--ensemble` option: each task uses exactly **one fixed sequencing/routing rule pair**, selected as the first training-ranked individual in that task's final `Top N individuals by MPSLGP Task:` block. Per-generation best records and printed Pareto fronts are not alternative selection sources. Tree 0 remains sequencing, Tree 1 remains routing, and the printed expressions and preference terminals are preserved without simplification.
 
-For the completed **full / IGD / R1,H3 / seeds 0..4** training batch, the default test schedules **25 task jobs = (2 R1 tasks + 3 H3 tasks) x 5 runs**. Each task job evaluates **200 preferences x 30 replications = 6,000 replications**, for **150,000 replications** across the batch. These are not additional training runs.
+The command-line default selects Full/IGD, R1/H3 and seeds 0–4: **25 task jobs**. The formal IDEA configurations select all eight groups and 30 seeds, giving **540 task jobs per profile**. Each task job evaluates **200 preferences x 30 replications = 6,000 replications**. These are not additional training runs.
 
 ### Test protocol and input validation
 
@@ -188,7 +183,7 @@ The test protocol uses the same `SchedulingSet.generateSet` factory and the orig
 
 **Final-rule initialization alignment:** `HeterogeneousSimulation` construction consumes RNG draws for fixed transport and machine-rate constants; `DynamicSimulation.reset(seed)` reseeds without rebuilding those constants. Consequently, the first fresh-set evaluation can differ substantially from evaluations after reset. Legacy PSLGP readers evaluate earlier generations before the final rule, so their final-rule CSVs reflect a post-reset starting state. The MPSLGP final-only runner resets the newly generated scheduling set once before testing, then uses the unchanged PSLGP `calcFitnessWithPreference` helper. If an existing baseline CSV instead came from a custom final-only **fresh-set** evaluator, use matching initialization or retest before comparing results.
 
-For each selected training run, the input `completed.properties` identifies the successful attempt directory; do not assume that `attempt-0001` is the successful attempt. Source hashes, generation, and task metadata must verify before evaluation. The completed formal runs have final evaluated **generation 49** (zero-based); the CSV records that actual generation, not 50 or a hard-coded replacement. A missing, altered, ambiguous, or incompatible input fails explicitly instead of falling back to another task, individual, or attempt.
+For each selected training run, the input `completed.properties` identifies the successful attempt directory; do not assume that `attempt-0001` is the successful attempt. Source hashes, generation, and task metadata must verify before evaluation. The current formal runs end at **generation 50** (zero-based); the CSV records that actual generation, derived from `generations=51`. A missing, altered, ambiguous, or incompatible input fails explicitly instead of falling back to another task, individual, or attempt.
 
 The legacy evaluator excludes invalid replications when calculating fitness. When all replications for an objective are invalid, it returns **`-1`**. The test runner preserves this exact sentinel in both CSVs, emits an **`[INVALID FITNESS]`** warning with the preference index, and continues the remaining preferences. Other negative values and nonfinite final results remain errors. The existing PSLGP baseline source remains unchanged.
 
@@ -206,10 +201,10 @@ These defaults belong to the **test runner**, not the larger training matrix abo
 | `--tasks LIST` | Optional comma-separated, zero-based task selection; otherwise test all tasks in each selected scenario. |
 | `--preferences N` | Preference samples for the fixed rule pair; default `200`, or `3` in smoke mode. |
 | `--replications N` | Simulation replications per preference; default `30`, or `1` in smoke mode. |
-| `--parallel N` | Concurrent child JVMs, one task job per child; default `1`. |
+| `--parallel N` | Concurrent child JVMs, one task job per child; default `8`. |
 | `--heap SIZE` | Heap limit per child JVM; default `2g`. |
-| `--training-root PATH` | Completed v2 training root; default repo-relative `src\mengxu\ruleanalysis\MPSLGP\paper-runs-preference-v2`. Alias: `--results PATH`. |
-| `--output PATH` | Test output root; default repo-relative `src\mengxu\ruleanalysis\MPSLGP\paper-tests-preference-v2`. Set it explicitly for other experiment roots. |
+| `--training-root PATH` | Default: `src\mengxu\ruleanalysis\MPSLGP\same-population-budget-aligned-v2-generation50\MPSLGP\training`. Alias: `--results PATH`. |
+| `--output PATH` | Default: `src\mengxu\ruleanalysis\MPSLGP\same-population-budget-aligned-v2-generation50\MPSLGP\tests`. Set it explicitly for other experiment roots. |
 | `--skip-existing` | Skip only matching, verified completed test jobs. Alias: `--skip existing`. |
 | `--dry-run` | Inspect the planned test batch without launching evaluation children. |
 | `--smoke` | Isolate outputs under `<output>\smoke` and default to three preferences and one replication. The simulator remains exactly 5,000 recorded + 1,000 warmup jobs. |
@@ -235,25 +230,25 @@ $main = 'mengxu.ruleanalysis.MPSLGP.MPSLGPPaperTestMain'
 & $java --add-opens java.base/java.lang=ALL-UNNAMED -cp $cp $main --algorithms full --indicators IGD --scenarios R1,H3 --runs 5 --start-run 0 --preferences 200 --replications 30 --parallel 1 --skip-existing
 ```
 
-Select [MPSLGP Paper Test](../../../../../.run/MPSLGP%20Paper%20Test.run.xml). It uses module **GPDFJSS-MENG**, main class **`mengxu.ruleanalysis.MPSLGP.MPSLGPPaperTestMain`**, working directory **`$PROJECT_DIR$`**, VM option **`--add-opens java.base/java.lang=ALL-UNNAMED`**, and **Make** before launch. Its saved program arguments are:
+Select [MPSLGP Paper Test](../../../../../.run/MPSLGP%20Paper%20Test.run.xml). It uses module **GPDFJSS-MENG**, main class **`mengxu.ruleanalysis.MPSLGP.MPSLGPPaperTestMain`**, working directory **`$PROJECT_DIR$`**, VM options **`--add-opens java.base/java.lang=ALL-UNNAMED -Xmx2g`**, and **Make** before launch. Its saved program arguments are:
 
 ```text
---algorithms full --indicators IGD --scenarios R1,R2,R3,R4,R5,H1,H2,H3 --runs 30 --start-run 0 --preferences 200 --replications 30 --parallel 5 --heap 2g --skip-existing --training-root src\mengxu\ruleanalysis\MPSLGP\paper-runs-preference-v2 --output src\mengxu\ruleanalysis\MPSLGP\paper-tests-preference-v2
+--algorithms full --indicators IGD --scenarios R1,R2,R3,R4,R5,H1,H2,H3 --runs 30 --start-run 0 --preferences 200 --replications 30 --parallel 8 --heap 2g --skip-existing --training-root src\mengxu\ruleanalysis\MPSLGP\same-population-budget-aligned-v2-generation50\MPSLGP\training --output src\mengxu\ruleanalysis\MPSLGP\same-population-budget-aligned-v2-generation50\MPSLGP\tests
 ```
 
 Set `--algorithms` to the same selection as training. Each algorithm covers 18 group/task targets (six two-task groups and two three-task groups) over seeds 0--29: **540 task tests**, or 3,240,000 replications before verified skips. Missing training completions are errors; finish the selected training batch first. The configuration starts no training.
 
-### Parallel testing of five or more heuristics
+### Parallel held-out testing
 
-Select **MPSLGP Paper Test** in IDEA to test up to five task heuristics at once. It defaults to `full`; change `--algorithms` to test another completed profile without retraining it.
+Select **MPSLGP Paper Test** for Full or **MPSLGP No-Transfer Test** for the control. Each configuration runs up to eight task jobs at once; testing a completed profile does not retrain it.
 
-Each task job tests one final training-selected sequencing/routing pair in its **own child JVM**. Its 200 preferences and 30 replications per preference are unchanged. `--parallel 5` does not mean Top-5 candidates, five ensembles, or a reduced test set. The worker processes isolate the simulation and GP state. Completed jobs free a worker slot for the next queued task.
+Each task job tests one final training-selected sequencing/routing pair in its **own child JVM**. The worker cap changes neither heuristic selection nor the 200 preferences and 30 replications per preference. Completed jobs free a worker slot for the next queued task.
 
-The runner accepts any positive `--parallel N`; the saved configuration uses five. With `--heap 2g`, five children can use 10 GB of heap; allow extra memory for JVM overhead and IDEA. The launcher's own VM heap setting does not replace `--heap`. Avoid running training and testing simultaneously: each has its own worker cap and builds before launch, so concurrent launchers can exceed the memory budget or change class files during an active experiment.
+The runner accepts any positive `--parallel N`; the saved configurations use eight. With `--heap 2g`, the children can use up to 16 GB of heap; allow extra memory for the coordinator, JVM overhead and IDEA. Avoid running training and testing simultaneously: each has its own worker cap and builds before launch, so concurrent launchers can exceed the memory budget or change class files during an active experiment.
 
 `--skip-existing` reuses verified results even if the concurrency changes. Stop an older test launcher before resuming the **same batch** with a parallel configuration, so two launchers do not compete for the same task locks. Existing failed attempts are preserved and matching unfinished tasks are retried. Do not manually copy or delete results to change the parallelism.
 
-Append `--dry-run` temporarily to the training or test configuration to verify its plan without starting worker JVMs, then remove it for real runs. The test dry run still requires completed training. The startup log reports the worker count and heap. Synchronized regression workers verify that five training jobs and five test tasks can overlap without exceeding their caps; test coverage also checks eight-worker support and resuming after a concurrency change.
+Append `--dry-run` temporarily to the training or test configuration to verify its plan without starting worker JVMs, then remove it for real runs. The test dry run still requires completed training. The startup log reports the worker count and heap. Regression tests check the worker cap and reuse after a concurrency change.
 
 ### Test outputs, aggregation, and resuming
 
@@ -287,13 +282,13 @@ For newly completed attempts, `completed.properties` and `status.properties` als
 
 Test fitness values are **raw objective values**, not independently normalized values for each method or run. A comparable **HV/IGD/GD** analysis needs **common per-target reference data and normalization/reference settings** across methods and runs. Keep heterogeneous task objective pairs separate; selecting a training indicator namespace alone does not establish a valid held-out comparison.
 
-An equal test protocol does **not** erase training-budget differences: MPSLGP uses **1,000 total individuals across tasks**, whereas the PSLGP baseline uses **1,000 individuals per task**. Report that distinction explicitly. Likewise, evaluating one fixed heuristic over preferences is not the same comparison as evaluating a multi-individual Pareto front; disclose and align the selection/front protocol rather than interpreting an equal number of test rows as equivalent search effort or retained solutions.
+The current comparison matches **1,000 individuals per group** across all methods: MPSLGP trains jointly, while PSLGP and NSGPII train separately within their allocated task quotas. The historical published-table comparison used 1,000 individuals per PSLGP task and is not equivalent to this design. Matching population and generations does not match all simulator calls or elapsed time. In held-out testing, disclose that the conditioned variants supply one fixed heuristic over preferences while NSGPII supplies its final population Pareto front.
 
-### Descriptive result summaries
+### Archived descriptive result summaries (generation 49)
 
-`mengxu.ruleanalysis.MPSLGP.MPSLGPTestSummaryMain` validates a complete selection of formal Full/IGD results and writes per-run indicators, mean/sample-standard-deviation summaries, normalized reference fronts, an explicit metric protocol, and input hashes. Its first two arguments are the test root and a **new** output directory. With no other options it preserves the original R1/H3 seeds 0--4 selection. Optional `--scenarios`, `--runs`, and `--start-run` select a different scope; `--training-root` overrides the default sibling `paper-runs` source. `--invalid-outcomes reject` is the default; `--invalid-outcomes valid-only` explicitly selects conditional metrics over valid preferences, retaining every seed and separately auditing excluded outcomes. At least two runs are required for sample standard deviation. A seed with no valid preferences remains an error. `--self-test` checks the metric arithmetic without loading results.
+The examples in this section document the earlier generation-49 workflow. They require the corresponding historical code and inputs; they do not regenerate the current paper. For generation 50, use `analyze_generation50.py` as documented in [the current results workflow](../../../ruleanalysis/MPSLGP/SAME_POPULATION_BUDGET_EXPERIMENTS.md#generation-50-analysis).
 
-For the complete Full batch, first finish **MPSLGP Paper Test** with `--algorithms full`. Summary shortcuts are no longer saved in IDEA; run main class **`mengxu.ruleanalysis.MPSLGP.MPSLGPTestSummaryMain`** directly with these arguments and a new output directory:
+The historical `mengxu.ruleanalysis.MPSLGP.MPSLGPTestSummaryMain` command took a completed test root and a new output directory. With no other options it selected R1/H3, seeds 0–4. The full-batch command used these arguments:
 
 ```text
 "$PROJECT_DIR$\src\mengxu\ruleanalysis\MPSLGP\paper-tests-preference-v2" "$PROJECT_DIR$\src\mengxu\algorithm\multiobjective\MPSLGP\paper-draft\results\full-all-groups-thirty-seeds-v2" --training-root "$PROJECT_DIR$\src\mengxu\ruleanalysis\MPSLGP\paper-runs-preference-v2" --scenarios R1,R2,R3,R4,R5,H1,H2,H3 --runs 30 --start-run 0 --invalid-outcomes valid-only
@@ -316,43 +311,35 @@ The formatter validates all 18 target rows and all ten published scenarios, pres
 
 The local indicators pool objective bounds and a nondominated empirical reference separately for each target scenario across the selected groups (scenario 1 pools R1 and H3 in the original five-seed selection, and R1/R4/H1/H3 in the full selection). HV uses reference `(1.1,1.1)` after min--max normalization and is divided by `1.21`. IGD/GD use arithmetic mean Euclidean distances as written in the paper, not the alternative `sqrt(sum(squared distances))/n` convention in some legacy helpers. GD includes every valid preference outcome, not just the nondominated subset; under valid-only scoring its denominator can be less than 200. Standard deviations are across the selected training seeds, not across preferences or simulation replications. Changing the selected pool also changes the reference data, so newly computed full-batch scores must replace, not be appended to, the initial five-seed scores.
 
-These are **descriptive MPSLGP-only metrics**, not numbers calibrated to the published PSLGP tables. The empirical reference includes the evaluated runs and can be optimistic or sensitive to extreme outcomes. Use raw PSLGP fronts and shared reference settings before drawing cross-method rankings or significance conclusions. The initial paper summaries are saved under `paper-draft/results/full-r1-h3-five-seeds`; the complete conditional 30-seed analysis is under `paper-draft/results/full-all-groups-thirty-seeds`. Published context covers all ten scenarios in `paper-draft/published-pslgp-context.csv`. The paper's complete Results section and directly updated protocol/conclusion text are highlighted in blue.
+These archived results are **descriptive MPSLGP-only metrics**, not numbers calibrated to the published PSLGP tables. The initial summaries are saved under `paper-draft/results/full-r1-h3-five-seeds`; the historical 30-seed analysis is under `paper-draft/results/full-all-groups-thirty-seeds`. Published context covers all ten scenarios in `paper-draft/published-pslgp-context.csv`. The current paper instead rebuilds shared references from the aligned generation-50 outcomes.
 
 ## Transfer ablation
 
-Run [`MPSLGPTransferAblationMain`](../../../ruleanalysis/MPSLGP/MPSLGPTransferAblationMain.java) directly for **full, no-transfer and fixed-transfer**; no analysis shortcut is saved in IDEA. It reads completed training/tests only and launches no simulations. For corrected results, pass the v2 roots and a new output directory:
+The current paper pairs **Full and No-transfer only**, on 30 seeds per group–scenario at generation 50. Run [`MPSLGPTransferAblationMain`](../../../ruleanalysis/MPSLGP/MPSLGPTransferAblationMain.java) on the completed aligned training/test roots with `--generation 50`; its default generation is not 50. Then run the publisher to generate the paper's LaTeX table and CSVs. The [exact commands](../../../ruleanalysis/MPSLGP/SAME_POPULATION_BUDGET_EXPERIMENTS.md#reproducing-the-generation-50-ablation-table) use a new audit directory and start no simulations.
 
-```text
---algorithms full,no-transfer,fixed-transfer --tests src\mengxu\ruleanalysis\MPSLGP\paper-tests-preference-v2 --training-root src\mengxu\ruleanalysis\MPSLGP\paper-runs-preference-v2 --output src\mengxu\algorithm\multiobjective\MPSLGP\paper-draft\results\full-vs-no-vs-fixed-transfer-thirty-seeds-v2 --invalid-outcomes valid-only
-```
-
-Without `--algorithms`, the program keeps the original Full/no-transfer default; `--algorithms full,fixed-transfer` also supports a separate two-method comparison.
+The runner also supports Fixed-transfer for a separate comparison when compatible runs exist. It is not part of the current paper's ablation. Adding a profile rebuilds the reference pool; do not append its scores to the current table or overwrite the archived comparison.
 
 For every matched group/seed, the program verifies that No-transfer differs from Full only in its three transfer-control fields. Fixed-transfer may differ only in `mpslgp.adaptive-transfer`; its fixed transfer probability and budget must match Full's configured values. Source/output hashes, completion markers, final selected heuristics and all 200 preference rows are checked before analysis.
 
 **All selected methods are recomputed jointly.** Each scenario has one set of coordinatewise min/max bounds and one unique nondominated empirical reference pooled over all methods, groups and seeds. HV uses reference `(1.1,1.1)` and is divided by `1.21`; IGD/GD use arithmetic mean nearest-point Euclidean distances, with GD including all valid preference outcomes. Vectors with either objective `-1` are excluded under valid-only scoring, but every seed remains in the summary. Plot-only omissions never enter the analysis.
 
-Three-method output goes to a **new** `paper-draft\results\full-vs-no-vs-fixed-transfer-thirty-seeds` directory; the old two-method output is preserved. If the selected output already exists, choose another path:
-
-```text
---algorithms full,no-transfer,fixed-transfer --output "D:\results\transfer-ablation-02"
-```
-
-Supported selectors are `--algorithms`, `--tests`, `--training-root`, `--output`, `--scenarios`, `--runs`, `--start-run`, and `--invalid-outcomes valid-only|reject`. Select Full and one or both supported controls. At least two and at most 60 runs are supported.
+Supported selectors include `--algorithms`, `--generation`, `--tests`, `--training-root`, `--output`, `--scenarios`, `--runs`, `--start-run`, and `--invalid-outcomes valid-only|reject`. Select Full and one or both supported controls. At least two and at most 60 runs are supported. Always pass a new `--output` path.
 
 Outputs include:
 
 - `per-run.csv`, `mean-std.csv`, `table-comparison.csv`, and `table-rows.tex`: all method/seed scores and the same metric-grouped 18-target table style. CSV values use five decimals; the expanded three-method LaTeX table uses four decimals and omits leading zeros to keep the table readable. Bold marks the best unrounded mean among the selected methods.
 - `validity-summary.csv` and `invalid-preferences.csv`: failure counts/rates, affected runs and single-outcome response counts, retaining the original preference identities.
 - `paired-gains.csv`, `paired-tests.csv`, and `paired-test-summary.csv`: `Comparator` identifies the control. Positive gains mean Full better (HV Full minus control; distances control minus Full). Exact two-sided signed-rank tests omit zero differences, use midranks for ties and a doubled-rank dynamic program.
-- Holm adjustment covers the whole family at level 0.05: **108** tests for Full against both controls, or **54** for one control. No-transfer versus Fixed-transfer is not part of the paired test family. The unit is a matched training seed, not a preference or replication.
+- The paper uses **54 unadjusted tests**, one per metric and group–scenario, at `p <= 0.05` per comparison. The unit is a matched training seed, not a preference or replication. No multiple-comparison adjustment is applied.
 - `scenario.*.reference.csv`, `protocol.properties`, `input-manifest.csv`, and `completed.properties`: joint reference fronts/bounds, method definitions, input/output hashes and analysis fingerprints.
 
-Adding Fixed-transfer changes the shared reference pool, so the three-method scores replace rather than extend the old two-method table. The Full-only analysis, older two-method files, preference/EAF plots and published PSLGP-I table remain unchanged. The revised ablation section and table stay red; earlier blue edits remain blue.
+The current ablation edits are marked in green in the V2 manuscript. The main comparison, the existing figures and historical analyses are unchanged.
 
 Dependency-free regression entry points are `MPSLGPTransferAblationMainTest` and `MPSLGPPairedStatisticsTest` under `test\mengxu\ruleanalysis\MPSLGP`.
 
-## Joint-task preference analysis
+## Archived joint-task preference analysis
+
+The Java workflow below documents the earlier descriptive analysis. To regenerate the current paper's tree, preference-response and attainment figures, use `analyze_generation50.py` from [the current results workflow](../../../ruleanalysis/MPSLGP/SAME_POPULATION_BUDGET_EXPERIMENTS.md#generation-50-analysis).
 
 [`MPSLGPJointTaskAnalysisMain`](../../../ruleanalysis/MPSLGP/MPSLGPJointTaskAnalysisMain.java) analyzes the final task-specific heuristics from the **same joint training run**. It reads the completed Full/IGD test data and the existing descriptive paper summary; it performs no training or simulations. It uses the already bundled JFreeChart and iText libraries, so no Python installation or additional packages are needed.
 
@@ -444,12 +431,12 @@ The initial actual-data plots are saved under `paper-draft\results\joint-r4-h3`;
 
 ## Manuscript references
 
-The paper keeps its references in `paper-draft\reference.bib`. Add or edit BibTeX entries there and use their keys in `\cite{...}` in `mpslgp-method.tex`. Journal papers use `@article`; conference papers use `@inproceedings`. The manuscript uses the `IEEEtran` bibliography style.
+The current paper keeps its references in `paper-draft-V2\reference.bib`. Add or edit BibTeX entries there and use their keys in `\cite{...}` in `mpslgp-method.tex`. Journal papers use `@article`; conference papers use `@inproceedings`. The manuscript uses the `IEEEtran` bibliography style.
 
 Build from the paper directory with `latexmk`, which runs BibTeX when needed:
 
 ```powershell
-Set-Location 'src\mengxu\algorithm\multiobjective\MPSLGP\paper-draft'
+Set-Location 'src\mengxu\algorithm\multiobjective\MPSLGP\paper-draft-V2'
 latexmk -pdf -interaction=nonstopmode -halt-on-error mpslgp-method.tex
 ```
 
@@ -480,9 +467,9 @@ mpslgp.transfer-no-improvement-penalty = 0.05
 mpslgp.no-transfer-utility = 0.0
 ```
 
-When `normalisation = 1`, MPSLGP evaluators use the paper baseline-ratio protocol under rotating training seeds. The denominator is recomputed on the current scheduling set with the manual rule pairing FCFS/WSPT/EDD/WATC for Fmax/WFmax/Tmax/WTmax and WIQ routing. No generation-dependent scaling coefficient is applied.
+When `normalisation = 1`, the aligned protocol recomputes the baseline denominator on the current scheduling set using SPT/WSPT/ATC/WATC for Fmax/WFmax/Tmax/WTmax, respectively, and WIQ routing. No generation-dependent scaling coefficient is applied.
 
-The active MPSLGP params use `yimei.jss.algorithm.multipletreegp.OneTreeCrossoverPipeline`. It performs subtree crossover on one selected GP tree only and keeps the unselected tree from the primary parent. The previous `AllIndexAllSwapCrossoverPipeline` is retained for ablation experiments where the unselected tree is swapped wholesale.
+The aligned runs use `yimei.jss.algorithm.multipletreegp.AllIndexAllSwapCrossoverPipeline`: one common tree index undergoes subtree crossover, and the other complete tree is exchanged between the parents. Full and No-transfer use the same operator; only the eligible mating tasks differ. `OneTreeCrossoverPipeline` belongs to the earlier setup.
 
 When `mpslgp.contribution-aware-task-inheritance = true`, crossover offspring inherit the primary parent's task by default. If the secondary parent's GP-node contribution reaches `mpslgp.donor-task-inheritance-threshold`, the offspring inherits the secondary parent's task instead. This keeps task identity tied to dominant genetic contribution without forcing every small transferred subtree to change the receiving task label.
 

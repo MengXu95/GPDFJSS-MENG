@@ -247,8 +247,15 @@ public final class MPSLGPTestSummaryMain {
     }
 
     static Run read(MPSLGPPaperTestMain.Job job, boolean validOnly) throws IOException {
+        return read(job, validOnly, 49);
+    }
+
+    static Run read(MPSLGPPaperTestMain.Job job, boolean validOnly, int finalGeneration) throws IOException {
         if (!Arrays.asList("full", "no-transfer", "fixed-transfer").contains(job.algorithm)) {
             throw new IOException("Unsupported summary profile: " + job.algorithm);
+        }
+        if (job.generation != finalGeneration) {
+            throw new IOException("Expected generation " + finalGeneration + ", found " + job.generation + " in " + job.directory);
         }
         Path directory = job.directory;
         Properties completion = readProperties(directory.resolve("completed.properties"));
@@ -295,7 +302,7 @@ public final class MPSLGPTestSummaryMain {
             throw new IOException("Unsupported training preference runtime: " + runtime);
         }
         run.preferenceRuntimeVersion = runtime == null || runtime.equals("1") ? "legacy-v1" : runtime;
-        for (String[] field : new String[][]{{"pop.subpop.0.size", "1000"}, {"generations", "50"},
+        for (String[] field : new String[][]{{"pop.subpop.0.size", "1000"}, {"generations", Integer.toString(finalGeneration + 1)},
                 {"seed.0", Integer.toString(job.run)}, {"compare-criteria", "IGD"},
                 {"mpslgp.adaptive-transfer", Boolean.toString(job.algorithm.equals("full"))},
                 {"mpslgp.use-no-transfer-gate", "true"}}) {

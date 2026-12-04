@@ -29,7 +29,8 @@ public final class MPSLGPPaperTrainingMainTest {
         Path temp = Files.createTempDirectory("mpslgp-runner-test-");
         try {
             testProfiles();
-            testSavedConfiguration();
+            testSavedConfiguration("MPSLGP Paper Training", "full");
+            testSavedConfiguration("MPSLGP No-Transfer Training", "no-transfer");
             testArguments();
             testSerialization();
             testDryRun(temp.resolve("dry"));
@@ -104,13 +105,13 @@ public final class MPSLGPPaperTrainingMainTest {
         for (int task = 1; task <= 10; task++) { check(coverage[task] > 0, "scenario " + task + " covered"); }
     }
 
-    private static void testSavedConfiguration() throws Exception {
-        Path configFile = Path.of(".run", "MPSLGP Paper Training.run.xml");
+    private static void testSavedConfiguration(String name, String profile) throws Exception {
+        Path configFile = Path.of(".run", name + ".run.xml");
         org.w3c.dom.Document document = javax.xml.parsers.DocumentBuilderFactory.newInstance()
                 .newDocumentBuilder().parse(configFile.toFile());
         org.w3c.dom.Element configuration = (org.w3c.dom.Element) document
                 .getElementsByTagName("configuration").item(0);
-        check(configuration.getAttribute("name").equals("MPSLGP Paper Training"), "saved training name");
+        check(configuration.getAttribute("name").equals(name), "saved training name");
         Map<String, String> options = new TreeMap<>();
         org.w3c.dom.NodeList nodes = configuration.getElementsByTagName("option");
         for (int i = 0; i < nodes.getLength(); i++) {
@@ -125,6 +126,8 @@ public final class MPSLGPPaperTrainingMainTest {
         check(options.get("WORKING_DIRECTORY").equals("$PROJECT_DIR$"), "saved training working directory");
         check(options.get("VM_PARAMETERS").equals("--add-opens java.base/java.lang=ALL-UNNAMED -Xmx2g"), "saved coordinator heap");
         String arguments = options.get("PROGRAM_PARAMETERS");
+        MPSLGPPaperTrainingMain.Config saved = MPSLGPPaperTrainingMain.Config.parse(arguments.split("\\s+"));
+        check(saved.algorithms.equals(Arrays.asList(profile)), "saved default training profile");
         for (String algorithm : MPSLGPPaperTrainingMain.ALGORITHMS.keySet()) {
             MPSLGPPaperTrainingMain.Config c = MPSLGPPaperTrainingMain.Config.parse(
                     arguments.replaceFirst("--algorithms\\s+\\S+", "--algorithms " + algorithm).split("\\s+"));
@@ -137,13 +140,6 @@ public final class MPSLGPPaperTrainingMainTest {
             check(!c.smoke && !c.dryRun && c.indicators.equals(Arrays.asList("IGD")), "saved training formal IGD budget");
             check(c.results.equals(Path.of(FairComparisonProtocol.OUTPUT_ROOT, "MPSLGP", "training").toAbsolutePath().normalize()),
                     "saved aligned training root");
-        }
-        try (Stream<Path> files = Files.list(Path.of(".run"))) {
-            List<String> names = new ArrayList<>();
-            files.map(path -> path.getFileName().toString()).filter(name -> name.startsWith("MPSLGP"))
-                    .sorted().forEach(names::add);
-            check(names.equals(Arrays.asList("MPSLGP Paper Test.run.xml", "MPSLGP Paper Training.run.xml")),
-                    "only two saved MPSLGP configurations");
         }
     }
 

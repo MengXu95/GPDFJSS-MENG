@@ -164,16 +164,22 @@ public final class MPSLGPTestSummaryMainTest {
     }
 
     static void trainingFixture(Path root, String group, int[] targets, int seed) throws IOException {
+        trainingFixture(root, group, targets, seed, 49);
+    }
+
+    static void trainingFixture(Path root, String group, int[] targets, int seed, int generation) throws IOException {
         Path run = root.resolve("full").resolve("IGD").resolve(group).resolve(String.format("run%02d", seed));
         Path attempt = run.resolve("attempt-0001");
         Files.createDirectories(attempt);
         Map<String, String> parameters = new TreeMap<>();
         parameters.put("seed.0", Integer.toString(seed)); parameters.put("compare-criteria", "IGD");
         parameters.put("terminal-normalisation", "2"); parameters.put("num-trees", "2");
-        parameters.put("generations", "50"); parameters.put("pop.subpop.0.size", "1000");
+        parameters.put("generations", Integer.toString(generation + 1)); parameters.put("pop.subpop.0.size", "1000");
+        parameters.put(mengxu.algorithm.multiobjective.MPSLGP.FairComparisonProtocol.PARAMETER,
+                mengxu.algorithm.multiobjective.MPSLGP.FairComparisonProtocol.VERSION);
         parameters.put("mpslgp.num-tasks", Integer.toString(targets.length));
         parameters.put("mpslgp.adaptive-transfer", "true"); parameters.put("mpslgp.use-no-transfer-gate", "true");
-        StringBuilder stats = new StringBuilder("Generation: 49\nTop N individuals by MPSLGP Task:\n\n");
+        StringBuilder stats = new StringBuilder("Generation: ").append(generation).append("\nTop N individuals by MPSLGP Task:\n\n");
         for (int task = 0; task < targets.length; task++) {
             int target = targets[task];
             String key = "eval.problem." + task + ".eval-model";
@@ -221,7 +227,7 @@ public final class MPSLGPTestSummaryMainTest {
             double first = i / 199.0, second = (199 - i) / 199.0;
             double objective0 = job.run + first, objective1 = job.run + second;
             if (i < invalidCount) { objective0 = objective1 = -1; }
-            rows.append(job.run).append(",49,3,2,3,2,2,1.0,").append(objective0)
+            rows.append(job.run).append(',').append(job.generation).append(",3,2,3,2,2,1.0,").append(objective0)
                     .append(",2.0,").append(objective1).append('\n');
             details.append(i).append(',').append(first).append(',').append(second).append(',')
                     .append(objective0).append(',').append(objective1).append('\n');
