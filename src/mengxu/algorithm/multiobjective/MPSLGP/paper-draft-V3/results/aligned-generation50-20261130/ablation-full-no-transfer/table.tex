@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{\ablationrevision{Generation-50 transfer ablation: mean(std) of HV, IGD and GD for Full and No-transfer over 30 paired seeds per group--scenario. References are pooled over the two variants. At No-transfer entries, $(\uparrow)$, $(\downarrow)$ and $(=)$ denote a significant advantage, a significant disadvantage and no significant difference for Full, respectively, under the unadjusted paired Wilcoxon test at $\alpha=0.05$. Bold marks the best unrounded mean.}}
+\label{tab:latest-ablation-quality}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\input{results/aligned-generation50-20261130/ablation-full-no-transfer/table-rows.tex}
+\ablationrevision{%
+\begin{tabular}{@{}lc*{6}{c}@{}}
+\toprule
+ & & \multicolumn{2}{c}{HV (higher is better)} & \multicolumn{2}{c}{IGD (lower is better)} & \multicolumn{2}{c}{GD (lower is better)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Group & Scenario & No-transfer & Full & No-transfer & Full & No-transfer & Full \\
+\midrule
+\GenerationFiftyAblationRows
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

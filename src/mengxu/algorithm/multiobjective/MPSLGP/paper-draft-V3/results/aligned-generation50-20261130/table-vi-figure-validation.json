@@ -1,0 +1,44 @@
+{
+  "PlotPoints": 162,
+  "Targets": 18,
+  "Metrics": [
+    "HV",
+    "IGD",
+    "GD"
+  ],
+  "LegendOrder": [
+    "NSGPII",
+    "PSLGP",
+    "MPSLGP"
+  ],
+  "ErrorBars": "standard deviation over all30 training runs; n-1 denominator",
+  "SeriesColours": {
+    "NSGPII": "#2563EB",
+    "PSLGP": "#F97316",
+    "MPSLGP": "#64748B"
+  },
+  "AxesAndTextColour": "#000000",
+  "AxisLimits": {
+    "HV": [
+      0.6793581062494644,
+      1.015773350442544
+    ],
+    "IGD": [
+      -0.020537617811207984,
+      0.22252107821554928
+    ],
+    "GD": [
+      -0.02422005485390198,
+      0.24706272598903858
+    ]
+  },
+  "TableVIProtectedSHA256": {
+    "table-rows.tex": "3f98ac13340d11fd35a669860760afc1bae872ba3f4c809bef94e46d3f0cf870",
+    "mean-std.csv": "4e560e02e58145f71977813de20354b01b813da4a9fdbe23d07a15f84203dd25",
+    "per-run.csv": "ae9f5c1d7b8ba5ad918490433cec3e79ffd0ece8c87516a36f0aa1c100149723",
+    "paired-tests.csv": "c86952bc9093fd81199f81e9978c5c91331dc2761fc3acc5c0df88ac8db709a1",
+    "protocol.json": "a19a7f4a8be414499f2914475116e2a440423f9c6df3155bec3534f6a01af1b0"
+  },
+  "PDFSHA256": "4bb3604fe535e50ed9de6a0e035013ad4502c2eeb419db5d836c31651372e124",
+  "PNGSHA256": "67d84743fc59403454be15991e8ba2d357e658150cef1812d32691926a26ee8d"
+}
