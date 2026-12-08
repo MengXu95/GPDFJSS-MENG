@@ -60,44 +60,44 @@
 \citation{riquelme2015performance}
 \citation{xu2026pslgp}
 \citation{xu2023genetic}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Overall framework of MPSLGP. The upper row depicts single-task PSLGP learning across preferences; the lower row adds preference-region-aware transfer and offspring-based feedback. Balanced brood recombination and preselection retain $N$ individuals for simulation, and the resulting evaluations update the transfer utilities before the next breeding cycle.}}{4}{figure.1}\protected@file@percent }
-\newlabel{fig:overall-framework}{{1}{4}{Overall framework of MPSLGP. The upper row depicts single-task PSLGP learning across preferences; the lower row adds preference-region-aware transfer and offspring-based feedback. Balanced brood recombination and preselection retain $N$ individuals for simulation, and the resulting evaluations update the transfer utilities before the next breeding cycle}{figure.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Overall framework of MPSLGP. The top row shows within-task PSLGP learning across preferences, and the bottom row adds preference-region-aware transfer and offspring feedback. Balanced brood preselection retains $N$ individuals per generation, and their simulated outcomes update the transfer utilities before the next breeding cycle.}}{4}{figure.1}\protected@file@percent }
+\newlabel{fig:overall-framework}{{1}{4}{Overall framework of MPSLGP. The top row shows within-task PSLGP learning across preferences, and the bottom row adds preference-region-aware transfer and offspring feedback. Balanced brood preselection retains $N$ individuals per generation, and their simulated outcomes update the transfer utilities before the next breeding cycle}{figure.1}{}}
 \newlabel{eq:conditioned-heuristic}{{5}{4}{Preference-Conditioned Representation and Learning}{equation.5}{}}
 \newlabel{eq:preference-list}{{7}{4}{Preference-Conditioned Representation and Learning}{equation.7}{}}
 \newlabel{eq:scalar}{{8}{4}{Preference-Conditioned Representation and Learning}{equation.8}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Task-Local Evaluation and Preselection}{4}{subsection.3.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Preference-conditioned individual representation and deployment. Each individual pairs a task label with sequencing and routing trees that take shop-state features and preference weights $w_1,w_2$ (the components of $\boldsymbol  {\lambda }$). The example expressions and outcomes illustrate how varying the weights shifts decisions within a fixed tree pair.}}{5}{figure.2}\protected@file@percent }
-\newlabel{fig:individual-representation}{{2}{5}{Preference-conditioned individual representation and deployment. Each individual pairs a task label with sequencing and routing trees that take shop-state features and preference weights $w_1,w_2$ (the components of $\boldsymbol {\lambda }$). The example expressions and outcomes illustrate how varying the weights shifts decisions within a fixed tree pair}{figure.2}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-C}1}Task Assignment and Accurate Evaluation}{5}{subsubsection.3.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-C}1}Task Assignment and Accurate Evaluation}{4}{subsubsection.3.3.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Preference-conditioned individual representation and deployment. Each individual pairs a task label $z=t$ with sequencing and routing trees driven by shop-state features $\mathbf  {s}$ and preference weights $w_1,w_2$. Varying $\boldsymbol  {\lambda }$ shifts decisions using the same trained tree pair (illustrative expressions and trade-offs).}}{5}{figure.2}\protected@file@percent }
+\newlabel{fig:individual-representation}{{2}{5}{Preference-conditioned individual representation and deployment. Each individual pairs a task label $z=t$ with sequencing and routing trees driven by shop-state features $\mathbf {s}$ and preference weights $w_1,w_2$. Varying $\boldsymbol {\lambda }$ shifts decisions using the same trained tree pair (illustrative expressions and trade-offs)}{figure.2}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-C}2}Task-Local Cross-Preference Estimation}{5}{subsubsection.3.3.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-C}3}Task-Local References}{5}{subsubsection.3.3.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Adaptive Knowledge Transfer}{6}{subsection.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Adaptive Knowledge Transfer}{5}{subsection.3.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Preference-region-aware transfer and offspring feedback. The primary parent's task $r_0$ and the upcoming main preference select region $k\in \{0,\ldots  ,4\}$ in the utility table, and a budgeted softmax gate chooses between local and cross-task mating. After all-swap crossover and node-share task inheritance, surviving offspring update $U(r,d,k)$ against a matched same-generation local baseline.}}{6}{figure.3}\protected@file@percent }
+\newlabel{fig:adaptive-transfer}{{3}{6}{Preference-region-aware transfer and offspring feedback. The primary parent's task $r_0$ and the upcoming main preference select region $k\in \{0,\ldots ,4\}$ in the utility table, and a budgeted softmax gate chooses between local and cross-task mating. After all-swap crossover and node-share task inheritance, surviving offspring update $U(r,d,k)$ against a matched same-generation local baseline}{figure.3}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-D}1}Preference Regions}{6}{subsubsection.3.4.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-D}2}No-Transfer Gate and Donor Selection}{6}{subsubsection.3.4.2}\protected@file@percent }
 \newlabel{eq:probability}{{10}{6}{No-Transfer Gate and Donor Selection}{equation.10}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-D}3}Crossover and Task Inheritance}{6}{subsubsection.3.4.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-E}}Offspring-Based Transfer Feedback}{6}{subsection.3.5}\protected@file@percent }
-\newlabel{eq:improvement}{{12}{6}{Offspring-Based Transfer Feedback}{equation.12}{}}
-\newlabel{eq:contribution}{{13}{6}{Offspring-Based Transfer Feedback}{equation.13}{}}
-\newlabel{eq:update}{{14}{6}{Offspring-Based Transfer Feedback}{equation.14}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-F}}Transfer-Control Procedure}{6}{subsection.3.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Preference-region-aware transfer in the shared GP heuristic space $\mathcal  {X}$. (a) The upcoming main preference selects region $k$, where directed utility $U(r,d,k)$ is compared with the local-mating reference $U_0$. (b)--(c) Within the same explored task regions $S_1$ and $S_2$ (overlap $S_1\cap S_2$), higher utility in region~3 ($U(1,2,3)>U_0$) favours cross-task mating, whereas lower utility in region~1 ($U(1,2,1)<U_0$) favours local mating; in both cases, the softmax gate adjusts mating probabilities rather than forcing a deterministic choice. (d) After all-swap crossover, task inheritance and local simulation, surviving offspring update $U(r,d,k)$ against a matched local baseline.}}{7}{figure.4}\protected@file@percent }
+\newlabel{fig:regional-transfer}{{4}{7}{Preference-region-aware transfer in the shared GP heuristic space $\mathcal {X}$. (a) The upcoming main preference selects region $k$, where directed utility $U(r,d,k)$ is compared with the local-mating reference $U_0$. (b)--(c) Within the same explored task regions $S_1$ and $S_2$ (overlap $S_1\cap S_2$), higher utility in region~3 ($U(1,2,3)>U_0$) favours cross-task mating, whereas lower utility in region~1 ($U(1,2,1)<U_0$) favours local mating; in both cases, the softmax gate adjusts mating probabilities rather than forcing a deterministic choice. (d) After all-swap crossover, task inheritance and local simulation, surviving offspring update $U(r,d,k)$ against a matched local baseline}{figure.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-E}}Offspring-Based Transfer Feedback}{7}{subsection.3.5}\protected@file@percent }
+\newlabel{eq:improvement}{{12}{7}{Offspring-Based Transfer Feedback}{equation.12}{}}
+\newlabel{eq:contribution}{{13}{7}{Offspring-Based Transfer Feedback}{equation.13}{}}
+\newlabel{eq:update}{{14}{7}{Offspring-Based Transfer Feedback}{equation.14}{}}
 \citation{xu2026pslgp}
 \citation{xu2026pslgp}
 \citation{zhang2019evolving}
 \citation{zimmerman1993relative}
 \citation{xu2026pslgp}
 \citation{xu2026pslgp}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Preference-region-aware transfer and offspring feedback. The primary parent's task and the upcoming main preference index the utility table, and a budgeted gate chooses between local and cross-task mating. Feedback is credited to the child's inherited task using actual simulated outcomes. The five cells are labelled $1$--$5$ for readability and correspond to indices $k=0,\ldots  ,4$ in the equations.}}{7}{figure.3}\protected@file@percent }
-\newlabel{fig:adaptive-transfer}{{3}{7}{Preference-region-aware transfer and offspring feedback. The primary parent's task and the upcoming main preference index the utility table, and a budgeted gate chooses between local and cross-task mating. Feedback is credited to the child's inherited task using actual simulated outcomes. The five cells are labelled $1$--$5$ for readability and correspond to indices $k=0,\ldots ,4$ in the equations}{figure.3}{}}
-\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces MPSLGP transfer and feedback}}{7}{algorithm.1}\protected@file@percent }
-\newlabel{alg:mpslgp}{{1}{7}{Transfer-Control Procedure}{algorithm.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {IV}Experiment Design}{7}{section.4}\protected@file@percent }
-\newlabel{sec:experiment-design}{{IV}{7}{Experiment Design}{section.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Dataset}{7}{subsection.4.1}\protected@file@percent }
 \citation{xu2026pslgp}
 \citation{xu2026pslgp}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Preference-region-aware task transfer in MPSLGP. (a) The main preference selects region $k$, where $U(r,d,k)$ estimates how useful donor task $d$ is to receiving task $r$ and $U_0$ serves as the fixed reference for local mating. (b)--(c) $S_1$ and $S_2$ depict task-specific regions in the GP heuristic space $\mathcal  {X}$ with overlap $S_1\cap S_2$. In (b), $U(1,2,3)>U_0$ gives task~2 more softmax weight than local mating for task~1 in region~3; in (c), $U(1,2,1)<U_0$ tilts the gate back towards local mating in region~1. These utilities adjust the budgeted mating probabilities rather than forcing a deterministic choice. The child shown inherits task~1. (d) Offspring survival and improvement relative to a matched local baseline update the utility for the inherited receiving task, donor task and preference region.}}{8}{figure.4}\protected@file@percent }
-\newlabel{fig:regional-transfer}{{4}{8}{Preference-region-aware task transfer in MPSLGP. (a) The main preference selects region $k$, where $U(r,d,k)$ estimates how useful donor task $d$ is to receiving task $r$ and $U_0$ serves as the fixed reference for local mating. (b)--(c) $S_1$ and $S_2$ depict task-specific regions in the GP heuristic space $\mathcal {X}$ with overlap $S_1\cap S_2$. In (b), $U(1,2,3)>U_0$ gives task~2 more softmax weight than local mating for task~1 in region~3; in (c), $U(1,2,1)<U_0$ tilts the gate back towards local mating in region~1. These utilities adjust the budgeted mating probabilities rather than forcing a deterministic choice. The child shown inherits task~1. (d) Offspring survival and improvement relative to a matched local baseline update the utility for the inherited receiving task, donor task and preference region}{figure.4}{}}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces MPSLGP transfer and feedback}}{8}{algorithm.1}\protected@file@percent }
+\newlabel{alg:mpslgp}{{1}{8}{Transfer-Control Procedure}{algorithm.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-F}}Transfer-Control Procedure}{8}{subsection.3.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Experiment Design}{8}{section.4}\protected@file@percent }
+\newlabel{sec:experiment-design}{{IV}{8}{Experiment Design}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Dataset}{8}{subsection.4.1}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces The ten DFJSS scenarios used in PSLGP~\cite  {xu2026pslgp}}}{8}{table.1}\protected@file@percent }
 \newlabel{tab:pslgp-scenarios}{{I}{8}{The ten DFJSS scenarios used in PSLGP~\cite {xu2026pslgp}}{table.1}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Simulation settings reported for PSLGP~\cite  {xu2026pslgp}}}{8}{table.2}\protected@file@percent }
@@ -111,25 +111,25 @@
 \@writefile{toc}{\contentsline {section}{\numberline {V}Results}{9}{section.5}\protected@file@percent }
 \newlabel{sec:results}{{V}{9}{Results}{section.5}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Test Performance}{9}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Comparison Under Matched Population Budgets}{9}{subsection.5.2}\protected@file@percent }
+\newlabel{sec:matched-population-budget}{{\mbox  {V-B}}{9}{\mm {Comparison Under Matched Population Budgets}}{subsection.5.2}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Parameter setting for GP-based methods.}}{10}{table.4}\protected@file@percent }
 \newlabel{tab:common-parameters}{{IV}{10}{Parameter setting for GP-based methods}{table.4}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces MPSLGP adaptive-transfer settings}}{10}{table.5}\protected@file@percent }
 \newlabel{tab:transfer-parameters}{{V}{10}{MPSLGP adaptive-transfer settings}{table.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Comparison Under Matched Population Budgets}{10}{subsection.5.2}\protected@file@percent }
-\newlabel{sec:matched-population-budget}{{\mbox  {V-B}}{10}{\mm {Comparison Under Matched Population Budgets}}{subsection.5.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Training Time}{10}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}Ablation Study}{10}{subsection.5.4}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Matched-budget generation-50 test performance: mean(std) of HV, IGD and GD over 30 seeds per group--scenario. Bounds and reference fronts are shared within each scenario. At baseline entries, $(\uparrow )$, $(\downarrow )$ and $(=)$ denote MPSLGP's significant advantage, disadvantage and nonsignificant difference under the unadjusted paired Wilcoxon test at $\alpha =0.05$. Bold identifies the best unrounded mean.}}{11}{table.6}\protected@file@percent }
 \newlabel{tab:latest-main-quality}{{VI}{11}{\mm {Matched-budget generation-50 test performance: mean(std) of HV, IGD and GD over 30 seeds per group--scenario. Bounds and reference fronts are shared within each scenario. At baseline entries, $(\uparrow )$, $(\downarrow )$ and $(=)$ denote MPSLGP's significant advantage, disadvantage and nonsignificant difference under the unadjusted paired Wilcoxon test at $\alpha =0.05$. Bold identifies the best unrounded mean.}}{table.6}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces Matched-budget training time: mean (standard deviation), in minutes, over 30 seeds per group. Joint MPSLGP time is counted once; independent task times are summed for PSLGP and NSGPII.}}{11}{table.7}\protected@file@percent }
 \newlabel{tab:latest-training-time}{{VII}{11}{\mm {Matched-budget training time: mean (standard deviation), in minutes, over 30 seeds per group. Joint MPSLGP time is counted once; independent task times are summed for PSLGP and NSGPII.}}{table.7}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}Ablation Study}{11}{subsection.5.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {VI}Further Analysis}{11}{section.6}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-A}}Shared and Task-Specific Tree Structure Analyses}{11}{subsection.6.1}\protected@file@percent }
 \newlabel{sec:learned-tree-structures}{{\mbox  {VI-A}}{11}{Shared and Task-Specific Tree Structure Analyses}{subsection.6.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-B}}Task-Specific Effects of Preference Inputs}{11}{subsection.6.2}\protected@file@percent }
+\newlabel{sec:tree-preference-effects}{{\mbox  {VI-B}}{11}{Task-Specific Effects of Preference Inputs}{subsection.6.2}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Generation-50 test performance corresponding to Table~\ref {tab:latest-main-quality}. Points and horizontal bars show means and standard deviations over 30 seeds.}}{12}{figure.5}\protected@file@percent }
 \newlabel{fig:latest-main-quality}{{5}{12}{\mm {Generation-50 test performance corresponding to Table~\ref {tab:latest-main-quality}. Points and horizontal bars show means and standard deviations over 30 seeds.}}{figure.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-B}}Task-Specific Effects of Preference Inputs}{12}{subsection.6.2}\protected@file@percent }
-\newlabel{sec:tree-preference-effects}{{\mbox  {VI-B}}{12}{Task-Specific Effects of Preference Inputs}{subsection.6.2}{}}
 \newlabel{eq:case-tree-s1}{{16}{12}{Task-Specific Effects of Preference Inputs}{equation.16}{}}
 \newlabel{eq:case-tree-s3}{{17}{12}{Task-Specific Effects of Preference Inputs}{equation.17}{}}
 \newlabel{eq:case-tree-s5}{{18}{12}{Task-Specific Effects of Preference Inputs}{equation.18}{}}
@@ -154,13 +154,13 @@
 \bibcite{liang2026evoamc}{7}
 \bibcite{yi2025dynamic}{8}
 \bibcite{chen2026reinforcement}{9}
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Generation-50 sequencing trees for R4, seed~0. Circles mark operators and boxes mark terminals. Light blue A and light orange B highlight subtrees shared by S3 and S5; grey U blocks mark task-specific examples. Preference inputs $w_1$ and $w_2$ are shown in blue and orange, respectively. WR = WKR and TR = TRANT.}}{14}{figure.6}\protected@file@percent }
-\newlabel{fig:learned-sequencing-trees}{{6}{14}{\mm {Generation-50 sequencing trees for R4, seed~0. Circles mark operators and boxes mark terminals. Light blue A and light orange B highlight subtrees shared by S3 and S5; grey U blocks mark task-specific examples. Preference inputs $w_1$ and $w_2$ are shown in blue and orange, respectively. WR = WKR and TR = TRANT.}}{figure.6}{}}
-\@writefile{toc}{\contentsline {section}{References}{14}{section*.1}\protected@file@percent }
 \bibcite{luo2025fully}{10}
 \bibcite{zychowski2026multiobjective}{11}
 \bibcite{chen2025optimizing}{12}
 \bibcite{yao2024novel}{13}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Generation-50 sequencing trees for R4, seed~0. Circles mark operators and boxes mark terminals. Light blue A and light orange B highlight subtrees shared by S3 and S5; grey U blocks mark task-specific examples. Preference inputs $w_1$ and $w_2$ are shown in blue and orange, respectively. WR = WKR and TR = TRANT.}}{14}{figure.6}\protected@file@percent }
+\newlabel{fig:learned-sequencing-trees}{{6}{14}{\mm {Generation-50 sequencing trees for R4, seed~0. Circles mark operators and boxes mark terminals. Light blue A and light orange B highlight subtrees shared by S3 and S5; grey U blocks mark task-specific examples. Preference inputs $w_1$ and $w_2$ are shown in blue and orange, respectively. WR = WKR and TR = TRANT.}}{figure.6}{}}
+\@writefile{toc}{\contentsline {section}{References}{14}{section*.1}\protected@file@percent }
 \bibcite{roshanaei2013mathematical}{14}
 \bibcite{fattahi2007mathematical}{15}
 \bibcite{vieira2003rescheduling}{16}
@@ -173,15 +173,15 @@
 \bibcite{hansen2010variable}{23}
 \bibcite{su2025decentralized}{24}
 \bibcite{maenhout2024dynamic}{25}
-\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Generation-50 preference responses of the R4 and H3 heuristics at seed~0. Each panel evaluates one fixed sequencing--routing tree pair across 200 preferences, where larger $w_1$ puts more weight on Objective~1. Objectives are normalised with MPSLGP-only scenario bounds.}}{15}{figure.7}\protected@file@percent }
-\newlabel{fig:latest-preference-response}{{7}{15}{\mm {Generation-50 preference responses of the R4 and H3 heuristics at seed~0. Each panel evaluates one fixed sequencing--routing tree pair across 200 preferences, where larger $w_1$ puts more weight on Objective~1. Objectives are normalised with MPSLGP-only scenario bounds.}}{figure.7}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Generation-50 Pareto-front analysis across 30 runs for R4 and H3 on scenarios~1 and~5. Each run contributes the nondominated outcomes of one fixed heuristic swept over 200 preferences. Solid lines show 50\% empirical attainment boundaries, and shaded bands span the 25--75\% boundaries. Both objectives are minimised.}}{15}{figure.8}\protected@file@percent }
-\newlabel{fig:latest-attainment}{{8}{15}{\mm {Generation-50 Pareto-front analysis across 30 runs for R4 and H3 on scenarios~1 and~5. Each run contributes the nondominated outcomes of one fixed heuristic swept over 200 preferences. Solid lines show 50\% empirical attainment boundaries, and shaded bands span the 25--75\% boundaries. Both objectives are minimised.}}{figure.8}{}}
 \bibcite{koza1994genetic}{26}
 \bibcite{guo2024improved}{27}
 \bibcite{zhang2024survey}{28}
 \bibcite{zhou2020automatic}{29}
 \bibcite{luo2020dynamic}{30}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Generation-50 preference responses of the R4 and H3 heuristics at seed~0. Each panel evaluates one fixed sequencing--routing tree pair across 200 preferences, where larger $w_1$ puts more weight on Objective~1. Objectives are normalised with MPSLGP-only scenario bounds.}}{15}{figure.7}\protected@file@percent }
+\newlabel{fig:latest-preference-response}{{7}{15}{\mm {Generation-50 preference responses of the R4 and H3 heuristics at seed~0. Each panel evaluates one fixed sequencing--routing tree pair across 200 preferences, where larger $w_1$ puts more weight on Objective~1. Objectives are normalised with MPSLGP-only scenario bounds.}}{figure.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Generation-50 Pareto-front analysis across 30 runs for R4 and H3 on scenarios~1 and~5. Each run contributes the nondominated outcomes of one fixed heuristic swept over 200 preferences. Solid lines show 50\% empirical attainment boundaries, and shaded bands span the 25--75\% boundaries. Both objectives are minimised.}}{15}{figure.8}\protected@file@percent }
+\newlabel{fig:latest-attainment}{{8}{15}{\mm {Generation-50 Pareto-front analysis across 30 runs for R4 and H3 on scenarios~1 and~5. Each run contributes the nondominated outcomes of one fixed heuristic swept over 200 preferences. Solid lines show 50\% empirical attainment boundaries, and shaded bands span the 25--75\% boundaries. Both objectives are minimised.}}{figure.8}{}}
 \bibcite{song2023flexible}{31}
 \bibcite{gupta2015multifactorial}{32}
 \bibcite{zhang2021surrogate}{33}

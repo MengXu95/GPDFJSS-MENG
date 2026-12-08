@@ -14,11 +14,11 @@ if ((Test-Path -LiteralPath $mergePath) -or (Test-Path -LiteralPath $mergePdf)) 
 }
 $font = 'Comic Sans MS'
 $designWidth = 1296
-$designHeight = 920
-$slideWidth = 1944
-$slideHeight = 1188
+$designHeight = 842
+$slideWidth = 1800
+$slideHeight = 1044
 $titleFontSize = [single]28
-$contentFontSize = [single]24
+$contentFontSize = [single]28
 $ink = '111111'
 $blue = '2563EB'
 $orange = 'F97316'
@@ -159,37 +159,39 @@ function Region($name, $x, $vertices, $fill, $stroke, $transparency = 0.30) {
 }
 
 function Tree($name, $x, $y, $accent, $transfer = $false, $scale = 1) {
-    Line "$name left edge" ($x + 24 * $scale) $y $x ($y + 30 * $scale) $accent 1.8 $false
-    Line "$name right edge" ($x + 24 * $scale) $y ($x + 48 * $scale) ($y + 30 * $scale) $accent 1.8 $false
-    Shape "$name root" ($x + 14 * $scale) ($y - 10 * $scale) (20 * $scale) (20 * $scale) $accent '' 9
-    Shape "$name left terminal" ($x - 10 * $scale) ($y + 20 * $scale) (20 * $scale) (20 * $scale) $accent '' 9
+    $d = 27 * $scale
+    $r = $d / 2
+    Line "$name left edge" ($x + 24 * $scale) $y $x ($y + 30 * $scale) $accent 1.9 $false
+    Line "$name right edge" ($x + 24 * $scale) $y ($x + 48 * $scale) ($y + 30 * $scale) $accent 1.9 $false
+    Shape "$name root" ($x + 24 * $scale - $r) ($y - $r) $d $d $accent '' 9
+    Shape "$name left terminal" ($x - $r) ($y + 30 * $scale - $r) $d $d $accent '' 9
     $leaf = if ($transfer) { $orange } else { $accent }
-    Shape "$name right terminal" ($x + 38 * $scale) ($y + 20 * $scale) (20 * $scale) (20 * $scale) $leaf '' 9
+    Shape "$name right terminal" ($x + 48 * $scale - $r) ($y + 30 * $scale - $r) $d $d $leaf '' 9
 }
 
 function RuleNode($name, $x, $y, $accent, $transfer = $false) {
     $pale = if ($accent -eq $orange) { 'FFF1E3' } else { 'EDF3FF' }
-    Shape "$name halo" ($x - 49) ($y - 49) 98 98 $pale '' 9
-    Shape "$name ring" ($x - 39) ($y - 39) 78 78 'FFFFFF' $accent 9 2.3
-    Tree "$name sequencing" ($x - 28) ($y - 8) $accent $transfer 0.45
-    Tree "$name routing" ($x + 6) ($y - 8) $accent $false 0.45
+    Shape "$name halo" ($x - 51) ($y - 51) 102 102 $pale '' 9
+    Shape "$name ring" ($x - 41) ($y - 41) 82 82 'FFFFFF' $accent 9 2.3
+    Tree "$name sequencing" ($x - 29) ($y - 8) $accent $transfer 0.45
+    Tree "$name routing" ($x + 7.4) ($y - 8) $(if ($transfer) { $orange } else { $accent }) $false 0.45
 }
 
 function SearchMap($name, $x, $region, $useful) {
     $heading = if ($useful) { '(b) More cross-task mating' } else { '(c) More same-task mating' }
-    Label "$name heading" $x 170 600 36 $heading $ink $true -Title
-    Shape "$name common representation" $x 220 600 354 'FAFBFD' 'CFD7E3' 5
-    Shape "$name context chip" ($x + 16) 232 142 40 'E8DCF3' '' 5
-    Label "$name region" ($x + 16) 234 142 35 "k = $region" $purple $true
+    Label "$name heading" $x 152 600 40 $heading $ink $true -Title
+    Shape "$name common representation" $x 198 600 342 'FAFBFD' 'CFD7E3' 5
+    Shape "$name context chip" ($x + 14) 208 142 40 'E8DCF3' '' 5
+    Label "$name region" ($x + 14) 210 142 36 "k = $region" $purple $true
     $utility = if ($useful) { "U(1,2,$region) > U$sub0" } else { "U(1,2,$region) < U$sub0" }
-    Label "$name utility" ($x + 192) 234 382 35 $utility $(if ($useful) { 'C2410C' } else { $blue })
+    Label "$name utility" ($x + 178) 210 406 36 $utility $(if ($useful) { 'C2410C' } else { $blue })
 
-    $task1 = @(@(42, 354), @(108, 320), @(230, 312), @(329, 345),
-        @(392, 416), @(408, 472), @(350, 517), @(220, 527),
-        @(85, 526), @(34, 487), @(24, 414))
-    $task2 = @(@(268, 349), @(365, 313), @(476, 311), @(564, 351),
-        @(582, 426), @(562, 498), @(490, 526), @(363, 526),
-        @(269, 508), @(229, 433), @(235, 381))
+    $task1 = @(@(42, 330), @(108, 296), @(230, 288), @(329, 321),
+        @(392, 392), @(408, 448), @(350, 493), @(220, 503),
+        @(85, 502), @(34, 463), @(24, 390))
+    $task2 = @(@(268, 325), @(365, 289), @(476, 287), @(564, 327),
+        @(582, 402), @(562, 474), @(490, 502), @(363, 502),
+        @(269, 484), @(229, 409), @(235, 357))
     $overlap = IntersectRegions $task1 $task2
     if ($overlap.Count -lt 3) { throw 'Task footprints must have a nonempty overlap.' }
     foreach ($footprint in @($task1, $task2)) {
@@ -207,7 +209,7 @@ function SearchMap($name, $x, $region, $useful) {
     Region "$name Task 1 boundary" $x $task1 '' $blue
     Region "$name Task 2 boundary" $x $task2 '' $orange
 
-    $nodes = @(@(35, 403), @(205, 394), @(277, 327), @(370, 355), @(554, 427), @(453, 513), @(205, 530))
+    $nodes = @(@(35, 379), @(205, 370), @(277, 303), @(370, 331), @(554, 403), @(453, 489), @(205, 506))
     $edges = @(@(0, 1), @(1, 2), @(1, 6), @(2, 3), @(3, 4), @(3, 5), @(4, 5), @(5, 6))
     foreach ($edge in $edges) {
         $a = $nodes[$edge[0]]
@@ -218,9 +220,9 @@ function SearchMap($name, $x, $region, $useful) {
         Shape "$name unselected neighbour $($node[0])" ($x + $node[0] - 5) ($node[1] - 5) 10 10 'CCD4E3' '' 9
     }
 
-    $primaryPath = @(@(($x + 150), 378), @(($x + 211), 386), @(($x + 265), 423), @(($x + 307), 450))
-    $donorPath = @(@(($x + 479), 394), @(($x + 470), 455), @(($x + 431), 478), @(($x + 382), 478))
-    $localPath = @(@(($x + 133), 495), @(($x + 189), 526), @(($x + 253), 526), @(($x + 302), 492))
+    $primaryPath = @(@(($x + 150), 354), @(($x + 211), 362), @(($x + 265), 399), @(($x + 307), 426))
+    $donorPath = @(@(($x + 479), 370), @(($x + 470), 431), @(($x + 431), 454), @(($x + 382), 454))
+    $localPath = @(@(($x + 133), 471), @(($x + 189), 502), @(($x + 253), 502), @(($x + 302), 468))
     Curve "$name primary contribution" $primaryPath $blue 3
     if ($useful) {
         Curve "$name transfer glow" $donorPath $orange 14 $false $true
@@ -231,16 +233,16 @@ function SearchMap($name, $x, $region, $useful) {
         Curve "$name local glow" $localPath $blue 14 $false $true
         Curve "$name emphasized local contribution" $localPath $blue 5
     }
-    RuleNode "$name primary parent" ($x + 115) 354 $blue
-    RuleNode "$name donor parent" ($x + 488) 354 $orange
-    RuleNode "$name local parent" ($x + 91) 482 $blue
-    RuleNode "$name example child" ($x + 340) 478 $blue $useful
-    Label "$name primary task" ($x + 8) 283 206 34 "Task 1: S$sub1" $blue $true
-    Label "$name overlap label" ($x + 215) 283 180 34 "S$sub1 $intersection S$sub2" $purple $true
-    Line "$name overlap pointer" ($x + 305) 318 ($x + 305) 366 $purple 1.5
-    Label "$name donor task" ($x + 398) 283 194 34 "Task 2: S$sub2" 'C2410C' $true
-    Label "$name local parent label" ($x + 8) 537 194 34 'Local parent' $blue
-    Label "$name example child label" ($x + 224) 537 256 34 'Child: task 1' $ink
+    RuleNode "$name primary parent" ($x + 115) 330 $blue
+    RuleNode "$name donor parent" ($x + 488) 330 $orange
+    RuleNode "$name local parent" ($x + 91) 458 $blue
+    RuleNode "$name example child" ($x + 340) 454 $blue $useful
+    Label "$name primary task" ($x + 6) 256 212 36 "Task 1: S$sub1" $blue $true
+    Label "$name overlap label" ($x + 212) 256 186 36 "S$sub1 $intersection S$sub2" $purple $true
+    Line "$name overlap pointer" ($x + 305) 294 ($x + 305) 342 $purple 1.5
+    Label "$name donor task" ($x + 392) 256 202 36 "Task 2: S$sub2" 'C2410C' $true
+    Label "$name local parent label" ($x + 6) 504 220 36 'Local parent' $blue
+    Label "$name example child label" ($x + 224) 504 270 36 'Child: task 1' $ink
 }
 
 $app = New-Object -ComObject PowerPoint.Application
@@ -256,45 +258,45 @@ try {
     $slide.Background.Fill.Solid()
     $slide.Background.Fill.ForeColor.RGB = Color 'FFFFFF'
 
-    Label 'Preference heading' 32 10 1232 38 '(a) Preference-indexed transfer' $ink $true 1 -Title
+    Label 'Preference heading' 32 8 1232 40 '(a) Preference region' $ink $true 1 -Title
     $cellWidth = 104
     for ($k = 0; $k -lt 5; $k++) {
         $active = $k -eq 3
-        Shape "Preference region $k" (32 + $k * $cellWidth) 68 $cellWidth 44 $(if ($active) { 'E8DCF3' } else { 'F3F4F6' }) $(if ($active) { $purple } else { 'CFD7E3' }) 1 $(if ($active) { 2.5 } else { 1 })
-        Label "Preference region $k label" (32 + $k * $cellWidth) 71 $cellWidth 36 "k = $k" $(if ($active) { $purple } else { $gray }) $active
+        Shape "Preference region $k" (32 + $k * $cellWidth) 56 $cellWidth 44 $(if ($active) { 'E8DCF3' } else { 'F3F4F6' }) $(if ($active) { $purple } else { 'CFD7E3' }) 1 $(if ($active) { 2.5 } else { 1 })
+        Label "Preference region $k label" (32 + $k * $cellWidth) 59 $cellWidth 38 "k = $k" $(if ($active) { $purple } else { $gray }) $active
     }
-    Label 'Preference direction' 32 118 520 38 "Objective 2 $leftArrow $lambda$sub1 $arrow Objective 1" $gray
-    Label 'Preference example' 578 62 686 38 "Next evaluation: $lambda$sub1 = 0.70 $arrow k = 3" $purple $true
-    Label 'Gate index' 578 100 686 38 "Compare U(r$sub0,d,k) with U$sub0  (K = 5)" $ink
-    Line 'Current region guide' 396 158 396 168 $purple 1.6
+    Label 'Preference direction' 32 104 520 38 "Obj. 2 $leftArrow $lambda$sub1 $arrow Obj. 1" $gray
+    Label 'Preference example' 602 52 660 40 "$lambda$sub1 = 0.70 $arrow k = 3" $purple $true 1
+    Label 'Gate index' 602 92 660 40 "Compare U(r$sub0,d,k) vs. U$sub0" $ink $false 1
+    Line 'Current region guide' 396 138 396 154 $purple 1.8
 
     SearchMap 'Region 3' 32 3 $true
     SearchMap 'Region 1' 664 1 $false
-    Label 'Common rule space' 32 588 1232 38 "S$sub1, S$sub2 lie in shared GP space X; overlap alone does not decide transfer." $gray
+    Label 'Common rule space' 32 544 1232 40 "Shared GP heuristic space X" $gray
 
-    Label 'Feedback heading' 32 636 1232 38 '(d) Actual offspring update the transfer gate' $ink $true 1 -Title
+    Label 'Feedback heading' 32 588 1232 40 '(d) Offspring-based utility update' $ink $true 1 -Title
     $positions = @(32, 347, 662, 977)
-    $titles = @('One-tree crossover', 'Task inheritance', 'Local evaluation', 'Utility feedback')
+    $titles = @('All-swap crossover', 'Task inheritance', 'Local evaluation', 'Utility feedback')
     for ($i = 0; $i -lt 4; $i++) {
-        Shape "Step $i panel" $positions[$i] 688 285 174 'FFFFFF' $(if ($i -eq 3) { $purple } else { 'B4C7E7' }) 5
-        Shape "Step $i heading background" ($positions[$i] + 2) 690 281 42 $(if ($i -eq 3) { 'E8DCF3' } else { 'EDF3FF' }) '' 5
-        Label "Step $i title" ($positions[$i] + 2) 691 281 38 $titles[$i] $ink $true -Title
-        if ($i -lt 3) { Line "Step $i to next" ($positions[$i] + 287) 789 ($positions[$i + 1] - 4) 789 $gray 2.1 }
+        Shape "Step $i panel" $positions[$i] 634 285 162 'FFFFFF' $(if ($i -eq 3) { $purple } else { 'B4C7E7' }) 5
+        Shape "Step $i heading background" ($positions[$i] + 2) 636 281 42 $(if ($i -eq 3) { 'E8DCF3' } else { 'EDF3FF' }) '' 5
+        Label "Step $i title" ($positions[$i] + 2) 637 281 40 $titles[$i] $ink $true -Title
+        if ($i -lt 3) { Line "Step $i to next" ($positions[$i] + 287) 730 ($positions[$i + 1] - 4) 730 $gray 2.1 }
     }
-    Tree 'Sequencing with donor fragment' 93 761 $blue $true
-    Tree 'Unchanged routing tree' 213 761 $blue
-    Label 'Changed tree' 47 808 133 38 'change' $gray
-    Label 'Unchanged tree' 178 808 128 38 'keep' $gray
-    Label 'Inheritance content' 357 742 265 111 "Node shares set r`nRecord event ID`nCredit follows r" $ink
-    Label 'Evaluation content' 671 742 267 111 "Preselect + simulate`nSame task + seed`nReal local baseline" $ink
-    Label 'Update content' 986 742 267 111 "Survival + gain`nFailure penalties`nGroup by (r,d,k)" $ink
+    Tree 'Sequencing with donor fragment' 88 702 $blue $true
+    Tree 'Swapped routing tree' 216 702 $orange
+    Label 'Changed tree' 42 752 142 38 'subtree' $gray
+    Label 'Swapped tree' 174 752 134 38 'swap' $orange
+    Label 'Inheritance content' 352 694 276 92 "Node share $arrow r`nTag event ID" $ink
+    Label 'Evaluation content' 666 694 278 92 "Preselect & sim.`nLocal baseline b" $ink
+    Label 'Update content' 982 694 276 92 "Gain & survival`nUpdate U(r,d,k)" $ink
 
-    Line 'Feedback down' 1117 864 1117 892 $purple 2 $false $true
-    Line 'Feedback return' 1117 892 16 892 $purple 2 $false $true
-    Line 'Feedback up' 16 892 16 53 $purple 2 $false $true
-    Line 'Feedback into preference gate' 16 53 578 53 $purple 2 $true $true
-    Shape 'Feedback caption white backing' 148 873 938 38 'FFFFFF' '' 1
-    Label 'Feedback caption' 148 873 938 38 'Count each event once; update utilities for the next gate.' $purple
+    Line 'Feedback down' 1117 798 1117 822 $purple 2 $false $true
+    Line 'Feedback return' 1117 822 16 822 $purple 2 $false $true
+    Line 'Feedback up' 16 822 16 48 $purple 2 $false $true
+    Line 'Feedback into preference gate' 16 48 590 48 $purple 2 $true $true
+    Shape 'Feedback caption white backing' 240 802 760 40 'FFFFFF' '' 1
+    Label 'Feedback caption' 240 802 760 40 'Update gate for next generation' $purple
 
     $slide.NotesPage.Shapes.Placeholders.Item(2).TextFrame.TextRange.Text = @'
 Preference-region-aware transfer in MPSLGP. All diagram elements are native editable PowerPoint shapes and text.
