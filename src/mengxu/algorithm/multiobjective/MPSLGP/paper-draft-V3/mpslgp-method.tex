@@ -159,7 +159,7 @@ MPSLGP evolves task-specific sequencing--routing tree pairs within a single shar
 
 \begin{figure*}[t]
 \centering
-\includegraphics[page=1,width=\textwidth]{figures/MPSLGP_Editable_Figures.pdf}
+\includegraphics[page=1,width=\textwidth]{figures/MPSLGP_Editable_Figures_Compact.pdf}
 \caption{Overall framework of MPSLGP. The top row shows within-task PSLGP learning across preferences, and the bottom row adds preference-region-aware transfer and offspring feedback. Balanced brood preselection retains $N$ individuals per generation, and their simulated outcomes update the transfer utilities before the next breeding cycle.}
 \label{fig:overall-framework}
 \end{figure*}
@@ -180,7 +180,7 @@ where $\mathbf{s}$ encodes the current shop state and $\boldsymbol{\lambda}$ is 
 
 \begin{figure*}[t]
 \centering
-\includegraphics[page=3,width=\textwidth]{figures/MPSLGP_Editable_Figures.pdf}
+\includegraphics[page=2,width=\textwidth]{figures/MPSLGP_Editable_Figures_Compact.pdf}
 \caption{Preference-conditioned individual representation and deployment. Each individual pairs a task label $z=t$ with sequencing and routing trees driven by shop-state features $\mathbf{s}$ and preference weights $w_1,w_2$. Varying $\boldsymbol{\lambda}$ shifts decisions using the same trained tree pair (illustrative expressions and trade-offs).}
 \label{fig:individual-representation}
 \end{figure*}
@@ -224,18 +224,11 @@ An individual's phenotype is the vector of sequencing and routing choices it mak
 Ideal points, nadir points, objective ranges and normalisation denominators are all tracked per task. Likewise, Pareto ranks and the reference fronts needed for HV, IGD and GD are computed within each task's own objective space.
 
 \subsection{Adaptive Knowledge Transfer}
-The transfer controller learns how helpful each donor task is for a given receiving task and preference region. Fig.~\ref{fig:adaptive-transfer} gives an overview of region lookup, gated mating, task inheritance and utility updates, and Fig.~\ref{fig:regional-transfer} illustrates how regional utility differences shape the transfer probabilities.
+The transfer controller learns how helpful each donor task is for a given receiving task and preference region. Fig.~\ref{fig:regional-transfer} illustrates the full mechanism: region lookup, preference-dependent mating probabilities in the shared GP space, all-swap crossover with task inheritance, and offspring-based utility updates.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[page=2,width=\textwidth]{figures/MPSLGP_Editable_Figures.pdf}
-\caption{Preference-region-aware transfer and offspring feedback. The primary parent's task $r_0$ and the upcoming main preference select region $k\in\{0,\ldots,4\}$ in the utility table, and a budgeted softmax gate chooses between local and cross-task mating. After all-swap crossover and node-share task inheritance, surviving offspring update $U(r,d,k)$ against a matched same-generation local baseline.}
-\label{fig:adaptive-transfer}
-\end{figure*}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[page=4,width=\textwidth]{figures/MPSLGP_Editable_Figures.pdf}
+\includegraphics[page=3,width=\textwidth]{figures/MPSLGP_Editable_Figures_Compact.pdf}
 \caption{Preference-region-aware transfer in the shared GP heuristic space $\mathcal{X}$.
 (a) The upcoming main preference selects region $k$, where directed utility $U(r,d,k)$ is compared with the local-mating reference $U_0$.
 (b)--(c) Within the same explored task regions $S_1$ and $S_2$ (overlap $S_1\cap S_2$), higher utility in region~3 ($U(1,2,3)>U_0$) favours cross-task mating, whereas lower utility in region~1 ($U(1,2,1)<U_0$) favours local mating; in both cases, the softmax gate adjusts mating probabilities rather than forcing a deterministic choice.
