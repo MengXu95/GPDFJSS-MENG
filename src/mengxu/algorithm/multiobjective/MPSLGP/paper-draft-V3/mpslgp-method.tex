@@ -157,12 +157,12 @@ What remains open at the intersection of these two lines is how to decide \emph{
 \subsection{Overall Framework}
 MPSLGP evolves task-specific sequencing--routing tree pairs within a single shared population, where every individual receives both shop-state features and objective preferences. Within each task, learning builds directly on PSLGP~\cite{xu2026pslgp}: cross-preference fitness aggregation, a phenotype-based $K$-nearest-neighbour (KNN) surrogate~\cite{hildebrandt2015using}, and brood recombination with surrogate preselection. Each individual carries a task label that pins its simulation environment, surrogate pool and normalisation reference to its own task, while balanced retention keeps task shares roughly equal across the population. During breeding, all three methods compared in this paper use the same crossover operator, which swaps subtrees at a common tree index and exchanges the other tree as a whole. To decide when and from whom to transfer, MPSLGP maintains directed task-pair utilities separately for each preference region, updating them from whether transferred offspring survive and beat a same-task, same-generation local baseline. Finally, parental node contributions determine which task a child inherits and which directed utility receives the feedback. Fig.~\ref{fig:overall-framework} illustrates how these components interact during training, and Algorithm~\ref{alg:mpslgp} outlines one transfer-and-feedback cycle.
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics[page=1,width=\textwidth]{figures/MPSLGP_Editable_Figures_Compact.pdf}
+\includegraphics[page=1,width=\columnwidth]{figures/MPSLGP_Editable_Figures_Compact.pdf}
 \caption{Overall framework of MPSLGP. The top row shows within-task PSLGP learning across preferences, and the bottom row adds preference-region-aware transfer and offspring feedback. Balanced brood preselection retains $N$ individuals per generation, and their simulated outcomes update the transfer utilities before the next breeding cycle.}
 \label{fig:overall-framework}
-\end{figure*}
+\end{figure}
 
 \subsection{Preference-Conditioned Representation and Learning}
 MPSLGP adopts the preference-conditioned representation of PSLGP~\cite{xu2026pslgp}. All tasks share the same two-tree layout, function set, and shop-state and preference terminals, so subtrees can be exchanged across tasks without translation. What MPSLGP adds is an explicit task label: the label decides \emph{where} an individual is evaluated, while the preference vector governs \emph{how} its two trees respond within that task. Formally, an individual is written as
@@ -178,12 +178,12 @@ where $r^{\mathrm{seq}}$ and $r^{\mathrm{route}}$ are the sequencing and routing
 \end{equation}
 where $\mathbf{s}$ encodes the current shop state and $\boldsymbol{\lambda}$ is the bi-objective preference vector, entering both trees through the terminals $w_1$ and $w_2$. Changing $w_1$ and $w_2$ lets the same tree pair produce different scheduling decisions across the preference simplex, while $z$ fixes its evaluation task. Fig.~\ref{fig:individual-representation} shows this representation together with an example of preference-conditioned deployment.
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics[page=2,width=\textwidth]{figures/MPSLGP_Editable_Figures_Compact.pdf}
+\includegraphics[page=2,width=\columnwidth]{figures/MPSLGP_Editable_Figures_Compact.pdf}
 \caption{Preference-conditioned individual representation and deployment. Each individual pairs a task label $z=t$ with sequencing and routing trees driven by shop-state features $\mathbf{s}$ and preference weights $w_1,w_2$. Varying $\boldsymbol{\lambda}$ shifts decisions using the same trained tree pair (illustrative expressions and trade-offs).}
 \label{fig:individual-representation}
-\end{figure*}
+\end{figure}
 
 Let
 \begin{equation}
@@ -226,15 +226,15 @@ Ideal points, nadir points, objective ranges and normalisation denominators are 
 \subsection{Adaptive Knowledge Transfer}
 The transfer controller learns how helpful each donor task is for a given receiving task and preference region. Fig.~\ref{fig:regional-transfer} illustrates the full mechanism: region lookup, preference-dependent mating probabilities in the shared GP space, all-swap crossover with task inheritance, and offspring-based utility updates.
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics[page=3,width=\textwidth]{figures/MPSLGP_Editable_Figures_Compact.pdf}
+\includegraphics[page=3,width=\columnwidth]{figures/MPSLGP_Editable_Figures_Compact.pdf}
 \caption{Preference-region-aware transfer in the shared GP heuristic space $\mathcal{X}$.
 (a) The upcoming main preference selects region $k$, where directed utility $U(r,d,k)$ is compared with the local-mating reference $U_0$.
 (b)--(c) Within the same explored task regions $S_1$ and $S_2$ (overlap $S_1\cap S_2$), higher utility in region~3 ($U(1,2,3)>U_0$) favours cross-task mating, whereas lower utility in region~1 ($U(1,2,1)<U_0$) favours local mating; in both cases, the softmax gate adjusts mating probabilities rather than forcing a deterministic choice.
 (d) After all-swap crossover, task inheritance and local simulation, surviving offspring update $U(r,d,k)$ against a matched local baseline.}
 \label{fig:regional-transfer}
-\end{figure*}
+\end{figure}
 
 \subsubsection{Preference Regions}
 Because transfer usefulness can shift along the Pareto front (for instance, a donor helpful under a flowtime preference may hurt under a tardiness preference), MPSLGP partitions the preference interval into $K$ equal regions. For two objectives, the active region is
