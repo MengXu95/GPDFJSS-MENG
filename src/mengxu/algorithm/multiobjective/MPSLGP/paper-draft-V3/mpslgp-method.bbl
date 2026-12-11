@@ -107,6 +107,12 @@ P.~Fattahi, M.~Saidi~Mehrabad, and F.~Jolai, ``Mathematical modeling and
   \emph{Journal of Intelligent Manufacturing}, vol.~18, no.~3, pp. 331--342,
   2007, doi: 10.1007/s10845-007-0026-8.
 
+\bibitem{lei2018two}
+D.~Lei, M.~Li, and L.~Wang, ``A two-phase meta-heuristic for multiobjective
+  flexible job shop scheduling problem with total energy consumption
+  threshold,'' \emph{IEEE transactions on cybernetics}, vol.~49, no.~3, pp.
+  1097--1109, 2018.
+
 \bibitem{vieira2003rescheduling}
 G.~E. Vieira, J.~W. Herrmann, and E.~Lin, ``Rescheduling manufacturing systems:
   A framework of strategies, policies, and methods,'' \emph{Journal of
@@ -118,15 +124,16 @@ X.~Wang, Y.~Lu, Q.~Ma, C.~Tian, L.~Yao, and T.~Zhang, ``A self-adaptive
   flexible job-shop scheduling problem in dynamic energy and production
   environments,'' \emph{Cluster Computing}, vol.~29, no.~13, p. 782, 2026.
 
-\bibitem{baker1983job}
-K.~R. Baker and J.~J. Kanet, ``Job shop scheduling with modified due dates,''
-  \emph{Journal of Operations Management}, vol.~4, no.~1, pp. 11--22, 1983.
+\bibitem{su2025decentralized}
+Y.~Su, H.~Dauod, B.~Ananthanarayanan, N.~S. Patel, and F.~Ju, ``Decentralized
+  genetic algorithm-based online rescheduling for semiconductor manufacturing
+  systems,'' \emph{IEEE Transactions on Automation Science and Engineering},
+  vol.~23, pp. 2282--2293, 2025.
 
-\bibitem{lei2018two}
-D.~Lei, M.~Li, and L.~Wang, ``A two-phase meta-heuristic for multiobjective
-  flexible job shop scheduling problem with total energy consumption
-  threshold,'' \emph{IEEE transactions on cybernetics}, vol.~49, no.~3, pp.
-  1097--1109, 2018.
+\bibitem{maenhout2024dynamic}
+B.~Maenhout and M.~Vanhoucke, ``Dynamic personnel rescheduling: insights and
+  recovery strategies,'' \emph{Journal of Scheduling}, vol.~27, no.~1, pp.
+  1--27, 2024.
 
 \bibitem{fuladi2024dynamic}
 S.~K. Fuladi and C.-S. Kim, ``Dynamic events in the flexible job-shop
@@ -149,16 +156,9 @@ P.~Hansen, N.~Mladenovi{\'c}, and J.~A. Moreno~Perez, ``Variable neighbourhood
   search: methods and applications,'' \emph{Annals of Operations Research},
   vol. 175, no.~1, pp. 367--407, 2010.
 
-\bibitem{su2025decentralized}
-Y.~Su, H.~Dauod, B.~Ananthanarayanan, N.~S. Patel, and F.~Ju, ``Decentralized
-  genetic algorithm-based online rescheduling for semiconductor manufacturing
-  systems,'' \emph{IEEE Transactions on Automation Science and Engineering},
-  vol.~23, pp. 2282--2293, 2025.
-
-\bibitem{maenhout2024dynamic}
-B.~Maenhout and M.~Vanhoucke, ``Dynamic personnel rescheduling: insights and
-  recovery strategies,'' \emph{Journal of Scheduling}, vol.~27, no.~1, pp.
-  1--27, 2024.
+\bibitem{baker1983job}
+K.~R. Baker and J.~J. Kanet, ``Job shop scheduling with modified due dates,''
+  \emph{Journal of Operations Management}, vol.~4, no.~1, pp. 11--22, 1983.
 
 \bibitem{koza1994genetic}
 J.~R. Koza, ``Genetic programming as a means for programming computers by
@@ -237,12 +237,17 @@ N.~Riquelme, C.~Von~L{\"u}cken, and B.~Baran, ``Performance metrics in
   computing conference (CLEI)}.\hskip 1em plus 0.5em minus 0.4em\relax IEEE,
   2015, pp. 1--11.
 
+\bibitem{zhang2018genetic}
+F.~Zhang, Y.~Mei, and M.~Zhang, ``Genetic programming with multi-tree
+  representation for dynamic flexible job shop scheduling,'' in
+  \emph{Australasian Joint Conference on Artificial Intelligence}.\hskip 1em
+  plus 0.5em minus 0.4em\relax Springer, 2018, pp. 472--484.
+
 \bibitem{zhang2019evolving}
-F.~Zhang, Y.~Mei, and M.~Zhang, ``Evolving dispatching rules for
-  multi-objective dynamic flexible job shop scheduling via genetic programming
-  hyper-heuristics,'' in \emph{Proceedings of the IEEE Congress on Evolutionary
-  Computation (CEC)}.\hskip 1em plus 0.5em minus 0.4em\relax IEEE, 2019, pp.
-  1366--1373.
+------, ``Evolving dispatching rules for multi-objective dynamic flexible job
+  shop scheduling via genetic programming hyper-heuristics,'' in
+  \emph{Proceedings of the IEEE Congress on Evolutionary Computation
+  (CEC)}.\hskip 1em plus 0.5em minus 0.4em\relax IEEE, 2019, pp. 1366--1373.
 
 \bibitem{zimmerman1993relative}
 D.~W. Zimmerman and B.~D. Zumbo, ``Relative power of the wilcoxon test, the
