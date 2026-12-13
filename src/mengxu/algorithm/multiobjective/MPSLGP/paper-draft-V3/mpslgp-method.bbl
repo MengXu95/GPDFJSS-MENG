@@ -249,6 +249,18 @@ F.~Zhang, Y.~Mei, and M.~Zhang, ``Genetic programming with multi-tree
   \emph{Proceedings of the IEEE Congress on Evolutionary Computation
   (CEC)}.\hskip 1em plus 0.5em minus 0.4em\relax IEEE, 2019, pp. 1366--1373.
 
+\bibitem{xu2023multi}
+M.~Xu, Y.~Mei, F.~Zhang, and M.~Zhang, ``Multi-objective genetic programming
+  based on decomposition on evolving scheduling heuristics for dynamic
+  scheduling,'' in \emph{Proceedings of the companion conference on genetic and
+  evolutionary computation}, 2023, pp. 427--430.
+
+\bibitem{xu2024preliminary}
+M.~Xu, ``A preliminary study of indicator-based genetic programming for
+  multi-objective dynamic flexible scheduling,'' in \emph{International
+  Symposium on Computational Intelligence and Industrial Applications}.\hskip
+  1em plus 0.5em minus 0.4em\relax Springer, 2024, pp. 160--174.
+
 \bibitem{zimmerman1993relative}
 D.~W. Zimmerman and B.~D. Zumbo, ``Relative power of the wilcoxon test, the
   friedman test, and repeated-measures anova on ranks,'' \emph{The Journal of

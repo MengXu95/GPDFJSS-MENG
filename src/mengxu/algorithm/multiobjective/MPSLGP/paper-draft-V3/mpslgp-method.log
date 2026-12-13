@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.12)  11 DEC 2026 17:40
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.12)  11 DEC 2026 21:01
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -663,14 +663,14 @@ Underfull \hbox (badness 2495) in paragraph at lines 69--71
 [2{c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}{c:/texlive/2026
 /texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{c:/texlive/2026/texmf-dist/fonts/enc/
 dvips/lm/lm-mathex.enc}] [3]
-<figures/MPSLGP_Editable_Figures_Compact.pdf, id=274, page=1, 1523.42146pt x 71
+<figures/MPSLGP_Editable_Figures_Compact.pdf, id=278, page=1, 1523.42146pt x 71
 5.92468pt>
 File: figures/MPSLGP_Editable_Figures_Compact.pdf Graphic file (type pdf)
 <use figures/MPSLGP_Editable_Figures_Compact.pdf, page 1>
 Package pdftex.def Info: figures/MPSLGP_Editable_Figures_Compact.pdf , page1 us
 ed on input line 163.
 (pdftex.def)             Requested size: 252.0pt x 118.41742pt.
-<figures/MPSLGP_Editable_Figures_Compact.pdf, id=277, page=2, 1572.37437pt x 72
+<figures/MPSLGP_Editable_Figures_Compact.pdf, id=281, page=2, 1572.37437pt x 72
 8.44142pt>
 File: figures/MPSLGP_Editable_Figures_Compact.pdf Graphic file (type pdf)
 <use figures/MPSLGP_Editable_Figures_Compact.pdf, page 2>
@@ -683,7 +683,7 @@ Figures_Compact.pdf
 pdfTeX warning: pdflatex.exe (file ./figures/MPSLGP_Editable_Figures_Compact.pd
 f): PDF inclusion: multiple pdfs with page group included in a single page
 >]
-<figures/MPSLGP_Editable_Figures_Compact.pdf, id=338, page=3, 1434.0175pt x 942
+<figures/MPSLGP_Editable_Figures_Compact.pdf, id=342, page=3, 1434.0175pt x 942
 .40271pt>
 File: figures/MPSLGP_Editable_Figures_Compact.pdf Graphic file (type pdf)
 <use figures/MPSLGP_Editable_Figures_Compact.pdf, page 3>
@@ -707,13 +707,13 @@ Underfull \hbox (badness 2409) in paragraph at lines 262--264
 
 [5 <./figures/MPSLGP_Editable_Figures_Compact.pdf>]
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
-put line 310.
- [6]
+put line 309.
 Package microtype Info: Character `029' is missing
 (microtype)             in font `T1/lmr/m/sc/8'.
 (microtype)             Ignoring protrusion settings for this character.
+ [6]
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 4
-16.
+23.
 
 (c:/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -733,13 +733,13 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <3.25> on input line 20.
 )
-<results/aligned-generation50-20261130/table-vi-quality.pdf, id=480, 924.21727p
+<results/aligned-generation50-20261130/table-vi-quality.pdf, id=490, 924.21727p
 t x 509.04855pt>
 File: results/aligned-generation50-20261130/table-vi-quality.pdf Graphic file (
 type pdf)
 <use results/aligned-generation50-20261130/table-vi-quality.pdf>
 Package pdftex.def Info: results/aligned-generation50-20261130/table-vi-quality
-.pdf  used on input line 514.
+.pdf  used on input line 522.
 (pdftex.def)             Requested size: 516.0pt x 284.21083pt.
 
 (./results/aligned-generation50-20261130/training-table.tex
@@ -747,31 +747,31 @@ Package pdftex.def Info: results/aligned-generation50-20261130/table-vi-quality
 (./results/aligned-generation50-20261130/ablation-full-no-transfer/table.tex
 (./results/aligned-generation50-20261130/ablation-full-no-transfer/table-rows.t
 ex)) [9]
-<results/aligned-generation50-20261130/learned-sequencing-trees.pdf, id=498, 98
+<results/aligned-generation50-20261130/learned-sequencing-trees.pdf, id=508, 98
 2.87201pt x 549.91997pt>
 File: results/aligned-generation50-20261130/learned-sequencing-trees.pdf Graphi
 c file (type pdf)
 <use results/aligned-generation50-20261130/learned-sequencing-trees.pdf>
 Package pdftex.def Info: results/aligned-generation50-20261130/learned-sequenci
-ng-trees.pdf  used on input line 550.
+ng-trees.pdf  used on input line 558.
 (pdftex.def)             Requested size: 516.0pt x 288.71231pt.
  [10]
-<results/aligned-generation50-20261130/latest-preference-response.pdf, id=508, 
+<results/aligned-generation50-20261130/latest-preference-response.pdf, id=518, 
 466.91063pt x 611.30121pt>
 File: results/aligned-generation50-20261130/latest-preference-response.pdf Grap
 hic file (type pdf)
 <use results/aligned-generation50-20261130/latest-preference-response.pdf>
 Package pdftex.def Info: results/aligned-generation50-20261130/latest-preferenc
-e-response.pdf  used on input line 586.
+e-response.pdf  used on input line 594.
 (pdftex.def)             Requested size: 252.0pt x 329.92984pt.
  [11 <./results/aligned-generation50-20261130/table-vi-quality.pdf>]
-<results/aligned-generation50-20261130/mpslgp-empirical-attainment.pdf, id=552,
+<results/aligned-generation50-20261130/mpslgp-empirical-attainment.pdf, id=563,
  466.22365pt x 539.68312pt>
 File: results/aligned-generation50-20261130/mpslgp-empirical-attainment.pdf Gra
 phic file (type pdf)
 <use results/aligned-generation50-20261130/mpslgp-empirical-attainment.pdf>
 Package pdftex.def Info: results/aligned-generation50-20261130/mpslgp-empirical
--attainment.pdf  used on input line 626.
+-attainment.pdf  used on input line 634.
 (pdftex.def)             Requested size: 252.0pt x 291.70453pt.
  (./mpslgp-method.bbl [12] [13 <./results/aligned-generation50-20261130/learned
 -sequencing-trees.pdf>]
@@ -790,14 +790,14 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
  ***********
 Package rerunfilecheck Info: File `mpslgp-method.out' has not changed.
-(rerunfilecheck)             Checksum: 9AD07D9C2CD6AABFFAFFAC1820A0383E;7117.
+(rerunfilecheck)             Checksum: 06988CE4107A0CD07E116CD287428158;7263.
  ) 
 Here is how much of TeX's memory you used:
- 15111 strings out of 467349
- 241675 string characters out of 5419862
- 733941 words of memory out of 5000000
- 43438 multiletter control sequences out of 15000+600000
- 888106 words of font info for 364 fonts, out of 8000000 for 9000
+ 15123 strings out of 467349
+ 241837 string characters out of 5419862
+ 733981 words of memory out of 5000000
+ 43441 multiletter control sequences out of 15000+600000
+ 888402 words of font info for 367 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  75i,13n,79p,1743b,611s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><c:/texlive/2026
@@ -821,10 +821,10 @@ pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri8.pfb><c:/texlive/202
 /type1/public/lm/lmsy7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lm
 sy8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><c:/texliv
 e/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on mpslgp-method.pdf (15 pages, 1015939 bytes).
+Output written on mpslgp-method.pdf (15 pages, 1017106 bytes).
 PDF statistics:
- 791 PDF objects out of 1000 (max. 8388607)
- 622 compressed objects within 7 object streams
- 144 named destinations out of 1000 (max. 500000)
- 66380 words of extra memory for PDF output out of 74296 (max. 10000000)
+ 803 PDF objects out of 1000 (max. 8388607)
+ 634 compressed objects within 7 object streams
+ 147 named destinations out of 1000 (max. 500000)
+ 66388 words of extra memory for PDF output out of 74296 (max. 10000000)
 

@@ -277,9 +277,9 @@ By default, a child inherits its primary parent's task. With contribution-aware 
 An offspring is recorded as a transfer event only when its two parents come from different tasks and both contribute at least one node ($c_p>0$ and $c_d>0$). Each recorded transfer child is assigned a unique event identifier and paired with $(r,d,k)$ for the upcoming generation's preference region, so its outcome is counted exactly once during utility updates.
 
 \subsection{Offspring-Based Transfer Feedback}
-Once the new generation has been evaluated, MPSLGP updates the transfer utilities. For a given context $(r,d,k)$, let $n$ be the total number of cross-task children produced during breeding and $s$ the number that survive into the next population with uncleared fitness. Because $n$ includes every cross-task child that was generated, even those later discarded during brood preselection or found infeasible, such unsuccessful offspring still lower the donor's utility score.
+Once the new generation has been evaluated, MPSLGP updates the transfer utilities. For a given context $(r,d,k)$, let $n$ be the total number of cross-task children produced during breeding, and let $s$ be the number that survive into the next population with valid, uncleared fitness. The remaining $n-s$ offspring are those discarded during brood preselection, cleared as duplicates, or found infeasible.
 
-For a receiving task $r$ in generation $g$, the local baseline $b_r^g$ is the best main-preference scalar score among valid individuals that carry no pending transfer tag. Descendants from earlier transfers can therefore set the local baseline in later generations once they become established members of task $r$. For each surviving transferred child $i$ with observed main-preference scalar score $f_i = \phi_r^g(x_i)$, its relative improvement is
+For a receiving task $r$ in generation $g$, the local baseline $b_r^g$ is the best main-preference scalar score among valid individuals carrying no pending transfer tag. Descendants from earlier transfers can therefore set the local baseline in later generations once they become established members of task $r$. For each surviving transferred child $i$ with observed main-preference scalar score $f_i = \phi_r^g(x_i)$, its relative improvement is
 \begin{equation}
 	I_i = \operatorname{clip}\left(
 	\frac{b_r^g - f_i}{\max(|b_r^g|, \epsilon)}, -1, 1\right),
@@ -287,24 +287,23 @@ For a receiving task $r$ in generation $g$, the local baseline $b_r^g$ is the be
 \end{equation}
 where $\epsilon > 0$ is a small constant to prevent division by zero. Since $f_i$ and $b_r^g$ are evaluated in the same generation on the same task, main preference, training instance, and normalisation scale, the comparison is unaffected by generation-to-generation drift.
 
-
-Denoting by $n_{\mathrm{non}}$ the number of surviving transfer offspring that fail to beat $b_r^g$, the batch feedback signal is
+Denoting by $n_{\mathrm{non}}$ the number of surviving transferred offspring that fail to beat $b_r^g$, the batch feedback signal is
 \begin{equation}
- C_{r,d,k}=
- \frac{w_I\sum_{i=1}^{s}I_i+w_S s-w_P(n-s+n_{\mathrm{non}})}{n},
- \label{eq:contribution}
+	C_{r,d,k} =
+	\frac{w_I\sum_{i=1}^{s}I_i + w_S s - w_P(n - s + n_{\mathrm{non}})}{n},
+	\label{eq:contribution}
 \end{equation}
-where $w_I$, $w_S$, and $w_P$ weight improvement, survival and negative-transfer penalty. The corresponding utility is updated with learning rate $\eta$ whenever $n>0$:
+where $w_I$, $w_S$, and $w_P$ weight relative improvement, survival, and negative-transfer penalty, respectively. If no local baseline exists in that generation, the improvement sum and $n_{\mathrm{non}}$ are dropped from \eqref{eq:contribution}, leaving only the survival reward and the penalty for the $n-s$ lost offspring. Whenever $n > 0$, the corresponding utility is then updated with learning rate $\eta$:
 \begin{equation}
- U_{r,d,k}\leftarrow(1-\eta)U_{r,d,k}+\eta C_{r,d,k}.
- \label{eq:update}
+	U_{r,d,k} \leftarrow (1 - \eta)U_{r,d,k} + \eta C_{r,d,k}.
+	\label{eq:update}
 \end{equation}
-If no local baseline exists in that generation, the improvement sum and $n_{\mathrm{non}}$ are dropped while the survival reward and penalty for the $n-s$ lost offspring remain active.
 
-Dividing by $n$ holds each donor accountable for all offspring it generates, including those filtered out in the brood pool, while reusing the simulations evolution already runs.
+Because $n$ counts every generated cross-task child rather than only the $s$ survivors, offspring lost to brood preselection, duplicate clearing, or infeasibility still lower the donor's score through both the penalty term and the denominator in \eqref{eq:contribution}. This prevents survivorship bias without extra evaluation cost: filtered brood candidates are never evaluated, while $f_i$ and $b_r^g$ reuse the evaluations already run for the retained population.
+
 
 \subsection{Transfer-Control Procedure}
-Algorithm~\ref{alg:mpslgp} summarises one transfer-and-feedback cycle. All utilities start at zero, and cross-task mating begins after the initial local-mating phase. Each cycle looks up the upcoming preference region, runs task-local preselection, simulation and clearing, and then updates the utilities from the surviving offspring.
+Algorithm~\ref{alg:mpslgp} summarises one transfer-and-feedback cycle. All utilities start at zero, and cross-task mating begins after the initial local-mating phase. Each cycle retrieves the upcoming preference region and runs task-local preselection, evaluation and clearing, and then updates the utilities from the surviving offspring.
 
 \begin{algorithm}[t]
 \caption{MPSLGP transfer and feedback}
@@ -314,35 +313,34 @@ Algorithm~\ref{alg:mpslgp} summarises one transfer-and-feedback cycle. All utili
 \REQUIRE Evaluated population, main preference, utilities $U$
 \STATE Locate preference region $k$ for offspring evaluation
 \FOR{each crossover request}
-    \STATE \key{Draw task $r_0$ by its population share; select its primary parent with a seven-candidate tournament}
-    \STATE \key{Gate mating by \eqref{eq:probability}; select the secondary parent with seven candidates within the selected task}
-    \STATE \key{Subtree crossover and complete-tree swap; inherit task $r$ by node contribution}
+    \STATE Sample task $r_0$ in proportion to its share of the population; select its primary parent based on tournament selection\;
+    \STATE Gate mating by \eqref{eq:probability}; select the secondary parent with based on tournament selection within the selected task\;
+    \STATE Do crossover; inherit task $r$ by node contribution\;
     \STATE Record each actual cross-task child's ID and $(r,d,k)$
 \ENDFOR
-\STATE \key{Reserve task-wise elites; preselect the remaining offspring and re-evaluate the complete retained population}
+\STATE Reserve task-wise elites; preselect the remaining offspring and re-evaluate the complete retained population\;
 \FOR{each recorded group $(r,d,k)$ with $n>0$}
-    \STATE Compare survivors with the matched local baseline
-    \STATE Update $U_{r,d,k}$ using offspring feedback \eqref{eq:improvement}--\eqref{eq:update}
+    \STATE Compare survivors with the matched local baseline\;
+    \STATE Update $U_{r,d,k}$ using offspring feedback \eqref{eq:improvement}--\eqref{eq:update}\;
 \ENDFOR
 \RETURN Evaluated population and updated $U$
 \end{algorithmic}
 \end{algorithm}
 
-Together, the two learning signals play distinct roles: transfer utilities track which donors help in the active task and preference region, whereas cross-preference fitness ranks complete heuristics across the whole preference range.
+Overall, the two learning signals play distinct roles: transfer utilities track which donors help in the active task and preference region, whereas cross-preference fitness ranks complete heuristics across the whole preference range.
 
 \section{Experiment Design}
 \label{sec:experiment-design}
-We evaluate MPSLGP on the ten DFJSS scenarios from~\cite{xu2026pslgp}, organised into eight multitask groups. \mm{The main comparison runs 30 seeds per group--scenario for MPSLGP, PSLGP~\cite{xu2026pslgp} and NSGPII~\cite{zhang2019evolving} under matched group-level population and elite quotas. Both MPSLGP and PSLGP use IGD-based cross-preference fitness aggregation and output their top training-ranked generation-50 heuristic per task, which is then tested across 200 preference vectors; NSGPII outputs the entire nondominated heuristic set from its final population.} \ablationrevision{For the ablation study, we use the exact same generation-50 training and testing setup to compare the full MPSLGP method (Full) against a No-transfer variant that keeps the shared population and task-local learning intact but restricts crossover to same-task parents.} All quality metrics are reported as means and standard deviations over 30 runs, and paired differences for each group--scenario and indicator are tested with an exact two-sided Wilcoxon signed-rank test at $\alpha=0.05$~\cite{zimmerman1993relative}.
 
 \subsection{Dataset}
-Table~\ref{tab:pslgp-scenarios} lists the ten DFJSS scenarios from~\cite{xu2026pslgp}. Scenarios 1--5 pair max-flowtime $F_{\max}$ with max-weighted-tardiness $WT_{\max}$, while scenarios 6--10 pair max-weighted-flowtime $WF_{\max}$ with max-tardiness $T_{\max}$. Each pair is evaluated across five machine utilisation levels: 0.70, 0.75, 0.80, 0.85 and 0.90.
+
 
 \begin{table}[t]
 \centering
 \caption{The ten DFJSS scenarios used in PSLGP~\cite{xu2026pslgp}}
 \label{tab:pslgp-scenarios}
 \footnotesize
-\begin{tabular}{cllc}
+\begin{tabular}{cccc}
 \toprule
 Scenario & Objective 1 & Objective 2 & Utilisation \\
 \midrule
@@ -361,14 +359,14 @@ Scenario & Objective 1 & Objective 2 & Utilisation \\
 \end{tabular}
 \end{table}
 
-The shop-floor simulation settings in Table~\ref{tab:simulation-settings} likewise follow~\cite{xu2026pslgp}. Every replication measures 5,000 jobs after a 1,000-job warm-up. During training, each individual is simulated on one replication at the main preference, with the instance seed rotated every generation.
+
 
 \begin{table}[t]
 \centering
-\caption{Simulation settings reported for PSLGP~\cite{xu2026pslgp}}
+\caption{Simulation settings}
 \label{tab:simulation-settings}
 \footnotesize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.45\columnwidth}>{\raggedright\arraybackslash}p{0.50\columnwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.4\columnwidth}>{\raggedright\arraybackslash}p{0.53\columnwidth}@{}}
 \toprule
 Setting & Value \\
 \midrule
@@ -386,7 +384,7 @@ Training replications & 1; seed changes each generation \\
 \end{tabular}
 \end{table}
 
-As shown in Table~\ref{tab:scenario-plan}, the scenarios are arranged into five homogeneous groups (R1--R5), whose tasks share an objective pair, and three heterogeneous groups (H1--H3), which mix objective pairs and utilisation levels. Reporting outcomes by both group and target scenario also lets us see how grouping affects scenarios that appear in more than one group.
+
 
 \begin{table}[t]
 \centering
@@ -410,10 +408,19 @@ H3 & 1 & 5 & 8 \\
 \end{tabular}
 \end{table}
 
-Once training finishes, each learned heuristic is evaluated on 30 unseen DFJSS test instances.
+Table~\ref{tab:pslgp-scenarios} lists the ten DFJSS scenarios adopted from~\cite{xu2026pslgp}. Scenarios 1--5 pair max-flowtime ($F_{\max}$) with max-weighted-tardiness ($WT_{\max}$), whereas scenarios 6--10 pair max-weighted-flowtime ($WF_{\max}$) with max-tardiness ($T_{\max}$). Each objective pair is evaluated across five machine utilisation levels: 0.70, 0.75, 0.80, 0.85, and 0.90. The shop-floor simulation settings in Table~\ref{tab:simulation-settings} also follow~\cite{xu2026pslgp}, with each replication measuring 5,000 jobs after a 1,000-job warm-up. During training, each individual is simulated on a single replication at the main preference, with the instance seed rotated every generation. After training, each learned heuristic is evaluated on 30 unseen DFJSS test instances.
+
+As shown in Table~\ref{tab:scenario-plan}, the ten scenarios are organised into five homogeneous groups (R1--R5), whose tasks share the same objective pair, and three heterogeneous groups (H1--H3), which combine different objective pairs and utilisation levels. Reporting results by both group and target scenario allows us to examine how group composition affects scenarios that appear in more than one group.
+
+\subsection{Comparison Design}
+We evaluate MPSLGP on the ten DFJSS scenarios from~\cite{xu2026pslgp}, organised into eight multitask groups, and compare it against two baselines: PSLGP~\cite{xu2026pslgp} and NSGPII~\cite{zhang2019evolving}. PSLGP is selected as the first preference-conditioned GP method built on Pareto set learning, whereas NSGPII is chosen because it performs best among the three classical multi-objective GP paradigms (dominance-based, decomposition-based such as MOGP/D \cite{xu2023multi}, and indicator-based GP \cite{xu2024preliminary}). In the main comparison, all three methods are run 30 times per group--scenario under matched group-level population and elite quotas. Both MPSLGP and PSLGP adopt IGD-based cross-preference fitness aggregation, which outperformed HV- and GD-based alternatives in~\cite{xu2026pslgp}. For each task, they output a single best preference-conditioned heuristic from the final generation and test it across 200 preference vectors, whereas NSGPII outputs the entire nondominated set of heuristics from its final population.
+
+To isolate the effect of cross-task transfer, we also conduct an ablation study under the same heuristic-selection and testing protocol. Specifically, we compare the full MPSLGP method (Full) with a No-transfer variant that keeps the shared population and task-local learning intact but restricts crossover to same-task parents. All quality metrics are reported as means and standard deviations over the 30 runs, and paired differences for each group--scenario and indicator are tested with the two-sided Wilcoxon signed-rank test at $\alpha=0.05$~\cite{zimmerman1993relative}.
+
+
 
 \subsection{Parameter Setting}
-Table~\ref{tab:common-parameters} summarises the GP parameters and population quotas shared across the main comparison, the transfer ablation and the subsequent structural analyses. \ablationrevision{Full and No-transfer differ only in whether cross-task mating and adaptive transfer control are active.} The shop-state terminal set comprises \texttt{NIQ}, \texttt{WIQ}, \texttt{MWT}, \texttt{PT}, \texttt{NPT}, \texttt{OWT}, \texttt{WKR}, \texttt{NOR}, \texttt{rDD}, \texttt{SL}, \texttt{W}, \texttt{TIS} and \texttt{TRANT}, and the function set consists of $+$, $-$, $\times$, protected division (returning 1 when the denominator is zero), $\max$ and $\min$. Both PSLGP and MPSLGP additionally receive the preference terminals \texttt{$w_1$} and \texttt{$w_2$}.
+Table~\ref{tab:common-parameters} summarises the GP parameters and population quotas shared across the main comparison, the transfer ablation and the subsequent structural analyses. Full and No-transfer differ only in whether cross-task mating and adaptive transfer control are active. The shop-state terminal set comprises \texttt{NIQ}, \texttt{WIQ}, \texttt{MWT}, \texttt{PT}, \texttt{NPT}, \texttt{OWT}, \texttt{WKR}, \texttt{NOR}, \texttt{rDD}, \texttt{SL}, \texttt{W}, \texttt{TIS} and \texttt{TRANT}, and the function set consists of $+$, $-$, $\times$, protected division (returning 1 when the denominator is zero), $\max$ and $\min$. Both PSLGP and MPSLGP additionally receive the preference terminals \texttt{$w_1$} and \texttt{$w_2$}.
 
 \begin{table*}[t]
 \centering
@@ -425,38 +432,38 @@ Table~\ref{tab:common-parameters} summarises the GP parameters and population qu
 \toprule
 Parameter & Setting \\
 \midrule
-Population allocation & \key{1,000 per group for all methods; independent task populations 500/500 or rotating 334/333/333} \\
-Number of evaluated generations & \key{51 for all methods (0--50, including generation 0); test outputs selected at generation 50} \\
+Population allocation & 1,000 per group for all methods; independent task populations 500/500 or rotating 334/333/333 \\
+Number of generations & 51 for all methods (0--50, including generation 0) \\
 Population initialisation & Ramped half-and-half \\
-Initial minimum / maximum depth & 2 / 6 \\
+Initial minimum / maximum tree depth & 2 / 6 \\
 Maximum tree depth & 8 \\
-\key{Protected elite copies (all methods)} & \key{10 per group: 5/5 or rotating 4/3/3; copies are re-evaluated} \\
-Crossover / mutation / reproduction & \key{0.80 / 0.15 / 0.05 for all methods; common subtree-plus-tree-swap crossover} \\
+Elitism Number & 10 per group: 5/5 or rotating 4/3/3 \\
+Crossover / mutation / reproduction & 0.80 / 0.15 / 0.05  \\
 Terminal / nonterminal node selection & 0.10 / 0.90 \\
-Parent selection & \key{Exactly 7 candidates sampled with replacement within the selected task} \\
+Parent selection & Tournament selection with size 7 \\
 \midrule
-Brood candidate pool & \key{PSLGP/MPSLGP: $5N$ including $E$ protected elites; NSGPII: $N-E$ offspring plus $E$ protected elites} \\
+Brood candidate pool & PSLGP/MPSLGP: $5N$ including $E$ elites; NSGPII: $N-E$ offspring plus $E$ elites \\
 Clearing radius / niche capacity & 0 / 1 \\
 Phenotypic characterisation & 20 sequencing and 20 routing situations; 7 candidates per situation \\
-Surrogate prediction & \key{Nearest same-task phenotype by Euclidean distance; independent phenotype/fitness snapshots} \\
-Scalar-score normalisation & \key{PSLGP/MPSLGP share SPT/WSPT for flow-time objectives and ATC/WATC for tardiness objectives; routing uses WIQ} \\
+%Surrogate prediction & Nearest same-task phenotype by Euclidean distance; independent phenotype/fitness snapshots \\
+Scalar-score normalisation & PSLGP/MPSLGP share SPT/WSPT for flowtime objectives and ATC/WATC for tardiness objectives; routing uses WIQ \\
 Training preference list & 101 entries: 1 main preference and 100 auxiliary preferences \\
 Main preference and training instance & Rotated between generations \\
 \midrule
 Training runs & 30 seeds per MPSLGP group or independent baseline task \\
-Test preferences (PSLGP/MPSLGP) & 200 uniformly spaced vectors, including both endpoints \\
+Test preferences (PSLGP/MPSLGP) & 200 uniformly spaced vectors \\
 Test simulation replications & 30 per target scenario \\
-Test simulation seed & 968356, disjoint from training \\
-Reported quality measures & HV, IGD and GD \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\key{For seed $r$ in a $T$-task group, task $t$ is allocated $\lfloor1000/T\rfloor$ individuals plus one extra slot whenever $(t-r)\bmod T < 1000\bmod T$. The same rule splits the group elite budget $E=10$ into 5/5 or rotating 4/3/3. MPSLGP selects these elites separately within each task, and each independent PSLGP or NSGPII run reserves the matching per-task count rather than giving every independent task ten elites while MPSLGP shares ten across all tasks. Protected elites occupy reserved slots in the next evaluated population instead of competing inside the brood pool.}
+To divide the group population of 1,000 across a $T$-task group, task $t$ under seed $r$ is allocated $\lfloor 1000/T \rfloor$ individuals plus one extra slot whenever $(t-r)\bmod T < 1000\bmod T$, rotating any remainder slots evenly across tasks. The same rule splits the group elite budget $E=10$ into 5/5 for two-task groups and rotating 4/3/3 allocations for three-task groups. MPSLGP selects elites separately within each task, and each independent PSLGP or NSGPII run uses the matching per-task elite count so that single-task baselines are not given ten elites per task while MPSLGP shares ten across all tasks. 
 
-\key{PSLGP and MPSLGP share both IGD-based cross-preference aggregation and the same manual-rule denominators for scalar normalisation: SPT for $F_{\max}$, WSPT for $WF_{\max}$, ATC for $T_{\max}$ and WATC for $WT_{\max}$, each paired with WIQ routing. NSGPII keeps its native Pareto-rank and objective-range-normalised crowding comparison rather than scalar-score normalisation, and retains its existing offspring-replacement scheme rather than introducing standard NSGA-II parent--offspring environmental selection.}
+PSLGP and MPSLGP share the same manual-rule denominators for scalar normalisation: SPT for $F_{\max}$, WSPT for $WF_{\max}$, ATC for $T_{\max}$, and WATC for $WT_{\max}$, each paired with WIQ routing. Training uses the 101-entry preference list in Table~\ref{tab:common-parameters}, whereas at test time each preference-conditioned heuristic is evaluated across $\boldsymbol{\lambda}_i=(i/199,1-i/199)$ for $i=0,\ldots,199$. Table~\ref{tab:transfer-parameters} lists MPSLGP's adaptive-transfer hyperparameters; under donor-count scaling, the effective transfer budget $B$ is 0.8 in two-task groups and 0.4 in three-task groups.
 
-Table~\ref{tab:transfer-parameters} lists MPSLGP's adaptive-transfer hyperparameters. With donor-count scaling, the effective transfer budget $B$ is 0.8 in two-task groups and 0.4 in three-task groups. At test time, conditioned heuristics are swept across $\boldsymbol{\lambda}_i=(i/199,1-i/199)$ for $i=0,\ldots,199$, while training uses the 101-entry preference list in Table~\ref{tab:common-parameters}.
+%For seed $r$ in a $T$-task group, task $t$ is allocated $\lfloor1000/T\rfloor$ individuals plus one extra slot whenever $(t-r)\bmod T < 1000\bmod T$. The same rule splits the group elite budget $E=10$ into 5/5 or rotating 4/3/3. MPSLGP selects these elites separately within each task, and each independent PSLGP or NSGPII run reserves the matching per-task count rather than giving every independent task ten elites while MPSLGP shares ten across all tasks. Protected elites occupy reserved slots in the next evaluated population instead of competing inside the brood pool. PSLGP and MPSLGP share the same manual-rule denominators for scalar normalisation: SPT for $F_{\max}$, WSPT for $WF_{\max}$, ATC for $T_{\max}$ and WATC for $WT_{\max}$, each paired with WIQ routing. 
+%
+%Table~\ref{tab:transfer-parameters} lists MPSLGP's adaptive-transfer hyperparameters. With donor-count scaling, the effective transfer budget $B$ is 0.8 in two-task groups and 0.4 in three-task groups. At test time, conditioned heuristics are swept across $\boldsymbol{\lambda}_i=(i/199,1-i/199)$ for $i=0,\ldots,199$, while training uses the 101-entry preference list in Table~\ref{tab:common-parameters}.
 
 \begin{table}[t]
 \centering
@@ -477,7 +484,7 @@ Learning rate $\eta$ & 0.1 \\
 Softmax temperature $\tau$ & 1.0 \\
 No-transfer reference $U_0$ & 0.10 \\
 Feedback weights $(w_I,w_S,w_P)$ & $(1.0,0.1,0.10)$ \\
-Contribution-aware inheritance & Enabled \\
+%Contribution-aware inheritance & Enabled \\
 Inheritance threshold $\theta$ & 0.65 \\
 \bottomrule
 \end{tabular}
@@ -496,16 +503,17 @@ For each scenario, objective values are min--max normalised using shared bounds 
 Following PSLGP~\cite{xu2026pslgp}, both distance indicators use arithmetic means. Intuitively, IGD captures how well a run covers the empirical reference front, whereas GD measures how close its outcomes sit to that front (retaining all valid outcomes with their multiplicities). Larger HV and smaller IGD and GD indicate better Pareto-front approximation.
 
 
-
 \section{Results}
 \label{sec:results}
 
 \subsection{Test Performance}
-\mm{Table~\ref{tab:latest-main-quality} and Fig.~\ref{fig:latest-main-quality} report generation-50 means and sample standard deviations over 30 seeds across all 18 group--scenario cases. For each scenario, the normalisation bounds and empirical reference front are rebuilt from all valid outcomes produced by the three methods. Across the entire batch, only six preference evaluations are invalid and excluded from indicator calculation (five from PSLGP on R5/S9, seed~24, and one from MPSLGP on H3/S8, seed~27), while NSGPII has none; every seed stays in the sample.}
+Table~\ref{tab:latest-main-quality} and Fig.~\ref{fig:latest-main-quality} report the means and standard deviations of the trained heuristics over 30 runs across all 18 group--scenario cases. For each scenario, the normalisation bounds and empirical reference front are constructed from all valid outcomes produced by the three methods.
 
-\mm{Compared with NSGPII, MPSLGP obtains higher mean HV in 15 cases and lower mean IGD and GD in all 18. On the paired tests, MPSLGP achieves significant gains on 12 of 18 cases for HV (with six nonsignificant differences and no losses) and on all 18 cases for both IGD and GD. On R1/S1, for example, MPSLGP reaches an IGD of 0.031 (0.014) and a GD of 0.036 (0.013), versus 0.050 (0.012) and 0.069 (0.035) for NSGPII. The only three cases where MPSLGP trails NSGPII in mean HV all occur on scenario~5 (in R4, H2 and H3), and none of those gaps is statistically significant. On R4/S5, for instance, MPSLGP's HV is marginally lower at 0.916 (0.024) versus 0.918 (0.027), yet its IGD and GD are both better, reflecting the difference between dominated volume and reference-front coverage or proximity.}
+Compared with NSGPII, MPSLGP obtains higher mean HV in 15 of the 18 cases and lower mean IGD and GD in all 18. In the paired Wilcoxon tests (reported as better ($\uparrow$)/worse ($\downarrow$)/nonsignificant(=)), MPSLGP achieves 12/0/6 on HV and 18/0/0 on both IGD and GD, with no statistically significant losses. On R1/S1, for example, MPSLGP reaches an IGD of 0.031 (0.014) and a GD of 0.036 (0.013), versus 0.050 (0.012) and 0.069 (0.035) for NSGPII. The only three cases where MPSLGP trails NSGPII in mean HV all occur on scenario~5 (in R4, H2, and H3), and none of these differences is statistically significant. On R4/S5, for instance, MPSLGP records a marginally lower HV of 0.916 (0.024) compared with 0.918 (0.027) for NSGPII, yet still achieves better IGD and GD, reflecting the distinction between dominated volume and distance to the reference front.
 
-\mm{Compared with PSLGP, MPSLGP achieves better mean HV and IGD on all 18 cases and lower mean GD on 16. The paired Wilcoxon counts favour MPSLGP 9/0/9 (better/worse/nonsignificant) on HV and IGD, and 10/0/8 on GD. The two cases with slightly higher mean GD are R2/S3 and R4/S3 (on R4/S3, MPSLGP averages 0.017 (0.024) versus 0.013 (0.006) for PSLGP), and neither difference is significant. Note that these Wilcoxon tests are reported unadjusted per comparison (without family-wise error control), and a nonsignificant test simply means no difference was detected at $\alpha=0.05$ rather than proving equivalence.}
+Compared with PSLGP, MPSLGP attains better mean HV and IGD in all 18 cases and lower mean GD in 16, yielding paired Wilcoxon counts of 9/0/9 on HV and IGD and 10/0/8 on GD. The only two cases with slightly higher mean GD are R2/S3 and R4/S3, and neither difference is significant; on R4/S3, for example, MPSLGP averages 0.017 (0.024) versus 0.013 (0.006) for PSLGP. Note that the Wilcoxon tests are reported unadjusted per comparison (without family-wise error control), so a nonsignificant result indicates that no difference was detected at $\alpha=0.05$ rather than proving equivalence.
+
+%%%%%%%%%%%%%%%%%revised here 2026.12.11%%%%%%%%%%%%%%%%%%
 
 \input{results/aligned-generation50-20261130/main-table.tex}
 
