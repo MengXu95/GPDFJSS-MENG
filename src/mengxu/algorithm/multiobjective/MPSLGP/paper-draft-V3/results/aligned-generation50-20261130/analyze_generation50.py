@@ -12,8 +12,9 @@ from scipy.stats import spearmanr
 
 
 ROOT = Path(__file__).resolve().parent
-OLD = ROOT.parent / "latest-20261106"
-PREVIOUS = ROOT.parent / "same-population-budget-20261120" / "analyze_same_budget.py"
+LEGACY = ROOT.parent if (ROOT.parent / "latest-20261106").exists() else ROOT.parents[2] / "paper-draft-V2" / "results"
+OLD = LEGACY / "latest-20261106"
+PREVIOUS = LEGACY / "same-population-budget-20261120" / "analyze_same_budget.py"
 SHARED = runpy.run_path(str(PREVIOUS))
 GROUPS, METHODS = SHARED["GROUPS"], SHARED["METHODS"]
 DATA = SHARED["DATA"] / "same-population-budget-aligned-v2-generation50"
@@ -113,9 +114,9 @@ def load_inputs():
         return seconds
 
     for script in [Path(__file__), PREVIOUS, OLD / "analyze_three_generation49.py", OLD / "plot_table_vi.py",
-                   OLD / "analyze_ablation.py", OLD / "plot_learned_trees.py", OLD / "analyze_learned_trees.py",
-                   ROOT.parent / "latest-20261104" / "analyze_pslgp49.py",
-                   ROOT.parent / "latest-20261103" / "build_result_figures.py"]:
+                   OLD / "analyze_ablation.py", ROOT / "plot_learned_trees.py", OLD / "analyze_learned_trees.py",
+                   LEGACY / "latest-20261104" / "analyze_pslgp49.py",
+                   LEGACY / "latest-20261103" / "build_result_figures.py"]:
         remember(script)
 
     for group, scenarios in GROUPS.items():
@@ -247,6 +248,58 @@ def write_training_rows(times):
         "\\newcommand{\\GenerationFiftyTrainingRows}{%\n" + "\n".join(rows) + "\n}\n", encoding="utf-8")
 
 
+def sequencing_changes_ranking(tree, parser):
+    terms = sorted({node for _, node in parser["walk"](tree) if isinstance(node, str)})
+    if "Pone" not in terms and "Ptwo" not in terms:
+        return False
+
+    def evaluate(node, env):
+        if isinstance(node, str):
+            return env[node]
+        op, left, right = node
+        a, b = evaluate(left, env), evaluate(right, env)
+        if op == "+": return a + b
+        if op == "-": return a - b
+        if op == "*": return a * b
+        if op == "/": return np.where(np.abs(b) < 1e-9, 1.0, a / b)
+        if op == "Min": return np.minimum(a, b)
+        if op == "Max": return np.maximum(a, b)
+        raise ValueError(op)
+
+    rng = np.random.default_rng(42)
+    c1 = {term: rng.uniform(1.0, 200.0, 500) for term in terms}
+    c2 = {term: rng.uniform(1.0, 200.0, 500) for term in terms}
+    diffs = []
+    for weight in (5.0, 50.0, 95.0):
+        c1["Pone"] = c2["Pone"] = np.full(500, weight)
+        c1["Ptwo"] = c2["Ptwo"] = np.full(500, 100.0 - weight)
+        diffs.append(evaluate(tree, c1) - evaluate(tree, c2))
+    return bool(np.any((diffs[0] * diffs[2]) < 0) or np.any((diffs[0] * diffs[1]) < 0))
+
+
+def select_representative_seed(ranking, cases, helpers):
+    parser = runpy.run_path(str(OLD / "analyze_learned_trees.py"))
+    for candidate in ranking.index:
+        seed = int(candidate)
+        selected = [entry for entry in cases if entry["Seed"] == seed]
+        r4 = sorted((entry for entry in selected if entry["Group"] == "R4"), key=lambda entry: entry["Task"])
+        expressions = []
+        responsive = True
+        for entry in r4:
+            rule = properties(Path(entry["Source"]).parent / "selected-heuristic.properties")
+            tree = parser["parse"](rule["sequencing.expression"])
+            expressions.append(parser["prefix"](tree))
+            if not sequencing_changes_ranking(tree, parser):
+                responsive = False
+                break
+        if not responsive or len(set(expressions)) < len(r4):
+            continue
+        if all(len(np.unique(entry["Points"], axis=0)) > 1 and len(helpers["nondominated"](entry["Points"])) >= 3
+               for entry in selected):
+            return seed
+    raise RuntimeError("No seed satisfies distinct preference-responsive R4 sequencing trees and multi-point trade-offs.")
+
+
 def representative_response(records):
     helpers = SHARED["SHARED"]
     cases = [entry for entry in records if entry["Method"] == "MPSLGP"]
@@ -265,7 +318,7 @@ def representative_response(records):
     ranking = ranks.groupby(["Group", "Seed"]).Rank.mean().groupby("Seed").mean().sort_values(kind="stable")
     assert len(ranking) == 30
     ranking.rename("MeanTaskRank").to_csv(ROOT / "representative-seed-ranking.csv")
-    seed = int(ranking.index[14])
+    seed = select_representative_seed(ranking, cases, helpers)
     response, summary = [], []
     for entry in cases:
         if entry["Seed"] != seed:
@@ -353,7 +406,7 @@ def tree_case(seed, cases, sources):
               "SourcesSHA256": {str(Path(entry["Source"]).parent / name): sources[str(Path(entry["Source"]).parent / name)]
                                 for entry in case for name in ("selected-heuristic.properties", "preference-results.csv")}}
     (ROOT / "tree-audit.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    runpy.run_path(str(OLD / "plot_learned_trees.py"))["plot_trees"](report, output=ROOT)
+    runpy.run_path(str(ROOT / "plot_learned_trees.py"))["plot_trees"](report, output=ROOT)
 
 
 def analyze():

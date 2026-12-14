@@ -1,11 +1,11 @@
 {
-  "Nodes": 147,
-  "Edges": 144,
-  "PreferenceLeaves": 2,
+  "Nodes": 169,
+  "Edges": 166,
+  "PreferenceLeaves": 26,
   "OriginalTreeNodeCounts": [
-    49,
-    53,
-    45
+    59,
+    45,
+    65
   ],
   "NodeLabelCollisions": 0,
   "ModuleBadgeCollisions": 0,
@@ -13,9 +13,9 @@
   "PanelRows": 2,
   "TopRowScenarios": [
     1,
-    3
+    5
   ],
-  "BottomRowScenario": 5,
+  "BottomRowScenario": 3,
   "PreferenceDisplayLabels": [
     "w_1",
     "w_2"
@@ -40,9 +40,8 @@
     "Ptwo": "#FDCEAD"
   },
   "TextAndEdgesColour": "#000000",
-  "PaletteReference": "Figures7and8:objective1blue/objective2orange;sharedtintsat15percent,preferenceleavesat35percent",
   "Layout": "bigtree Reingold-Tilford/Walker,ordered children,centred parents,equal-level alignment",
   "Renderer": "Python matplotlib:circle operators,rounded terminal boxes,orthogonal edges",
-  "PDFSHA256": "766ee821c33fd4bdfa18503fe18e0c3c0b8fb94d80ca11e711c7e07b8c202942",
-  "PNGSHA256": "d0711d21f5c748d164d6ecea5672516fa3fbb9c94484424f967eb7a9a7922119"
+  "PDFSHA256": "497e553adc08df813941f9778799684e0786af80051cda20599ec54aa51ef837",
+  "PNGSHA256": "c05422866bdf121d54d6e7656e30e9ec12066c93b4591a737cc307d9e9c4f96a"
 }

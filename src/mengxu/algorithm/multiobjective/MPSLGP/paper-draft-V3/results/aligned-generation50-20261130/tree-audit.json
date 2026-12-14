@@ -1,77 +1,79 @@
 {
   "Group": "R4",
-  "Seed": 0,
+  "Seed": 25,
   "Generation": 50,
   "Trees": [
     {
       "Task": 0,
       "Scenario": 1,
       "Role": "sequencing",
-      "Nodes": 49,
-      "Expression": "(Min (+ (- PT WKR) (- PT (- (/ (* (+ NOR W) (- TIS MWT)) (Max (/ PT W) (- NIQ OWT))) (Min SL PT)))) (/ (* (+ NOR W) (+ (- (/ PT W) (Min SL PT)) (* W SL))) (Max (/ PT W) (- NIQ OWT))))",
+      "Nodes": 59,
+      "Expression": "(+ (+ (+ (+ SL MWT) (+ W Ptwo)) (- (- (- (Max (Min W Ptwo) MWT) (- (- TRANT WIQ) (Min PT Pone))) (- (+ W Ptwo) (Min PT Pone))) NOR)) (+ (- (+ (Min SL (+ NIQ W)) (- NPT WKR)) (Max (* (+ Ptwo WIQ) W) Pone)) (- (Max Ptwo W) (* (Max NOR Ptwo) W))))",
       "TerminalCounts": {
-        "PT": 7,
-        "WKR": 1,
+        "SL": 2,
+        "MWT": 2,
+        "W": 7,
+        "Ptwo": 6,
+        "TRANT": 1,
+        "WIQ": 2,
+        "PT": 2,
+        "Pone": 3,
         "NOR": 2,
-        "W": 6,
-        "TIS": 1,
-        "MWT": 1,
-        "NIQ": 2,
-        "OWT": 2,
-        "SL": 3
+        "NIQ": 1,
+        "NPT": 1,
+        "WKR": 1
       }
     },
     {
       "Task": 0,
       "Scenario": 1,
       "Role": "routing",
-      "Nodes": 23,
-      "Expression": "(- (+ (+ (+ Pone PT) (+ (- TRANT WKR) (Max TRANT rDD))) (+ (* TIS NPT) WIQ)) (/ (+ TIS NPT) TRANT))",
+      "Nodes": 51,
+      "Expression": "(Max (+ (- (Max WIQ (+ PT WIQ)) (/ (+ (+ (+ PT WIQ) TRANT) (+ WIQ TRANT)) TRANT)) (+ (+ (/ NIQ TRANT) (/ TRANT (* (* TRANT Ptwo) (/ Pone TRANT)))) TRANT)) (* SL (* NIQ (- (Max WIQ (+ (+ PT WIQ) TRANT)) (/ (Max Pone Ptwo) TRANT)))))",
       "TerminalCounts": {
-        "Pone": 1,
-        "PT": 1,
-        "TRANT": 3,
-        "WKR": 1,
-        "rDD": 1,
-        "TIS": 2,
-        "NPT": 2,
-        "WIQ": 1
+        "WIQ": 6,
+        "PT": 3,
+        "TRANT": 10,
+        "NIQ": 2,
+        "Ptwo": 2,
+        "Pone": 2,
+        "SL": 1
       }
     },
     {
       "Task": 1,
       "Scenario": 3,
       "Role": "sequencing",
-      "Nodes": 53,
-      "Expression": "(Min (+ (- PT WKR) (- (Max (Max (/ PT W) (- NIQ OWT)) (- NIQ OWT)) (- (/ (* (+ NOR W) (- TIS MWT)) (Max (/ PT W) (+ NOR W))) (Min SL PT)))) (/ (* (+ NOR W) (+ (- PT WKR) (* W SL))) (Min Ptwo (- TIS MWT))))",
+      "Nodes": 65,
+      "Expression": "(+ (+ (+ (+ SL MWT) Pone) (- (- (Max (* WIQ W) NPT) (- (+ W Ptwo) (Min PT Pone))) (* (+ Ptwo WIQ) W))) (- (+ (+ (+ SL MWT) (Min (Max (Min NIQ NIQ) (Max Ptwo rDD)) (- (- PT Pone) (Max WKR NPT)))) (- (- PT (* (+ Ptwo WIQ) W)) (* Ptwo NOR))) (* (Max (/ MWT PT) Pone) NOR)))",
       "TerminalCounts": {
-        "PT": 5,
-        "WKR": 2,
-        "W": 6,
-        "NIQ": 2,
-        "OWT": 2,
-        "NOR": 3,
-        "TIS": 2,
-        "MWT": 2,
         "SL": 2,
-        "Ptwo": 1
+        "MWT": 3,
+        "Pone": 4,
+        "WIQ": 3,
+        "W": 4,
+        "NPT": 2,
+        "Ptwo": 5,
+        "PT": 4,
+        "NIQ": 2,
+        "rDD": 1,
+        "WKR": 1,
+        "NOR": 2
       }
     },
     {
       "Task": 1,
       "Scenario": 3,
       "Role": "routing",
-      "Nodes": 31,
-      "Expression": "(- (+ (+ WIQ rDD) (+ (- PT WKR) (Max (* W TRANT) (Min WIQ rDD)))) (/ (+ TIS (Max (* W TRANT) (+ (/ (+ TIS NPT) TRANT) rDD))) TRANT))",
+      "Nodes": 25,
+      "Expression": "(Max (+ (- (Max WIQ (+ (+ PT WIQ) TRANT)) (+ (/ NIQ TRANT) NPT)) TRANT) (* SL (* NIQ (Max WIQ (+ TRANT TRANT)))))",
       "TerminalCounts": {
-        "WIQ": 2,
-        "rDD": 3,
+        "WIQ": 3,
         "PT": 1,
-        "WKR": 1,
-        "W": 2,
-        "TRANT": 4,
-        "TIS": 2,
-        "NPT": 1
+        "TRANT": 5,
+        "NIQ": 2,
+        "NPT": 1,
+        "SL": 1
       }
     },
     {
@@ -79,113 +81,116 @@
       "Scenario": 5,
       "Role": "sequencing",
       "Nodes": 45,
-      "Expression": "(- (- Ptwo (- (- (+ WKR NIQ) (Min SL PT)) (/ (* (+ NOR W) (+ (- PT WKR) (* W SL))) (Max (Max (/ PT W) (- NIQ OWT)) (- NIQ OWT))))) (+ (- (+ WKR NIQ) (Min SL PT)) (+ NOR W)))",
+      "Expression": "(+ (+ (+ (+ SL MWT) Pone) (- (- (- (+ (* Ptwo NOR) WIQ) (/ WIQ W)) (- MWT (Min PT (Max Pone Ptwo)))) (* (+ Ptwo WIQ) W))) (- (+ W Ptwo) (* (Max (Max (/ TRANT W) (Max Pone Ptwo)) NPT) NOR)))",
       "TerminalCounts": {
-        "Ptwo": 1,
-        "WKR": 3,
-        "NIQ": 4,
-        "SL": 3,
-        "PT": 4,
+        "SL": 1,
+        "MWT": 2,
+        "Pone": 3,
+        "Ptwo": 5,
         "NOR": 2,
+        "WIQ": 3,
         "W": 4,
-        "OWT": 2
+        "PT": 1,
+        "TRANT": 1,
+        "NPT": 1
       }
     },
     {
       "Task": 2,
       "Scenario": 5,
       "Role": "routing",
-      "Nodes": 21,
-      "Expression": "(- (+ (+ WIQ rDD) (+ (Min WIQ rDD) (* W TRANT))) (/ (Min (* PT NIQ) (/ NOR WKR)) TRANT))",
+      "Nodes": 25,
+      "Expression": "(Max (+ (Max WIQ (+ (+ PT WIQ) TRANT)) TRANT) (* SL (* NIQ (+ (Max (+ TRANT (+ WIQ TRANT)) (Max WIQ TRANT)) TRANT))))",
       "TerminalCounts": {
-        "WIQ": 2,
-        "rDD": 2,
-        "W": 1,
-        "TRANT": 2,
+        "WIQ": 4,
         "PT": 1,
-        "NIQ": 1,
-        "NOR": 1,
-        "WKR": 1
+        "TRANT": 6,
+        "SL": 1,
+        "NIQ": 1
       }
     }
   ],
   "Modules": {
     "A": {
-      "Expression": "(* (+ NOR W) (+ (- PT WKR) (* W SL)))",
-      "Nodes": 11,
-      "Occurrences": [
-        {
-          "Scenario": 3,
-          "Path": "r.1.0"
-        },
-        {
-          "Scenario": 5,
-          "Path": "r.0.1.1.0"
-        }
-      ]
-    },
-    "B": {
-      "Expression": "(Max (Max (/ PT W) (- NIQ OWT)) (- NIQ OWT))",
-      "Nodes": 11,
-      "Occurrences": [
-        {
-          "Scenario": 3,
-          "Path": "r.0.1.0"
-        },
-        {
-          "Scenario": 5,
-          "Path": "r.0.1.1.1"
-        }
-      ]
-    },
-    "U1": {
-      "Expression": "(- (/ PT W) (Min SL PT))",
+      "Expression": "(- (+ W Ptwo) (Min PT Pone))",
       "Nodes": 7,
       "Occurrences": [
         {
           "Scenario": 1,
+          "Path": "r.0.1.0.1"
+        },
+        {
+          "Scenario": 3,
+          "Path": "r.0.1.0.1"
+        }
+      ]
+    },
+    "B": {
+      "Expression": "(* (+ Ptwo WIQ) W)",
+      "Nodes": 5,
+      "Occurrences": [
+        {
+          "Scenario": 1,
           "Path": "r.1.0.1.0"
+        },
+        {
+          "Scenario": 3,
+          "Path": "r.0.1.1"
+        },
+        {
+          "Scenario": 3,
+          "Path": "r.1.0.1.0.1"
+        },
+        {
+          "Scenario": 5,
+          "Path": "r.0.1.1"
+        }
+      ]
+    },
+    "U1": {
+      "Expression": "(+ (+ SL MWT) (+ W Ptwo))",
+      "Nodes": 7,
+      "Occurrences": [
+        {
+          "Scenario": 1,
+          "Path": "r.0.0"
         }
       ]
     },
     "U3": {
-      "Expression": "(Max (/ PT W) (+ NOR W))",
+      "Expression": "(* (Max (/ MWT PT) Pone) NOR)",
       "Nodes": 7,
       "Occurrences": [
         {
           "Scenario": 3,
-          "Path": "r.0.1.1.0.1"
+          "Path": "r.1.1"
         }
       ]
     },
     "U5": {
-      "Expression": "(- (+ WKR NIQ) (Min SL PT))",
+      "Expression": "(- MWT (Min PT (Max Pone Ptwo)))",
       "Nodes": 7,
       "Occurrences": [
         {
           "Scenario": 5,
-          "Path": "r.0.1.0"
-        },
-        {
-          "Scenario": 5,
-          "Path": "r.1.0"
+          "Path": "r.0.1.0.1"
         }
       ]
     }
   },
   "ModuleLegend": {
-    "A": "A: shared subtree (S3, S5)",
-    "B": "B: shared subtree (S3, S5)",
+    "A": "A: shared subtree (S1, S3)",
+    "B": "B: shared subtree (S1, S3, S5)",
     "U": "U1 / U3 / U5: task-specific modules"
   },
-  "SharedSubtrees": 12,
-  "SubtreesSharedByAllTasks": 7,
+  "SharedSubtrees": 8,
+  "SubtreesSharedByAllTasks": 4,
   "SourcesSHA256": {
-    "D:\\javaProject\\GPDFJSS-MENG\\src\\mengxu\\ruleanalysis\\MPSLGP\\same-population-budget-aligned-v2-generation50\\MPSLGP\\tests\\full\\IGD\\R4\\run00\\task00\\attempt-0001\\selected-heuristic.properties": "87f0d059c3e6fa589199b646254ede72273184dfb510da830d9e7c92e31a9768",
-    "D:\\javaProject\\GPDFJSS-MENG\\src\\mengxu\\ruleanalysis\\MPSLGP\\same-population-budget-aligned-v2-generation50\\MPSLGP\\tests\\full\\IGD\\R4\\run00\\task00\\attempt-0001\\preference-results.csv": "174f170ca1157a50b56ec2d7d17b206a08ae3292f66a5a9e1ae6c0976c871aa1",
-    "D:\\javaProject\\GPDFJSS-MENG\\src\\mengxu\\ruleanalysis\\MPSLGP\\same-population-budget-aligned-v2-generation50\\MPSLGP\\tests\\full\\IGD\\R4\\run00\\task01\\attempt-0001\\selected-heuristic.properties": "e8a122283e5e4ea9e3ac680390e2215890de1aa58646992f99407a9faa4205e9",
-    "D:\\javaProject\\GPDFJSS-MENG\\src\\mengxu\\ruleanalysis\\MPSLGP\\same-population-budget-aligned-v2-generation50\\MPSLGP\\tests\\full\\IGD\\R4\\run00\\task01\\attempt-0001\\preference-results.csv": "9ae2d3f8c13b54a30fc8fb6700c385eff1b2c755b2b8262ed7d58b3409a654cf",
-    "D:\\javaProject\\GPDFJSS-MENG\\src\\mengxu\\ruleanalysis\\MPSLGP\\same-population-budget-aligned-v2-generation50\\MPSLGP\\tests\\full\\IGD\\R4\\run00\\task02\\attempt-0001\\selected-heuristic.properties": "8742cedde62aad7e111c538b8dfce0782c3f1608a13a6b41ff666a30d03f7d07",
-    "D:\\javaProject\\GPDFJSS-MENG\\src\\mengxu\\ruleanalysis\\MPSLGP\\same-population-budget-aligned-v2-generation50\\MPSLGP\\tests\\full\\IGD\\R4\\run00\\task02\\attempt-0001\\preference-results.csv": "af52361c2fde0fda97d87c9ba68a6b9a80b4b9e54be9f315ab3614062093b955"
+    "D:\\javaProject\\GPDFJSS-MENG\\src\\mengxu\\ruleanalysis\\MPSLGP\\same-population-budget-aligned-v2-generation50\\MPSLGP\\tests\\full\\IGD\\R4\\run25\\task00\\attempt-0001\\selected-heuristic.properties": "c34890a197ba6fe9a9aa8de814226dea8ebb917c20b2b7d4e09845b10857de6e",
+    "D:\\javaProject\\GPDFJSS-MENG\\src\\mengxu\\ruleanalysis\\MPSLGP\\same-population-budget-aligned-v2-generation50\\MPSLGP\\tests\\full\\IGD\\R4\\run25\\task00\\attempt-0001\\preference-results.csv": "2c49be3511d7ec6870df1f69fb85cf1f51036478d41f13c6a21e5b9ef024cfe7",
+    "D:\\javaProject\\GPDFJSS-MENG\\src\\mengxu\\ruleanalysis\\MPSLGP\\same-population-budget-aligned-v2-generation50\\MPSLGP\\tests\\full\\IGD\\R4\\run25\\task01\\attempt-0001\\selected-heuristic.properties": "8835670245a761afa5aa72bc317e9e42a39f010249dd073c12af80163a007e11",
+    "D:\\javaProject\\GPDFJSS-MENG\\src\\mengxu\\ruleanalysis\\MPSLGP\\same-population-budget-aligned-v2-generation50\\MPSLGP\\tests\\full\\IGD\\R4\\run25\\task01\\attempt-0001\\preference-results.csv": "d029ebc43518e0f1b8dc86cc3d12b10da48e19c40aeb0b9bd0a86133926674ad",
+    "D:\\javaProject\\GPDFJSS-MENG\\src\\mengxu\\ruleanalysis\\MPSLGP\\same-population-budget-aligned-v2-generation50\\MPSLGP\\tests\\full\\IGD\\R4\\run25\\task02\\attempt-0001\\selected-heuristic.properties": "84ed443b5f454b174b7addc2d93fe6e8c65dfc0a49cc384c885251a7ce8931cc",
+    "D:\\javaProject\\GPDFJSS-MENG\\src\\mengxu\\ruleanalysis\\MPSLGP\\same-population-budget-aligned-v2-generation50\\MPSLGP\\tests\\full\\IGD\\R4\\run25\\task02\\attempt-0001\\preference-results.csv": "b578b62265c76dab1a77dda11b7490a0b7ba648cca57697e8235297907032125"
   }
 }

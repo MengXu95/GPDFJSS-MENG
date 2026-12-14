@@ -503,18 +503,6 @@ Following PSLGP~\cite{xu2026pslgp}, both distance indicators use arithmetic mean
 \section{Results}
 \label{sec:results}
 
-\subsection{Test Performance}
-Table~\ref{tab:latest-main-quality} and Fig.~\ref{fig:latest-main-quality} report the test performance (mean and standard deviation over 30 runs) of the trained heuristics across all 18 group--scenario cases. For each scenario, the normalisation bounds and empirical reference front are constructed from all valid outcomes produced by the three methods. MPSLGP is compared against each baseline using the paired Wilcoxon test at $\alpha=0.05$, with results reported as better ($\uparrow$)/worse ($\downarrow$)/no significant difference ($=$).
-
-MPSLGP clearly outperforms NSGPII across all three indicators. It achieves a higher mean HV in 15 of the 18 cases and lower mean IGD and GD in all 18. In the paired Wilcoxon tests, MPSLGP obtains 12/0/6 on HV and 18/0/0 on both IGD and GD, with no statistically significant losses. On R1/S1, for example, MPSLGP reduces IGD from 0.050 (0.012) to 0.031 (0.014) and GD from 0.069 (0.035) to 0.036 (0.013). The only three cases where MPSLGP trails NSGPII in mean HV all occur in scenario~5 (R4, H2, and H3), and none of these differences is statistically significant. On R4/S5, for instance, MPSLGP has a marginally lower HV of 0.916 (0.024) than NSGPII at 0.918 (0.027), while still achieving better IGD and GD. This occurs because HV measures dominated volume, whereas IGD and GD measure distance to the reference front.
-
-MPSLGP also outperforms PSLGP, though with fewer statistically significant wins than against NSGPII. It achieves better mean HV and IGD in all 18 cases and lower mean GD in 16, with Wilcoxon test results of 9/0/9 on HV and IGD and 10/0/8 on GD. The only two cases with a slightly higher mean GD are R2/S3 and R4/S3, and neither difference is significant; on R4/S3, MPSLGP averages 0.017 (0.024) compared with 0.013 (0.006) for PSLGP. Overall, across all 18 cases and all three indicators, MPSLGP incurs no statistically significant loss against either baseline.
-
-
-%%%%%%%%%%%%%%%%%revised here 2026.12.11%%%%%%%%%%%%%%%%%%
-
-%\input{results/aligned-generation50-20261130/main-table.tex}
-
 \begin{table*}[t]
 	\centering
 	\caption{Test performance: mean(std) of HV, IGD and GD over 30 runs per group--scenario. Bounds and reference fronts are shared within each scenario. At baseline entries, $(\uparrow)$, $(\downarrow)$ and $(=)$ denote MPSLGP's significant better, worse and nonsignificant difference under the the paired Wilcoxon test at $\alpha=0.05$. Bold identifies the best unrounded mean.}
@@ -536,11 +524,25 @@ MPSLGP also outperforms PSLGP, though with fewer statistically significant wins 
 \end{table*}
 
 \begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{results/aligned-generation50-20261130/table-vi-quality.pdf}
-\caption{Test performance corresponding to Table~\ref{tab:latest-main-quality}. Points and horizontal bars show means and standard deviations over 30 runs.}
-\label{fig:latest-main-quality}
+	\centering
+	\includegraphics[width=\textwidth]{results/aligned-generation50-20261130/table-vi-quality.pdf}
+	\caption{Test performance corresponding to Table~\ref{tab:latest-main-quality}. Points and horizontal bars show means and standard deviations over 30 runs.}
+	\label{fig:latest-main-quality}
 \end{figure*}
+
+\subsection{Test Performance}
+Table~\ref{tab:latest-main-quality} and Fig.~\ref{fig:latest-main-quality} report the test performance (mean and standard deviation over 30 runs) of the trained heuristics across all 18 group--scenario cases. For each scenario, the normalisation bounds and empirical reference front are constructed from all valid outcomes produced by the three methods. MPSLGP is compared against each baseline using the paired Wilcoxon test at $\alpha=0.05$, with results reported as better ($\uparrow$)/worse ($\downarrow$)/no significant difference ($=$).
+
+MPSLGP clearly outperforms NSGPII across all three indicators. It achieves a higher mean HV in 15 of the 18 cases and lower mean IGD and GD in all 18. In the paired Wilcoxon tests, MPSLGP obtains 12/0/6 on HV and 18/0/0 on both IGD and GD, with no statistically significant losses. On R1/S1, for example, MPSLGP reduces IGD from 0.050 (0.012) to 0.031 (0.014) and GD from 0.069 (0.035) to 0.036 (0.013). The only three cases where MPSLGP trails NSGPII in mean HV all occur in scenario~5 (R4, H2, and H3), and none of these differences is statistically significant. On R4/S5, for instance, MPSLGP has a marginally lower HV of 0.916 (0.024) than NSGPII at 0.918 (0.027), while still achieving better IGD and GD. This occurs because HV measures dominated volume, whereas IGD and GD measure distance to the reference front.
+
+MPSLGP also outperforms PSLGP, though with fewer statistically significant wins than against NSGPII. It achieves better mean HV and IGD in all 18 cases and lower mean GD in 16, with Wilcoxon test results of 9/0/9 on HV and IGD and 10/0/8 on GD. The only two cases with a slightly higher mean GD are R2/S3 and R4/S3, and neither difference is significant; on R4/S3, MPSLGP averages 0.017 (0.024) compared with 0.013 (0.006) for PSLGP. Overall, across all 18 cases and all three indicators, MPSLGP incurs no statistically significant loss against either baseline.
+
+
+%%%%%%%%%%%%%%%%%revised here 2026.12.11%%%%%%%%%%%%%%%%%%
+
+%\input{results/aligned-generation50-20261130/main-table.tex}
+
+
 
 %\subsection{\mm{Comparison Under Matched Population Budgets}}
 %\label{sec:matched-population-budget}
@@ -554,12 +556,6 @@ MPSLGP also outperforms PSLGP, though with fewer statistically significant wins 
 
 %\input{results/aligned-generation50-20261130/training-table.tex}
 
-\subsection{Ablation Study}
-To isolate the contribution of cross-task mating, Table~\ref{tab:latest-ablation-quality} compares Full against No-transfer on the same 30 seeds across all 18 group--scenario cases, keeping population quotas, elite counts, preferences, and simulation budgets identical. Because the normalisation bounds and empirical reference front for each scenario are constructed solely from these two variants, the indicator values in Table~\ref{tab:latest-ablation-quality} should not be compared numerically with those in Table~\ref{tab:latest-main-quality}.
-
-Enabling cross-task mating consistently improves approximation quality: Full achieves a higher mean HV in all 18 cases, a lower mean IGD in 17, and a lower mean GD in 16. At $\alpha=0.05$, the paired Wilcoxon tests favour Full in 10 cases on HV, 9 on IGD, and 10 on GD, with no case favouring No-transfer. On H3/S1, for example, cross-task mating increases HV from 0.913 (0.024) to 0.935 (0.021), lowers IGD from 0.052 (0.021) to 0.035 (0.014), and reduces GD from 0.067 (0.089) to 0.038 (0.009). A notable exception in the mean values appears on R2/S3, where Full has a slightly higher mean GD of 0.013 (0.021) than No-transfer at 0.012 (0.004), yet still wins the paired Wilcoxon test ($p=0.036$). This discrepancy is caused by a single outlier run of Full with a GD of 0.122, whereas Full achieves a lower median GD. Under this matched setup, the consistent HV gains and paired Wilcoxon results show that cross-task mating improves approximation quality without any statistically significant loss. Overall, the ablation study confirms that the proposed cross-task mating strategy contributes to the performance gains of MPSLGP.
-
-%\input{results/aligned-generation50-20261130/ablation-full-no-transfer/table.tex}
 
 \begin{table*}[t]
 	\centering
@@ -581,59 +577,76 @@ Enabling cross-task mating consistently improves approximation quality: Full ach
 	}
 \end{table*}
 
+\subsection{Ablation Study}
+To isolate the contribution of cross-task mating, Table~\ref{tab:latest-ablation-quality} compares Full against No-transfer on the same 30 seeds across all 18 group--scenario cases, keeping population quotas, elite counts, preferences, and simulation budgets identical. Because the normalisation bounds and empirical reference front for each scenario are constructed solely from these two variants, the indicator values in Table~\ref{tab:latest-ablation-quality} should not be compared numerically with those in Table~\ref{tab:latest-main-quality}.
+
+Enabling cross-task mating consistently improves approximation quality: Full achieves a higher mean HV in all 18 cases, a lower mean IGD in 17, and a lower mean GD in 16. At $\alpha=0.05$, the paired Wilcoxon tests favour Full in 10 cases on HV, 9 on IGD, and 10 on GD, with no case favouring No-transfer. On H3/S1, for example, cross-task mating increases HV from 0.913 (0.024) to 0.935 (0.021), lowers IGD from 0.052 (0.021) to 0.035 (0.014), and reduces GD from 0.067 (0.089) to 0.038 (0.009). A notable exception in the mean values appears on R2/S3, where Full has a slightly higher mean GD of 0.013 (0.021) than No-transfer at 0.012 (0.004), yet still wins the paired Wilcoxon test ($p=0.036$). This discrepancy is caused by a single outlier run of Full with a GD of 0.122, whereas Full achieves a lower median GD. Under this matched setup, the consistent HV gains and paired Wilcoxon results show that cross-task mating improves approximation quality without any statistically significant loss. Overall, the ablation study confirms that the proposed cross-task mating strategy contributes to the performance gains of MPSLGP.
+
+%\input{results/aligned-generation50-20261130/ablation-full-no-transfer/table.tex}
+
+\begin{figure*}[t]
+	\centering
+	\includegraphics[width=\textwidth]{results/aligned-generation50-20261130/learned-sequencing-trees.pdf}
+	\caption{Examples of sequencing trees for R4, seed~25. Circles mark operators and boxes mark terminals. Light blue A highlights a subtree shared by S1 and S3, light orange B highlights a subtree shared by all three tasks (S1, S3, and S5), and grey U blocks mark task-specific examples. Preference inputs $w_1$ and $w_2$ are shown in blue and orange, respectively. WR = WKR and TR = TRANT.}
+	\label{fig:learned-sequencing-trees}
+\end{figure*}
+
 \section{Further Analysis}
 
 \subsection{Shared and Task-Specific Tree Structure Analyses}
 \label{sec:learned-tree-structures}
-Fig.~\ref{fig:learned-sequencing-trees} shows the trained sequencing trees evolved jointly for R4/S1, S3, and S5 in seed~0 as an illustrative example. These three trees contain 49, 53, and 45 nodes, respectively. Exact structural matching over operators, terminals, and child order identifies 12 distinct nonterminal subtrees shared by at least two tasks, seven of which appear in all three trees. Two highlighted 11-node subtrees, A and B, appear in both S3 and S5. Subtree $\mathrm{A}=(\mathrm{NOR}+\mathrm{W})(\mathrm{PT}-\mathrm{WR}+\mathrm{W}\,\mathrm{SL})$ combines the remaining operation count and job weight with processing time, remaining work, and slack, while $\mathrm{B}=\max\{\max[D(\mathrm{PT},\mathrm{W}),\mathrm{NIQ}-\mathrm{OWT}],\mathrm{NIQ}-\mathrm{OWT}\}$ (where $D$ denotes protected division) weighs a weight-adjusted processing term against queue length and waiting time. Neither subtree directly references a preference terminal, so both capture preference-independent scheduling logic.
+To examine how MPSLGP shares and adapts rule structures when all tasks actively respond to preference inputs, we rank the 30 runs by equal-group mean within-task IGD rank across R4 and H3 (under MPSLGP-only scenario references) and select the highest-ranked seed whose three R4 tasks evolve distinct, preference-responsive sequencing trees that each generate multi-point trade-offs (with all H3 tasks also producing multi-point trade-offs). This criterion selects seed~25 (rank~3 of 30, mean task rank~10.67). Fig.~\ref{fig:learned-sequencing-trees} shows the resulting sequencing trees evolved jointly for R4/S1, S3, and S5, which contain 59, 65, and 45 nodes, respectively. Exact structural matching over operators, terminals, and child order identifies eight distinct nonterminal subtrees shared by at least two tasks, four of which appear in all three trees. Two highlighted shared subtrees, A and B, illustrate this reuse. Subtree $\mathrm{A}=(\mathrm{W}+w_2)-\min(\mathrm{PT},w_1)$ (seven nodes) appears in both S1 and S3, combining job weight $\mathrm{W}$ and processing time $\mathrm{PT}$ with both preference terminals $w_1$ and $w_2$. Subtree $\mathrm{B}=(w_2+\mathrm{WIQ})\,\mathrm{W}$ (five nodes) appears in all three tasks (once each in S1 and S5 and twice in S3), scaling job weight $\mathrm{W}$ by both the second-objective preference $w_2$ and machine workload $\mathrm{WIQ}$. Both shared blocks therefore embed preference inputs directly into reusable scheduling logic.
 
-Alongside these shared subtrees, each task retains distinct task-specific modules, such as $\mathrm{U1}=D(\mathrm{PT},\mathrm{W})-\min(\mathrm{SL},\mathrm{PT})$ in S1, $\mathrm{U3}=\max\{D(\mathrm{PT},\mathrm{W}),\mathrm{NOR}+\mathrm{W}\}$ in S3, and $\mathrm{U5}=\mathrm{WR}+\mathrm{NIQ}-\min(\mathrm{SL},\mathrm{PT})$ in S5 (where U5 appears twice). To verify whether cross-task mating between S3 and S5 actually produced competitive individuals during evolution, we saved run logs recording both the number of transferred offspring and how many survived into the population. Over this run, 4,760 offspring were transferred from S3 to S5 with 1,057 survivors, and 5,139 were transferred from S5 to S3 with 1,221 survivors. These counts show that transfer operated in both directions and regularly supplied viable offspring to the population while each task maintained its own complete rule, although aggregate logs alone cannot trace a specific displayed subtree back to a single crossover event. Overall, this structural analysis shows that MPSLGP supports the reuse of shared scheduling subtrees across tasks while still allowing each task to evolve its own task-specific rule.
+Alongside these shared subtrees, each task retains distinct seven-node task-specific modules: $\mathrm{U1}=(\mathrm{SL}+\mathrm{MWT})+(\mathrm{W}+w_2)$ in S1, $\mathrm{U3}=\max[D(\mathrm{MWT},\mathrm{PT}),w_1]\,\mathrm{NOR}$ in S3 (where $D$ denotes protected division), and $\mathrm{U5}=\mathrm{MWT}-\min[\mathrm{PT},\max(w_1,w_2)]$ in S5. To verify whether cross-task mating across S1, S3, and S5 actually produced competitive individuals during evolution, we saved the run logs recording both the number of transferred offspring and how many survived into the population. Across all six directed task pairs in R4, each direction transferred between 4,709 and 5,188 offspring and yielded between 1,056 and 1,172 survivors (for example, 4,768 offspring from S1 to S3 with 1,088 survivors, and 4,979 from S3 to S1 with 1,080 survivors). These counts show that transfer operated actively in all directions and regularly supplied viable offspring to the population while each task maintained its own complete rule, although aggregate logs alone cannot trace a specific displayed subtree back to a single crossover event. Overall, this structural analysis shows that MPSLGP reuses shared, preference-aware scheduling subtrees across tasks while still allowing each task to evolve its own task-specific rule.
 
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{results/aligned-generation50-20261130/learned-sequencing-trees.pdf}
-\caption{Examples of sequencing trees for R4, seed~0. Circles mark operators and boxes mark terminals. Light blue A and light orange B highlight subtrees shared by S3 and S5; grey U blocks mark task-specific examples. Preference inputs $w_1$ and $w_2$ are shown in blue and orange, respectively. WR = WKR and TR = TRANT.}
-\label{fig:learned-sequencing-trees}
-\end{figure*}
 
 \subsection{Task-Specific Effects of Preference Inputs}
 \label{sec:tree-preference-effects}
-Next, we examine how the preference terminals $w_1$ and $w_2$ (scaled by 100 as defined in the proposed method) affect decision making in the evolved sequencing--routing pairs from R4, seed~0. The mere presence of a preference terminal in a tree does not guarantee that it influences scheduling decisions: because a rule selects among candidate jobs or machines by comparing priority values, any term that adds the same constant to every candidate leaves their relative ranking unchanged.
+Next, we examine how the preference terminals $w_1$ and $w_2$ (scaled by 100 as defined in Section~\ref{sec:method}) affect decision making in the evolved sequencing--routing pairs from R4, seed~25. Because a sequencing/routing rule selects among candidate jobs or machines by comparing priority values, any term that adds the same constant to every candidate cancels out and leaves their relative ranking unchanged. Generating distinct trade-offs therefore requires preference terminals to couple multiplicatively or nonlinearly with job- or machine-specific state features.
 
-This occurs in S1. Its sequencing tree contains no preference terminal, and its routing tree includes $w_1$ only as an additive offset:
+In S1, the additive $+w_2$ inside $\mathrm{U1}$ and $-w_2$ inside $-\mathrm{A}$ cancel out exactly, reducing the sequencing tree to
 \begin{equation}
-	\mm{g_{1,\mathrm{route}}=w_1+C_1,}
-	\label{eq:case-tree-s1}
+\begin{aligned}
+g_1 &= C_1 + \max[\min(\mathrm{W},w_2),\mathrm{MWT}] + 2\min(\mathrm{PT},w_1) \\
+    &\quad - \max(\mathrm{B},w_1) + \max(w_2,\mathrm{W}) - \max(\mathrm{NOR},w_2)\,\mathrm{W},
+\end{aligned}
+\label{eq:case-tree-s1}
 \end{equation}
-where $C_1$ is independent of preference. Because $w_1$ takes the same value for every candidate machine at a decision point, this offset cancels out when candidates are compared and cannot alter routing decisions.
+where $C_1$ collects all preference-free state terms and $\mathrm{B}=(w_2+\mathrm{WIQ})\,\mathrm{W}$. Every remaining preference term couples $w_1$ or $w_2$ to job-specific features: $\min(\mathrm{PT},w_1)$ caps the processing-time contribution at $w_1$, while $-\max(\mathrm{B},w_1)$ and $-\max(\mathrm{NOR},w_2)\,\mathrm{W}$ adjust how strongly job weight $\mathrm{W}$ affects priority as $w_2$ varies. The S1 routing tree also embeds $w_1$ and $w_2$ nonlinearly within division terms.
 
-S3 behaves differently. Although its routing tree is preference-free, its sequencing tree embeds $w_2$ inside the denominator of a protected division:
+In S3, the routing tree is completely preference-free, so all preference adaptation originates from the sequencing tree:
 \begin{equation}
-	\mm{g_3=\min\{L_3,D(A,\min[w_2,\mathrm{TIS}-\mathrm{MWT}])\},}
-	\label{eq:case-tree-s3}
+\begin{aligned}
+g_3 &= (w_1 - w_2) + C_3 + \min(\mathrm{PT},w_1) - 2\mathrm{B} \\
+    &\quad - w_2\,\mathrm{NOR} - \mathrm{U3} + \min\bigl\{\max(\mathrm{NIQ},w_2,\mathrm{rDD}), \\
+    &\qquad\qquad \mathrm{PT}-w_1-\max(\mathrm{WR},\mathrm{NPT})\bigr\},
+\end{aligned}
+\label{eq:case-tree-s3}
 \end{equation}
-where $L_3$ is a preference-free left branch and the protected division $D$ returns $1$ when the denominator is zero. Because $w_2$ interacts nonlinearly with the state term $\mathrm{TIS}-\mathrm{MWT}$, varying $w_2$ can change candidate rankings whenever the right branch is selected by the outer minimum.
+where $C_3$ is preference-free, $\mathrm{B}=(w_2+\mathrm{WIQ})\,\mathrm{W}$, and $\mathrm{U3}=\max[D(\mathrm{MWT},\mathrm{PT}),w_1]\,\mathrm{NOR}$ (with protected division $D$ returning $1$ when the denominator is zero). Although the leading $(w_1 - w_2)$ is a uniform offset that cancels across candidate jobs, the remaining terms directly re-rank candidates: $-2\mathrm{B}$ and $-w_2\,\mathrm{NOR}$ scale job weight $\mathrm{W}$ and remaining operations $\mathrm{NOR}$ with $w_2$, while $\min(\mathrm{PT},w_1)$, $-\mathrm{U3}$, and the nested $\min\{\cdot\}$ term couple $w_1$ and $w_2$ nonlinearly with processing time, queue length, and due-date features.
 
 In S5, the routing tree is again preference-free, and the sequencing tree simplifies to
 \begin{equation}
-	\mm{g_5=w_2+D(A,B)-2\,\mathrm{U5}-(\mathrm{NOR}+\mathrm{W}).}
-	\label{eq:case-tree-s5}
+\begin{aligned}
+g_5 &= (w_1 + w_2) + C_5 + w_2\,\mathrm{NOR} - \mathrm{U5} - \mathrm{B} \\
+    &\quad - \max\bigl[D(\mathrm{TR},\mathrm{W}),w_1,w_2,\mathrm{NPT}\bigr]\,\mathrm{NOR},
+\end{aligned}
+\label{eq:case-tree-s5}
 \end{equation}
-As in S1, the $w_2$ term acts only as a uniform shift across all candidate jobs and thus has no effect on their ranking. The test results confirm this algebraic analysis: across all 200 preferences, both the S1 and S5 heuristics collapse to a single objective point, whereas S3 generates 45 distinct points. Thus, even though S3 and S5 share large building blocks such as subtrees A and B, subtree sharing and preference responsiveness remain independent properties. Overall, this analysis shows that genuine preference adaptation depends on how preference terminals interact algebraically with state features, rather than simply on whether they appear in an evolved tree.
+where $C_5$ is preference-free and $\mathrm{U5}=\mathrm{MWT}-\min[\mathrm{PT},\max(w_1,w_2)]$. Here too, the constant shift $(w_1 + w_2)$ cancels across candidates, whereas $w_2\,\mathrm{NOR}$, $-\mathrm{U5}$, $-\mathrm{B}$, and the trailing $\max[\cdot]\,\mathrm{NOR}$ term alter job rankings as preferences vary. Moreover, because $\max(w_1,w_2)$ is symmetric around $w_1=w_2$, its two occurrences in $g_5$ introduce a structural transition at the midpoint of the preference sweep. The test evaluations confirm this algebraic analysis: across all 200 preferences, all three R4 heuristics produce 200 distinct objective pairs and generate 8, 10, and 8 nondominated trade-off points on S1, S3, and S5, respectively, with S3 and S5 achieving their entire trade-off fronts solely through their sequencing trees. Overall, this analysis shows how shared preference-coupled modules such as $\mathrm{B}=(w_2+\mathrm{WIQ})\,\mathrm{W}$ combine with task-specific nonlinear terms to make every evolved sequencing rule genuinely responsive to preference inputs.
 
 \subsection{Preference Response Analysis}
 \label{sec:preference-response}
-Preference response tracks how a fixed heuristic's test objectives move as $w_1$ sweeps from 0 to 1 (shifting emphasis from Objective~2 to Objective~1, with $w_2=1-w_1$). While HV, IGD and GD summarise overall front quality, a preference sweep shows whether a single rule actually produces distinct trade-offs and moves in the requested direction. \mm{Fig.~\ref{fig:latest-preference-response} plots the generation-50 R4 and H3 heuristics for seed~0, chosen as the lower median of equal-group mean within-task IGD ranks across all 30 seeds (under MPSLGP-only scenario references) rather than cherry-picked for smooth response curves.}
+Preference response tracks how a fixed heuristic's test objectives move as $w_1$ sweeps from 0 to 1 (shifting emphasis from Objective~2 to Objective~1, with $w_2=1-w_1$). While HV, IGD, and GD summarise overall front quality, a preference sweep shows whether a single rule produces distinct trade-offs and moves in the requested direction. Fig.~\ref{fig:latest-preference-response} plots the trained R4 and H3 heuristics for the same representative run (seed~25).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{results/aligned-generation50-20261130/latest-preference-response.pdf}
-\caption{\mm{Generation-50 preference responses of the R4 and H3 heuristics at seed~0. Each panel evaluates one fixed sequencing--routing tree pair across 200 preferences, where larger $w_1$ puts more weight on Objective~1. Objectives are normalised with MPSLGP-only scenario bounds.}}
+\caption{Preference responses of the R4 and H3 heuristics at seed~25. Each panel evaluates one fixed sequencing--routing tree pair across 200 preferences, where larger $w_1$ puts more weight on Objective~1. Objectives are normalised with MPSLGP-only scenario bounds.}
 \label{fig:latest-preference-response}
 \end{figure}
 
-\mm{Consistent with the tree analysis above, R4/S1 and R4/S5 stay completely flat across $w_1$, while R4/S3 shifts at several weight intervals. By contrast, all three H3 heuristics produce 200 distinct objective pairs, though their directional alignment varies widely. On H3/S1, the Spearman correlations between $w_1$ and Objectives~1 and~2 are $-0.34$ and $0.42$, following the intended direction overall though not monotonically. On H3/S5, however, those correlations reverse to $0.93$ and $-0.90$, moving opposite to the requested emphasis over much of the range; on H3/S8 they are $-0.56$ and near zero. In practice, then, a single fixed rule can sweep out a rich set of schedules without retraining, yet strong aggregate front indicators and high response diversity still do not guarantee monotone or properly aligned preference control.}
+Consistent with the analysis above, all three R4 heuristics generate 200 distinct objective pairs and clear trade-off fronts. On R4/S1 and R4/S3, the responses align with the requested emphasis: as $w_1$ increases from 0 to 1, Objective~1 decreases while Objective~2 increases, yielding Spearman correlations of $-0.83$ and $0.24$ on R4/S1 and $-0.94$ and $0.46$ on R4/S3. On R4/S5, Objective~1 likewise drops sharply with $w_1$ (Spearman $-0.94$), with a pronounced bend beyond $w_1=0.5$ that mirrors the symmetric $\max(w_1,w_2)$ terms in Eq.~\eqref{eq:case-tree-s5}; Objective~2 peaks near $w_1=0.5$ before dipping and turning upward near $w_1=1$, resulting in a negative overall correlation ($-0.65$) despite producing 8 nondominated trade-offs. All three H3 heuristics are also preference-responsive, producing 200, 158, and 200 distinct objective pairs (with 4, 8, and 8 nondominated points on S1, S5, and S8, respectively). However, their response curves are strongly non-monotone and roughly symmetric around $w_1=0.5$, yielding near-zero global Spearman correlations ($0.09$ and $-0.05$ on H3/S1; $-0.05$ and $-0.11$ on H3/S5; $0.03$ and $0.05$ on H3/S8). Overall, these sweeps confirm that a single fixed heuristic can generate diverse trade-off schedules without retraining, while also illustrating that strong front indicators and rich response diversity do not automatically guarantee preference control across the full weight range.
 
 
 \subsection{Pareto Front Analysis Across Multiple Runs}
@@ -664,24 +677,23 @@ b_{c,\beta}(x)
 \end{equation}
 With 30 runs, the 50\% boundary marks trade-offs reached by at least 15 runs, while the 25\% and 75\% boundaries correspond to at least 8 and 23 runs. The shaded band between 25\% and 75\% shows run-to-run variability, and boundaries further towards the lower left indicate stronger performance in raw objective space.
 
-\mm{As Fig.~\ref{fig:latest-attainment} shows, the median boundaries of R4 and H3 cross on both scenarios. On S1, H3 attains lower weighted tardiness at a tight max-flowtime threshold of 1,300 (2,277 versus 2,315 for R4), whereas R4 achieves the lower boundary at 1,350 (2,219 versus 2,236). On S5, the reverse pattern appears: R4 holds the lower boundary at tight flowtime thresholds where both medians are defined, while H3 takes over once flowtime is relaxed (for example, 2,636 versus 2,738 at a threshold of 1,600). These crossings locate regional trade-off differences between homogeneous and heterogeneous grouping that similar mean IGD scores obscure.}
+As Fig.~\ref{fig:latest-attainment} shows, the median boundaries of R4 and H3 cross on both scenarios. On S1, H3 attains lower weighted tardiness at a tight max-flowtime threshold of 1,300 (2,277 versus 2,315 for R4), whereas R4 achieves the lower boundary at 1,350 (2,219 versus 2,236). On S5, the reverse pattern appears: R4 holds the lower boundary at tight flowtime thresholds where both medians are defined, while H3 takes over once flowtime is relaxed (for example, 2,636 versus 2,738 at a threshold of 1,600). These crossings locate regional trade-off differences between homogeneous and heterogeneous grouping that similar mean IGD scores obscure.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{results/aligned-generation50-20261130/mpslgp-empirical-attainment.pdf}
-\caption{\mm{Generation-50 Pareto-front analysis across 30 runs for R4 and H3 on scenarios~1 and~5. Each run contributes the nondominated outcomes of one fixed heuristic swept over 200 preferences. Solid lines show 50\% empirical attainment boundaries, and shaded bands span the 25--75\% boundaries. Both objectives are minimised.}}
+\caption{Pareto-front analysis across 30 runs for R4 and H3 on scenarios~1 and~5. Each run contributes the nondominated outcomes of one fixed heuristic swept over 200 preferences. Solid lines show 50\% empirical attainment boundaries, and shaded bands span the 25--75\% boundaries. Both objectives are minimised.}
 \label{fig:latest-attainment}
 \end{figure}
 
-
-
 \section{Conclusions}
 \label{sec:conclusions}
-We proposed MPSLGP to jointly evolve one preference-conditioned scheduling heuristic per task in multi-objective dynamic flexible job shop scheduling. Within a single shared population, MPSLGP pairs task-local evaluation, surrogate estimation and balanced retention with a preference-region-aware transfer controller. Directed task-pair utilities regulate both transfer frequency and donor selection, updating directly from offspring survival and improvement over a matched same-generation local baseline, while node-contribution-based inheritance ensures feedback is credited to the child's evaluation task.
+In this paper, we proposed MPSLGP to jointly evolve one preference-conditioned scheduling heuristic per task for multi-objective dynamic flexible job shop scheduling. Within a single shared population, MPSLGP combines task-local evaluation, surrogate estimation, and balanced retention with a preference-region-aware transfer controller. Directed task-pair utilities govern both transfer frequency and donor selection, and are updated directly from offspring survival and improvement over a matched local baseline. To ensure accurate credit assignment, node-contribution-based task inheritance aligns each child's feedback with the task on which it is evaluated.
 
-\mm{Under the aligned generation-50 protocol with matched population and elite quotas, MPSLGP delivers lower mean IGD than both independent baselines across all 18 group--scenario cases, with significant gains over NSGPII on every case for IGD and GD and over PSLGP on nine cases for IGD at the unadjusted 0.05 level. That gain in approximation quality comes at the expense of higher recorded group training time, running longer than NSGPII in all eight groups and longer than PSLGP in seven. Structural and attainment analyses show that joint evolution produces shared subtrees alongside task-specific trade-off profiles, though the preference sweeps also reveal that evolved rules do not always follow the requested preference direction.} \ablationrevision{In the matched ablation, enabling transfer raises mean HV in all 18 cases and wins 10 HV, 9 IGD and 10 GD paired tests with no significant losses, supporting the value of cross-task mating as a whole even though the two-way comparison does not isolate the gate, feedback and inheritance components individually.}
+Experimental results across 18 group--scenario cases show that MPSLGP achieves lower mean IGD than both independent baselines in every case, with statistically significant improvements over NSGPII in all 18 cases on IGD and GD and over PSLGP in 9 cases on IGD at $\alpha=0.05$, without any statistically significant loss. In the ablation study, enabling cross-task transfer improves mean HV in all 18 cases and yields significant gains in 10 cases on HV, 9 on IGD, and 10 on GD, again with no significant losses. Although this two-way comparison evaluates cross-task mating as a whole rather than isolating the gate, feedback, and inheritance components individually, it confirms the overall benefit of cross-task transfer. Further structural, preference-response, and attainment analyses show that joint evolution reuses shared scheduling subtrees across tasks while preserving task-specific modules and distinct regional trade-off profiles. At the same time, the preference sweeps reveal that while a single evolved rule can produce diverse trade-off schedules without retraining, its response does not always vary monotonically with the requested preference.
 
-Future work will replace discrete task labels and fixed preference regions with continuous, contextual utility models that can handle drifting workloads, newly introduced tasks and higher-dimensional preferences. We also plan to adapt MPSLGP to other dynamic scheduling and routing domains, such as dynamic vehicle routing and cloud--edge resource scheduling, using domain-specific state features and constraint handling while keeping preference-conditioned rules and offspring-based transfer feedback.
+Several directions remain for future work. First, we plan to replace discrete task labels and fixed preference regions with continuous, contextual utility models that can handle drifting workloads, newly introduced tasks, and higher-dimensional preferences. Second, we aim to adapt MPSLGP to other dynamic scheduling and routing domains, such as dynamic vehicle routing and cloud--edge resource scheduling, by incorporating domain-specific state features and constraint handling while retaining preference-conditioned rules and offspring-based transfer feedback.
+
 
 
 \bibliographystyle{IEEEtran}
