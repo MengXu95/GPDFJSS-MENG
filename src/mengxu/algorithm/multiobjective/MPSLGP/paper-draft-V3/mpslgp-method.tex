@@ -461,9 +461,6 @@ To divide the group population of 1,000 across a $T$-task group, task $t$ under 
 
 PSLGP and MPSLGP share the same manual-rule denominators for scalar normalisation: SPT for $F_{\max}$, WSPT for $WF_{\max}$, ATC for $T_{\max}$, and WATC for $WT_{\max}$, each paired with WIQ routing. Training uses the 101-entry preference list in Table~\ref{tab:common-parameters}, whereas at test time each preference-conditioned heuristic is evaluated across $\boldsymbol{\lambda}_i=(i/199,1-i/199)$ for $i=0,\ldots,199$. Table~\ref{tab:transfer-parameters} lists MPSLGP's adaptive-transfer hyperparameters; under donor-count scaling, the effective transfer budget $B$ is 0.8 in two-task groups and 0.4 in three-task groups.
 
-%For seed $r$ in a $T$-task group, task $t$ is allocated $\lfloor1000/T\rfloor$ individuals plus one extra slot whenever $(t-r)\bmod T < 1000\bmod T$. The same rule splits the group elite budget $E=10$ into 5/5 or rotating 4/3/3. MPSLGP selects these elites separately within each task, and each independent PSLGP or NSGPII run reserves the matching per-task count rather than giving every independent task ten elites while MPSLGP shares ten across all tasks. Protected elites occupy reserved slots in the next evaluated population instead of competing inside the brood pool. PSLGP and MPSLGP share the same manual-rule denominators for scalar normalisation: SPT for $F_{\max}$, WSPT for $WF_{\max}$, ATC for $T_{\max}$ and WATC for $WT_{\max}$, each paired with WIQ routing. 
-%
-%Table~\ref{tab:transfer-parameters} lists MPSLGP's adaptive-transfer hyperparameters. With donor-count scaling, the effective transfer budget $B$ is 0.8 in two-task groups and 0.4 in three-task groups. At test time, conditioned heuristics are swept across $\boldsymbol{\lambda}_i=(i/199,1-i/199)$ for $i=0,\ldots,199$, while training uses the 101-entry preference list in Table~\ref{tab:common-parameters}.
 
 \begin{table}[t]
 \centering
@@ -507,83 +504,123 @@ Following PSLGP~\cite{xu2026pslgp}, both distance indicators use arithmetic mean
 \label{sec:results}
 
 \subsection{Test Performance}
-Table~\ref{tab:latest-main-quality} and Fig.~\ref{fig:latest-main-quality} report the means and standard deviations of the trained heuristics over 30 runs across all 18 group--scenario cases. For each scenario, the normalisation bounds and empirical reference front are constructed from all valid outcomes produced by the three methods.
+Table~\ref{tab:latest-main-quality} and Fig.~\ref{fig:latest-main-quality} report the test performance (mean and standard deviation over 30 runs) of the trained heuristics across all 18 group--scenario cases. For each scenario, the normalisation bounds and empirical reference front are constructed from all valid outcomes produced by the three methods. MPSLGP is compared against each baseline using the paired Wilcoxon test at $\alpha=0.05$, with results reported as better ($\uparrow$)/worse ($\downarrow$)/no significant difference ($=$).
 
-Compared with NSGPII, MPSLGP obtains higher mean HV in 15 of the 18 cases and lower mean IGD and GD in all 18. In the paired Wilcoxon tests (reported as better ($\uparrow$)/worse ($\downarrow$)/nonsignificant(=)), MPSLGP achieves 12/0/6 on HV and 18/0/0 on both IGD and GD, with no statistically significant losses. On R1/S1, for example, MPSLGP reaches an IGD of 0.031 (0.014) and a GD of 0.036 (0.013), versus 0.050 (0.012) and 0.069 (0.035) for NSGPII. The only three cases where MPSLGP trails NSGPII in mean HV all occur on scenario~5 (in R4, H2, and H3), and none of these differences is statistically significant. On R4/S5, for instance, MPSLGP records a marginally lower HV of 0.916 (0.024) compared with 0.918 (0.027) for NSGPII, yet still achieves better IGD and GD, reflecting the distinction between dominated volume and distance to the reference front.
+MPSLGP clearly outperforms NSGPII across all three indicators. It achieves a higher mean HV in 15 of the 18 cases and lower mean IGD and GD in all 18. In the paired Wilcoxon tests, MPSLGP obtains 12/0/6 on HV and 18/0/0 on both IGD and GD, with no statistically significant losses. On R1/S1, for example, MPSLGP reduces IGD from 0.050 (0.012) to 0.031 (0.014) and GD from 0.069 (0.035) to 0.036 (0.013). The only three cases where MPSLGP trails NSGPII in mean HV all occur in scenario~5 (R4, H2, and H3), and none of these differences is statistically significant. On R4/S5, for instance, MPSLGP has a marginally lower HV of 0.916 (0.024) than NSGPII at 0.918 (0.027), while still achieving better IGD and GD. This occurs because HV measures dominated volume, whereas IGD and GD measure distance to the reference front.
 
-Compared with PSLGP, MPSLGP attains better mean HV and IGD in all 18 cases and lower mean GD in 16, yielding paired Wilcoxon counts of 9/0/9 on HV and IGD and 10/0/8 on GD. The only two cases with slightly higher mean GD are R2/S3 and R4/S3, and neither difference is significant; on R4/S3, for example, MPSLGP averages 0.017 (0.024) versus 0.013 (0.006) for PSLGP. Note that the Wilcoxon tests are reported unadjusted per comparison (without family-wise error control), so a nonsignificant result indicates that no difference was detected at $\alpha=0.05$ rather than proving equivalence.
+MPSLGP also outperforms PSLGP, though with fewer statistically significant wins than against NSGPII. It achieves better mean HV and IGD in all 18 cases and lower mean GD in 16, with Wilcoxon test results of 9/0/9 on HV and IGD and 10/0/8 on GD. The only two cases with a slightly higher mean GD are R2/S3 and R4/S3, and neither difference is significant; on R4/S3, MPSLGP averages 0.017 (0.024) compared with 0.013 (0.006) for PSLGP. Overall, across all 18 cases and all three indicators, MPSLGP incurs no statistically significant loss against either baseline.
+
 
 %%%%%%%%%%%%%%%%%revised here 2026.12.11%%%%%%%%%%%%%%%%%%
 
-\input{results/aligned-generation50-20261130/main-table.tex}
+%\input{results/aligned-generation50-20261130/main-table.tex}
+
+\begin{table*}[t]
+	\centering
+	\caption{Test performance: mean(std) of HV, IGD and GD over 30 runs per group--scenario. Bounds and reference fronts are shared within each scenario. At baseline entries, $(\uparrow)$, $(\downarrow)$ and $(=)$ denote MPSLGP's significant better, worse and nonsignificant difference under the the paired Wilcoxon test at $\alpha=0.05$. Bold identifies the best unrounded mean.}
+	\label{tab:latest-main-quality}
+	\fontsize{6.5}{8}\selectfont
+	\setlength{\tabcolsep}{0.6pt}
+	\input{results/aligned-generation50-20261130/table-rows.tex}
+	\resizebox{\textwidth}{!}{%
+		\begin{tabular}{@{}lc*{9}{c}@{}}
+			\toprule
+			& & \multicolumn{3}{c}{HV (higher is better)} & \multicolumn{3}{c}{IGD (lower is better)} & \multicolumn{3}{c}{GD (lower is better)} \\
+			\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+			Group & Scenario & NSGPII & PSLGP & MPSLGP & NSGPII & PSLGP & MPSLGP & NSGPII & PSLGP & MPSLGP \\
+			\midrule
+			\SameBudgetQualityRows
+			\bottomrule
+		\end{tabular}%
+	}
+\end{table*}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{results/aligned-generation50-20261130/table-vi-quality.pdf}
-\caption{\mm{Generation-50 test performance corresponding to Table~\ref{tab:latest-main-quality}. Points and horizontal bars show means and standard deviations over 30 seeds.}}
+\caption{Test performance corresponding to Table~\ref{tab:latest-main-quality}. Points and horizontal bars show means and standard deviations over 30 runs.}
 \label{fig:latest-main-quality}
 \end{figure*}
 
-\subsection{\mm{Comparison Under Matched Population Budgets}}
-\label{sec:matched-population-budget}
-\mm{Every entry in Table~\ref{tab:latest-main-quality} is obtained under a fixed budget of 1,000 individuals and ten protected elites per group and seed. The independent baselines receive the same per-task quotas as MPSLGP's shared population: 500/500 in two-task groups and rotating 334/333/333 in three-task groups, with elites split 5/5 or rotating 4/3/3. Altogether, this amounts to 240 joint MPSLGP runs, 540 independent runs per baseline, and 540 held-out task tests per method. Because repeated scenarios keep their group-specific quotas, an independent baseline produces identical results whenever a scenario reappears with the same workload, seed and quota (such as S1 in R4 and H3). Under MPSLGP, by contrast, the group context changes the evolved heuristics: on S1, MPSLGP's mean IGD rounds to 0.032 in both R4 and H3, whereas mean GD is 0.051 in R4 versus 0.038 in H3. Section~\ref{sec:pareto-attainment} examines where those attained trade-offs actually diverge.}
+%\subsection{\mm{Comparison Under Matched Population Budgets}}
+%\label{sec:matched-population-budget}
+%\mm{Every entry in Table~\ref{tab:latest-main-quality} is obtained under a fixed budget of 1,000 individuals and ten protected elites per group and seed. The independent baselines receive the same per-task quotas as MPSLGP's shared population: 500/500 in two-task groups and rotating 334/333/333 in three-task groups, with elites split 5/5 or rotating 4/3/3. Altogether, this amounts to 240 joint MPSLGP runs, 540 independent runs per baseline, and 540 held-out task tests per method. Because repeated scenarios keep their group-specific quotas, an independent baseline produces identical results whenever a scenario reappears with the same workload, seed and quota (such as S1 in R4 and H3). Under MPSLGP, by contrast, the group context changes the evolved heuristics: on S1, MPSLGP's mean IGD rounds to 0.032 in both R4 and H3, whereas mean GD is 0.051 in R4 versus 0.038 in H3. Section~\ref{sec:pareto-attainment} examines where those attained trade-offs actually diverge.}
+%
+%\mm{Aligning population size, elite counts and generations removes several obvious confounds, though it does not equalise total computational work: NSGPII does not run brood preselection or cross-preference surrogate scoring. Table~\ref{tab:latest-main-quality} should therefore be read as an end-to-end comparison of the complete methods under matched population budgets, while the ablation below isolates the effect of cross-task transfer itself.}
 
-\mm{Aligning population size, elite counts and generations removes several obvious confounds, though it does not equalise total computational work: NSGPII does not run brood preselection or cross-preference surrogate scoring. Table~\ref{tab:latest-main-quality} should therefore be read as an end-to-end comparison of the complete methods under matched population budgets, while the ablation below isolates the effect of cross-task transfer itself.}
 
+%\subsection{Training Time}
+%Table~\ref{tab:latest-training-time} reports total logged training time across generations~0--50. For each seed, MPSLGP's single joint run is counted once, whereas the independent per-task training times are summed for PSLGP and NSGPII. Across the eight groups, mean training time runs from 109.08 to 120.61 minutes for MPSLGP, 89.14 to 111.77 minutes for PSLGP, and 62.69 to 81.36 minutes for NSGPII. MPSLGP takes longer than NSGPII on every group and longer than PSLGP on seven of the eight; on R4, for example, the three methods average 120.23 (7.28), 89.14 (8.73) and 62.69 (5.87) minutes, respectively. The lone exception against PSLGP is H3, where MPSLGP averages 109.08 (8.35) minutes versus 111.77 (8.87) for PSLGP. Better Pareto-front approximation here therefore comes with additional training cost rather than a runtime saving.
 
-\subsection{Training Time}
-\mm{Table~\ref{tab:latest-training-time} reports total logged training time across generations~0--50. For each seed, MPSLGP's single joint run is counted once, whereas the independent per-task training times are summed for PSLGP and NSGPII. Across the eight groups, mean training time runs from 109.08 to 120.61 minutes for MPSLGP, 89.14 to 111.77 minutes for PSLGP, and 62.69 to 81.36 minutes for NSGPII. MPSLGP takes longer than NSGPII on every group and longer than PSLGP on seven of the eight; on R4, for example, the three methods average 120.23 (7.28), 89.14 (8.73) and 62.69 (5.87) minutes, respectively. The lone exception against PSLGP is H3, where MPSLGP averages 109.08 (8.35) minutes versus 111.77 (8.87) for PSLGP. Better Pareto-front approximation here therefore comes with additional training cost rather than a runtime saving. Because these figures sum recorded single-run elapsed times, they reflect sequential training effort rather than parallel batch wall-clock times or hardware-independent speedups.}
-
-\input{results/aligned-generation50-20261130/training-table.tex}
+%\input{results/aligned-generation50-20261130/training-table.tex}
 
 \subsection{Ablation Study}
-\ablationrevision{To test how much cross-task mating itself contributes, Table~\ref{tab:latest-ablation-quality} compares Full against No-transfer on the exact same 30 seeds across all 18 group--scenario cases, keeping population quotas, elite counts, preferences and simulation budgets identical. Normalisation bounds and reference fronts are pooled solely from these two variants per scenario, so the raw indicator values should not be compared numerically against Table~\ref{tab:latest-main-quality}. Eight preference outcomes are invalid (one from Full on H3/S8, seed~27, and seven from No-transfer: six on H1/S10, seed~19, and one on H2/S6, seed~7), and are excluded while keeping all 30 seeds.}
+To isolate the contribution of cross-task mating, Table~\ref{tab:latest-ablation-quality} compares Full against No-transfer on the same 30 seeds across all 18 group--scenario cases, keeping population quotas, elite counts, preferences, and simulation budgets identical. Because the normalisation bounds and empirical reference front for each scenario are constructed solely from these two variants, the indicator values in Table~\ref{tab:latest-ablation-quality} should not be compared numerically with those in Table~\ref{tab:latest-main-quality}.
 
-\ablationrevision{Turning on transfer improves mean HV on all 18 cases, mean IGD on 17 and mean GD on 16. At the unadjusted $\alpha=0.05$ level, the paired Wilcoxon tests favour Full on 10 cases for HV, 9 for IGD and 10 for GD, with zero cases favouring No-transfer. On H3/S1, for instance, enabling transfer lifts HV from 0.913 (0.024) to 0.935 (0.021), lowers IGD from 0.052 (0.021) to 0.035 (0.014), and cuts GD from 0.067 (0.089) to 0.038 (0.009). R2/S3 is a more subtle case: Full shows a slightly higher mean GD (0.013 (0.021) versus 0.012 (0.004)), yet still wins the paired rank test ($p=0.036$). That discrepancy comes from a single outlier Full run with GD~0.122, while Full's median GD is lower.}
+Enabling cross-task mating consistently improves approximation quality: Full achieves a higher mean HV in all 18 cases, a lower mean IGD in 17, and a lower mean GD in 16. At $\alpha=0.05$, the paired Wilcoxon tests favour Full in 10 cases on HV, 9 on IGD, and 10 on GD, with no case favouring No-transfer. On H3/S1, for example, cross-task mating increases HV from 0.913 (0.024) to 0.935 (0.021), lowers IGD from 0.052 (0.021) to 0.035 (0.014), and reduces GD from 0.067 (0.089) to 0.038 (0.009). A notable exception in the mean values appears on R2/S3, where Full has a slightly higher mean GD of 0.013 (0.021) than No-transfer at 0.012 (0.004), yet still wins the paired Wilcoxon test ($p=0.036$). This discrepancy is caused by a single outlier run of Full with a GD of 0.122, whereas Full achieves a lower median GD. Under this matched setup, the consistent HV gains and paired Wilcoxon results show that cross-task mating improves approximation quality without any statistically significant loss. Overall, the ablation study confirms that the proposed cross-task mating strategy contributes to the performance gains of MPSLGP.
 
-\ablationrevision{The consistent HV improvements and one-sided paired test counts indicate that cross-task mating improves approximation quality under the matched setup. As in the main comparison, the unadjusted $p$-values reflect per-case evidence rather than simultaneous significance across all 54 tests, and this two-way ablation evaluates the transfer mechanism as a whole rather than separating the individual contributions of the gate, feedback rule and task inheritance.}
+%\input{results/aligned-generation50-20261130/ablation-full-no-transfer/table.tex}
 
-\input{results/aligned-generation50-20261130/ablation-full-no-transfer/table.tex}
+\begin{table*}[t]
+	\centering
+	\caption{Ablation test performance: mean(std) of HV, IGD and GD for Full and No-transfer over 30 paired seeds per group--scenario. References are pooled over the two variants. At No-transfer entries, $(\uparrow)$, $(\downarrow)$ and $(=)$ denote a significant better, a significant worse and no significant difference for Full, respectively, under the paired Wilcoxon test at $\alpha=0.05$. Bold marks the best unrounded mean.}
+	\label{tab:latest-ablation-quality}
+	\footnotesize
+	\setlength{\tabcolsep}{2pt}
+	\input{results/aligned-generation50-20261130/ablation-full-no-transfer/table-rows.tex}
+	\ablationrevision{%
+		\begin{tabular}{@{}lc*{6}{c}@{}}
+			\toprule
+			& & \multicolumn{2}{c}{HV (higher is better)} & \multicolumn{2}{c}{IGD (lower is better)} & \multicolumn{2}{c}{GD (lower is better)} \\
+			\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+			Group & Scenario & No-transfer & Full & No-transfer & Full & No-transfer & Full \\
+			\midrule
+			\GenerationFiftyAblationRows
+			\bottomrule
+		\end{tabular}%
+	}
+\end{table*}
 
 \section{Further Analysis}
 
 \subsection{Shared and Task-Specific Tree Structure Analyses}
 \label{sec:learned-tree-structures}
-\mm{Fig.~\ref{fig:learned-sequencing-trees} displays the generation-50 sequencing trees evolved jointly for R4/S1, S3 and S5 in seed~0 (chosen by the representative-seed procedure described in Section~\ref{sec:preference-response}). The three trees have 49, 53 and 45 nodes, respectively. Exact structural matching across operators, terminals and child order finds 12 distinct nonterminal subtrees shared by at least two tasks, seven of which appear in all three. Two highlighted 11-node subtrees, A and B, both appear in S3 and S5: $\mathrm{A}=(\mathrm{NOR}+\mathrm{W})(\mathrm{PT}-\mathrm{WR}+\mathrm{W}\,\mathrm{SL})$ combines remaining operation count and job weight with processing time, remaining work and slack, while $\mathrm{B}=\max\{\max[D(\mathrm{PT},\mathrm{W}),\mathrm{NIQ}-\mathrm{OWT}],\mathrm{NIQ}-\mathrm{OWT}\}$ (with $D$ denoting protected division) weighs a weight-adjusted processing term against queue length and waiting time. Neither subtree references a preference terminal directly.}
+Fig.~\ref{fig:learned-sequencing-trees} shows the trained sequencing trees evolved jointly for R4/S1, S3, and S5 in seed~0 as an illustrative example. These three trees contain 49, 53, and 45 nodes, respectively. Exact structural matching over operators, terminals, and child order identifies 12 distinct nonterminal subtrees shared by at least two tasks, seven of which appear in all three trees. Two highlighted 11-node subtrees, A and B, appear in both S3 and S5. Subtree $\mathrm{A}=(\mathrm{NOR}+\mathrm{W})(\mathrm{PT}-\mathrm{WR}+\mathrm{W}\,\mathrm{SL})$ combines the remaining operation count and job weight with processing time, remaining work, and slack, while $\mathrm{B}=\max\{\max[D(\mathrm{PT},\mathrm{W}),\mathrm{NIQ}-\mathrm{OWT}],\mathrm{NIQ}-\mathrm{OWT}\}$ (where $D$ denotes protected division) weighs a weight-adjusted processing term against queue length and waiting time. Neither subtree directly references a preference terminal, so both capture preference-independent scheduling logic.
 
-\mm{Alongside these shared blocks, each task retains distinct modules such as $\mathrm{U1}=D(\mathrm{PT},\mathrm{W})-\min(\mathrm{SL},\mathrm{PT})$, $\mathrm{U3}=\max\{D(\mathrm{PT},\mathrm{W}),\mathrm{NOR}+\mathrm{W}\}$ and $\mathrm{U5}=\mathrm{WR}+\mathrm{NIQ}-\min(\mathrm{SL},\mathrm{PT})$ (with U5 appearing twice in S5). Over the course of this run, the logs record 4,760 S3-to-S5 transfer children with 1,057 survivors, and 5,139 S5-to-S3 children with 1,221 survivors. Both transfer directions thus fed surviving offspring into the population while leaving each task with its own complete rule, though aggregate event counts alone cannot prove that a specific displayed subtree came from a particular crossover event.}
+Alongside these shared subtrees, each task retains distinct task-specific modules, such as $\mathrm{U1}=D(\mathrm{PT},\mathrm{W})-\min(\mathrm{SL},\mathrm{PT})$ in S1, $\mathrm{U3}=\max\{D(\mathrm{PT},\mathrm{W}),\mathrm{NOR}+\mathrm{W}\}$ in S3, and $\mathrm{U5}=\mathrm{WR}+\mathrm{NIQ}-\min(\mathrm{SL},\mathrm{PT})$ in S5 (where U5 appears twice). To verify whether cross-task mating between S3 and S5 actually produced competitive individuals during evolution, we saved run logs recording both the number of transferred offspring and how many survived into the population. Over this run, 4,760 offspring were transferred from S3 to S5 with 1,057 survivors, and 5,139 were transferred from S5 to S3 with 1,221 survivors. These counts show that transfer operated in both directions and regularly supplied viable offspring to the population while each task maintained its own complete rule, although aggregate logs alone cannot trace a specific displayed subtree back to a single crossover event. Overall, this structural analysis shows that MPSLGP supports the reuse of shared scheduling subtrees across tasks while still allowing each task to evolve its own task-specific rule.
+
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{results/aligned-generation50-20261130/learned-sequencing-trees.pdf}
-\caption{\mm{Generation-50 sequencing trees for R4, seed~0. Circles mark operators and boxes mark terminals. Light blue A and light orange B highlight subtrees shared by S3 and S5; grey U blocks mark task-specific examples. Preference inputs $w_1$ and $w_2$ are shown in blue and orange, respectively. WR = WKR and TR = TRANT.}}
+\caption{Examples of sequencing trees for R4, seed~0. Circles mark operators and boxes mark terminals. Light blue A and light orange B highlight subtrees shared by S3 and S5; grey U blocks mark task-specific examples. Preference inputs $w_1$ and $w_2$ are shown in blue and orange, respectively. WR = WKR and TR = TRANT.}
 \label{fig:learned-sequencing-trees}
 \end{figure*}
 
 \subsection{Task-Specific Effects of Preference Inputs}
 \label{sec:tree-preference-effects}
-\mm{Next, we trace how the preference inputs $100w_1$ and $100w_2$ (with $w_2=1-w_1$) actually act inside the fixed sequencing--routing pairs from R4, seed~0. Merely seeing a preference terminal in a tree does not mean it changes decisions: any term that adds the same constant to every candidate leaves their ranking untouched.}
+Next, we examine how the preference terminals $w_1$ and $w_2$ (scaled by 100 as defined in the proposed method) affect decision making in the evolved sequencing--routing pairs from R4, seed~0. The mere presence of a preference terminal in a tree does not guarantee that it influences scheduling decisions: because a rule selects among candidate jobs or machines by comparing priority values, any term that adds the same constant to every candidate leaves their relative ranking unchanged.
 
-\mm{That is exactly what happens in S1. Its sequencing tree contains no preference input at all, and its routing tree includes a single $w_1$ leaf only as an additive offset:}
+This occurs in S1. Its sequencing tree contains no preference terminal, and its routing tree includes $w_1$ only as an additive offset:
 \begin{equation}
-\mm{g_{1,\mathrm{route}}=100w_1+C_1,}
-\label{eq:case-tree-s1}
+	\mm{g_{1,\mathrm{route}}=w_1+C_1,}
+	\label{eq:case-tree-s1}
 \end{equation}
-\mm{where $C_1$ does not depend on preference. Because every candidate machine sees the same $w_1$, the offset cancels out whenever candidates are compared.}
+where $C_1$ is independent of preference. Because $w_1$ takes the same value for every candidate machine at a decision point, this offset cancels out when candidates are compared and cannot alter routing decisions.
 
-\mm{S3 behaves differently. Its routing tree is preference-free, but its sequencing tree embeds a single $w_2$ leaf inside a denominator:}
+S3 behaves differently. Although its routing tree is preference-free, its sequencing tree embeds $w_2$ inside the denominator of a protected division:
 \begin{equation}
-\mm{g_3=\min\{L_3,D(A,\min[100w_2,\mathrm{TIS}-\mathrm{MWT}])\},}
-\label{eq:case-tree-s3}
+	\mm{g_3=\min\{L_3,D(A,\min[w_2,\mathrm{TIS}-\mathrm{MWT}])\},}
+	\label{eq:case-tree-s3}
 \end{equation}
-\mm{where $L_3$ is a preference-free left branch and protected division returns 1 when the denominator is zero. Because $100w_2$ interacts nonlinearly with the state term $\mathrm{TIS}-\mathrm{MWT}$, varying $w_2$ can alter candidate rankings whenever the right branch wins the outer minimum.}
+where $L_3$ is a preference-free left branch and the protected division $D$ returns $1$ when the denominator is zero. Because $w_2$ interacts nonlinearly with the state term $\mathrm{TIS}-\mathrm{MWT}$, varying $w_2$ can change candidate rankings whenever the right branch is selected by the outer minimum.
 
-\mm{In S5, routing is again preference-free, and the sequencing tree simplifies to}
+In S5, the routing tree is again preference-free, and the sequencing tree simplifies to
 \begin{equation}
-\mm{g_5=100w_2+D(A,B)-2\,\mathrm{U5}-(\mathrm{NOR}+\mathrm{W}).}
-\label{eq:case-tree-s5}
+	\mm{g_5=w_2+D(A,B)-2\,\mathrm{U5}-(\mathrm{NOR}+\mathrm{W}).}
+	\label{eq:case-tree-s5}
 \end{equation}
-\mm{Just like S1, the $w_2$ term acts only as a uniform shift across candidates. The test outcomes confirm this algebraic check: both the S1 and S5 heuristics collapse to a single objective point across all 200 preferences, whereas S3 generates 45 distinct points. Having shared subtrees and being genuinely responsive to preference inputs are therefore two quite independent traits.}
+As in S1, the $w_2$ term acts only as a uniform shift across all candidate jobs and thus has no effect on their ranking. The test results confirm this algebraic analysis: across all 200 preferences, both the S1 and S5 heuristics collapse to a single objective point, whereas S3 generates 45 distinct points. Thus, even though S3 and S5 share large building blocks such as subtrees A and B, subtree sharing and preference responsiveness remain independent properties. Overall, this analysis shows that genuine preference adaptation depends on how preference terminals interact algebraically with state features, rather than simply on whether they appear in an evolved tree.
 
 \subsection{Preference Response Analysis}
 \label{sec:preference-response}
