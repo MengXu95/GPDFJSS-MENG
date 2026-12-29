@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{\mm{Matched-budget training time: mean (standard deviation), in minutes, over 30 seeds per group. Joint MPSLGP time is counted once; independent task times are summed for PSLGP and NSGPII.}}
+\label{tab:latest-training-time}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{results/aligned-generation50-20261130/training-rows.tex}
+\mm{%
+\begin{tabular}{@{}lc*{3}{c}@{}}
+\toprule
+Group & Scenarios & NSGPII & PSLGP & MPSLGP \\
+\midrule
+\GenerationFiftyTrainingRows
+\bottomrule
+\end{tabular}%
+}
+\end{table}

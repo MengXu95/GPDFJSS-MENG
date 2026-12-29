@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\caption{\mm{Matched-budget generation-50 test performance: mean(std) of HV, IGD and GD over 30 seeds per group--scenario. Bounds and reference fronts are shared within each scenario. At baseline entries, $(\uparrow)$, $(\downarrow)$ and $(=)$ denote MPSLGP's significant advantage, disadvantage and nonsignificant difference under the unadjusted paired Wilcoxon test at $\alpha=0.05$. Bold identifies the best unrounded mean.}}
+\label{tab:latest-main-quality}
+\fontsize{6.5}{8}\selectfont
+\setlength{\tabcolsep}{0.6pt}
+\input{results/aligned-generation50-20261130/table-rows.tex}
+\resizebox{\textwidth}{!}{%
+\mm{%
+\begin{tabular}{@{}lc*{9}{c}@{}}
+\toprule
+ & & \multicolumn{3}{c}{HV (higher is better)} & \multicolumn{3}{c}{IGD (lower is better)} & \multicolumn{3}{c}{GD (lower is better)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+Group & Scenario & NSGPII & PSLGP & MPSLGP & NSGPII & PSLGP & MPSLGP & NSGPII & PSLGP & MPSLGP \\
+\midrule
+\SameBudgetQualityRows
+\bottomrule
+\end{tabular}%
+}%
+}
+\end{table*}

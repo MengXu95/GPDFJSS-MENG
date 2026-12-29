@@ -1,0 +1,12 @@
+{
+  "comparison": "aligned-v2-generation50",
+  "generation": 50,
+  "paired_tasks": 540,
+  "seed_pairs_per_target": 30,
+  "reference": "Valid Full and No-Transfer outcomes pooled per scenario across groups and seeds",
+  "invalid_rows": {
+    "full": 1,
+    "no-transfer": 7
+  },
+  "table": "Unadjusted two-sided exact paired Wilcoxon at 0.05; arrows show Full relative to No-Transfer"
+}
