@@ -252,8 +252,8 @@ try {
         Shape "Preference region $k" (32 + $k * $cellWidth) 56 $cellWidth 44 $(if ($active) { 'E8DCF3' } else { 'F3F4F6' }) $(if ($active) { $purple } else { 'CFD7E3' }) 1 $(if ($active) { 2.5 } else { 1 })
         Label "Preference region $k label" (32 + $k * $cellWidth) 59 $cellWidth 38 "k = $k" $(if ($active) { $purple } else { $gray }) $active
     }
-    Label 'Preference direction' 32 104 520 38 "Obj. 2 $leftArrow $lambda$sub1 $arrow Obj. 1" $gray
-    Label 'Preference example' 602 52 660 40 "$lambda$sub1 = 0.70 $arrow k = 3" $purple $true 1
+    Label 'Preference direction' 32 104 520 38 "Obj. 2 $leftArrow w$sub1 $arrow Obj. 1" $gray
+    Label 'Preference example' 602 52 660 40 "w$sub1 = 0.70 $arrow k = 3" $purple $true 1
     Label 'Gate index' 602 92 660 40 "Compare U(r$sub0,d,k) vs. U$sub0" $ink $false 1
     Line 'Current region guide' 396 138 396 154 $purple 1.8
 

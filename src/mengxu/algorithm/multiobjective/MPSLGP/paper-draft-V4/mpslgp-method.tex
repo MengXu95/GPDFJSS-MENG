@@ -42,7 +42,7 @@
 \maketitle
 
 \begin{abstract}
-Pareto set learning genetic programming (PSLGP) evolves preference-conditioned scheduling heuristics that adapt to \key{a decision-maker's preferences at deployment}. Related tasks can benefit from sharing rule structures, but a transferred subtree's usefulness depends on the receiving task and \key{the weights assigned to each objective}. We propose multitask PSLGP (MPSLGP) for dynamic flexible job shop scheduling. MPSLGP evolves task-labeled individuals in one shared population, enabling subtree exchange while keeping fitness evaluation and surrogate estimation separate for each task. Cross-task mating uses a preference-region-aware gate with directed task-pair utilities to control transfer frequency and donor selection. The utilities are updated without extra simulations, using transferred offspring survival and improvement over a same-task, same-generation local baseline. Node-contribution-based inheritance credits each child's feedback to its evaluation task. \key{Across 18 group--scenario cases}, MPSLGP obtains lower mean \key{inverted generational distance (IGD)} than both independent baselines in every case, with statistically significant gains over NSGPII in all 18 and PSLGP in 9. An ablation study finds higher mean \key{hypervolume} with cross-task transfer in all 18 cases, significantly in 10. Further analysis shows that MPSLGP reuses subtrees across related tasks while preserving task-specific modules, helping explain how cross-task sharing and preference inputs shape scheduling decisions.
+Pareto set learning genetic programming (PSLGP) evolves preference-conditioned scheduling heuristics that adapt to a decision-maker's preferences at deployment. Related tasks can benefit from sharing rule structures, but a transferred subtree's usefulness depends on the receiving task and the weights assigned to each objective. We propose multitask PSLGP (MPSLGP) for dynamic flexible job shop scheduling. MPSLGP evolves task-labeled individuals in one shared population, enabling subtree exchange while keeping fitness evaluation and surrogate estimation separate for each task. Cross-task mating uses a preference-region-aware gate with directed task-pair utilities to control transfer frequency and donor selection. The utilities are updated without extra simulations, using transferred offspring survival and improvement over a same-task, same-generation local baseline. Node-contribution-based inheritance credits each child's feedback to its evaluation task. Across 18 group--scenario cases, paired Wilcoxon tests show that MPSLGP is significantly better than NSGPII in all 18 cases on inverted generational distance (IGD) and 12 on hypervolume (HV), and significantly better than PSLGP in 9 cases on both IGD and HV, with no significant losses. An ablation study confirms that cross-task transfer is significantly better than same-task mating in 9 cases on IGD and 10 on HV, again with no significant losses. Further analysis shows that MPSLGP reuses subtrees across related tasks while preserving task-specific modules, helping explain how cross-task sharing and preference inputs shape scheduling decisions.
 \end{abstract}
 
 \begin{IEEEImpStatement}
@@ -56,20 +56,20 @@ Dynamic flexible job shop scheduling, genetic programming, knowledge transfer, m
 \section{Introduction}
 \IEEEPARstart{D}{ynamic} flexible job shop scheduling (DFJSS) is difficult in practice because new jobs arrive continuously over time and each operation can typically be processed on more than one machine~\cite{xu2025learn, zhao2025deep}. An online scheduling heuristic therefore has to coordinate two decisions: a \emph{sequencing rule} that picks the next waiting operation when a machine becomes idle, and a \emph{routing rule} that assigns a ready operation to an eligible machine~\cite{xu2026evospeak}. Genetic programming (GP) has been widely used to evolving both rules directly based on shop-floor attributes~\cite{xu2023genetic}. When multiple objectives are involved, such as balancing flowtime against tardiness, the heuristic also needs to adjust its behavior as the decision-maker's preferences shift~\cite{li2025multi}.
 
-Pareto set learning GP (PSLGP) tackles this problem by evolving a single preference-conditioned scheduling heuristic~\cite{xu2026pslgp}. Both its sequencing and routing trees take the current shop state together with \key{two weights (a preference vector) that express how much the decision-maker prioritizes each objective}, so the same trained rule pair can produce different trade-offs in real time at deployment. Within a task, \key{changing the weights changes which objective the heuristic is meant to prioritize}; across tasks, the underlying workload, machine utilization or objective pair itself changes. Because PSLGP trains each task in isolation, it has to rediscover useful building blocks from scratch even when tasks are closely related. A workload-aware routing subtree, for instance, may work well across two shops whose sequencing needs differ considerably.
+Pareto set learning GP (PSLGP) tackles this problem by evolving a single preference-conditioned scheduling heuristic~\cite{xu2026pslgp}. Both its sequencing and routing trees take the current shop state together with two weights (a preference vector) that express how much the decision-maker prioritizes each objective, so the same trained rule pair can produce different trade-offs in real time at deployment. Within a task, changing the weights changes which objective the heuristic is meant to prioritize; across tasks, the underlying workload, machine utilization or objective pair itself changes. Because PSLGP trains each task in isolation, it has to rediscover useful building blocks from scratch even when tasks are closely related. A workload-aware routing subtree, for instance, may work well across two shops whose sequencing needs differ considerably.
 
-Sharing subtrees across tasks, however, is not straightforward because \key{a subtree's usefulness depends on how the objectives are weighted. For example, a subtree that reduces flowtime but increases tardiness may help when flowtime matters more, but not when tardiness takes priority. The direction of transfer also matters:} knowledge that transfers well from \key{task~1 to task~2} may not transfer well in reverse. Using a single global transfer rate or an undirected task-level score hides these differences. To be effective, transfer has to pick a donor for a specific receiving task and preference region, while falling back to local mating whenever cross-task exchange stops paying off. Measuring whether transfer actually helped is also difficult. \key{From one training generation to the next, PSLGP changes both the objective weights used for simulation (the main preference) and the training instance}, so raw fitness changes across generations cannot be cleanly credited to cross-task mating. On top of that, brood recombination~\cite{liang2026evoamc} and surrogate preselection filter out many generated children before full simulation. Reliable transfer feedback therefore needs to assess transferred offspring under the same task, preference and training instance as their same-generation peers, without extra simulations.
+Sharing subtrees across tasks, however, is not straightforward because a subtree's usefulness depends on how the objectives are weighted. For example, a subtree that reduces flowtime but increases tardiness may help when flowtime matters more, but not when tardiness takes priority. The direction of transfer also matters: knowledge that transfers well from task~1 to task~2 may not transfer well in reverse. Using a single global transfer rate or an undirected task-level score hides these differences. To be effective, transfer has to pick a donor for a specific receiving task and preference region, while falling back to local mating whenever cross-task exchange stops paying off. Measuring whether transfer actually helped is also difficult. From one training generation to the next, PSLGP changes both the objective weights used for simulation (the main preference) and the training instance, so raw fitness changes across generations cannot be cleanly credited to cross-task mating. On top of that, brood recombination~\cite{liang2026evoamc} and surrogate preselection filter out many generated children before full simulation. Reliable transfer feedback therefore needs to assess transferred offspring under the same task, preference and training instance as their same-generation peers, without extra simulations.
 
 To meet these requirements, we propose multitask PSLGP (MPSLGP), which jointly evolves one preference-conditioned scheduling heuristic per task. Built on PSLGP's tree representation, cross-preference estimation and brood preselection~\cite{xu2026pslgp}, MPSLGP places task-labeled individuals in a shared population to allow structural exchange while keeping accurate evaluation, surrogate estimation and normalization local to each task. A preference-region-aware gate balances local mating against cross-task crossover using directed task-pair utilities. Those utilities are updated from whether transferred children survive and beat a matched same-generation local baseline, with node contributions determining which task each child inherits. This design couples within-task preference adaptation with selective cross-task knowledge sharing. Our main contributions are:
 \begin{itemize}
 	\item \emph{Multitask Pareto set learning framework.}
 	We propose MPSLGP, a shared-population multitask GP framework that jointly evolves one preference-conditioned scheduling heuristic per task. It enables cross-task subtree exchange under a common population budget while keeping fitness evaluation, surrogate estimation and balanced task quotas separate for each task.
 	\item \emph{Preference-region-aware transfer control.}
-	We develop an adaptive transfer gate that learns how helpful each donor task is for a given receiving task and \key{range of objective weights (a preference region)}. Instead of using a fixed global transfer rate, the gate adjusts both transfer frequency (within a budget) and donor selection \key{based on the objective weights that will be used to evaluate the offspring}.
+	We develop an adaptive transfer gate that learns how helpful each donor task is for a given receiving task and range of objective weights (a preference region). Instead of using a fixed global transfer rate, the gate adjusts both transfer frequency (within a budget) and donor selection based on the objective weights that will be used to evaluate the offspring.
 	\item \emph{Offspring-based transfer feedback.}
 	We design an offspring-based feedback mechanism that updates transfer utilities from the survival and improvement of transferred children against a same-task, same-generation local baseline, without running extra evaluations. Node-contribution-based task inheritance ensures that feedback is credited to the task on which each child is actually evaluated.
 	\item \emph{Experimental evaluation and heuristic analysis.}
-	We evaluate MPSLGP on \key{ten distinct DFJSS scenarios in 18 group--scenario cases, where each case is one scenario evaluated within one multitask group}, and find consistent improvements over independent single-task baselines. An ablation study confirms the benefit of cross-task mating, and heuristic analysis shows how MPSLGP reuses shared subtrees while preserving task-specific decision logic.
+	We evaluate MPSLGP on ten distinct DFJSS scenarios in 18 group--scenario cases, where each case is one scenario evaluated within one multitask group, and find consistent improvements over independent single-task baselines. An ablation study confirms the benefit of cross-task mating, and heuristic analysis shows how MPSLGP reuses shared subtrees while preserving task-specific decision logic.
 \end{itemize}
 
 
@@ -78,15 +78,15 @@ The rest of the paper is structured as follows. Section~\ref{sec:background} for
 \section{Background}
 \label{sec:background}
 \subsection{Single-task Multi-objective DFJSS}
-Following PSLGP~\cite{xu2026pslgp}, a DFJSS problem involves jobs $\mathcal{J}=\{J_1,\ldots,J_n\}$ arriving dynamically at a shop floor with machines $\mathcal{M}=\{M_1,\ldots,M_m\}$. Each job $J_i$ has an arrival time \key{$\mathrm{at}_i$}, a due date \key{$\mathrm{dd}_i$}, a weight $\omega_i$, and a sequence of operations \key{$(O_{i,1},\ldots,O_{i,o_i})$}. Operation $O_{i,j}$ has workload $\pi_{i,j}$ and can be processed on any eligible machine \key{$M_v\in\mathcal{M}_{i,j}$} in time \key{$\mathrm{pt}_{i,j,v}=\pi_{i,j}/\gamma_v$}, where \key{$\gamma_v$} is the processing speed of machine \key{$M_v$}. Moving a job from machine \key{$M_v$} to \key{$M_{v'}$} incurs transportation time \key{$\delta_{v,v'}$}.
+Following PSLGP~\cite{xu2026pslgp}, a DFJSS problem involves jobs $\mathcal{J}=\{J_1,\ldots,J_{|\mathcal{J}|}\}$ arriving dynamically at a shop floor with machines $\mathcal{M}=\{M_1,\ldots,M_m\}$. Each job $J_i$ has an arrival time $r_i$, a due date $d_i$, a weight $\omega_i$, and a sequence of operations $(O_{i,1},\ldots,O_{i,n_i})$. Operation $O_{i,j}$ has workload $\pi_{i,j}$ and can be processed on any eligible machine $M_v\in\mathcal{M}_{i,j}$ in time $t_{i,j,v}=\pi_{i,j}/\gamma_v$, where $\gamma_v$ is the processing speed of machine $M_v$. Moving a job from machine $M_v$ to $M_{v'}$ incurs transportation time $\delta_{v,v'}$.
 
-A feasible schedule must respect job arrival times, operation precedence and transportation delays~\cite{yi2025dynamic, chen2026reinforcement}. Each operation runs non-preemptively on one eligible machine, and each machine processes at most one operation at a time. Because jobs arrive dynamically, scheduling decisions are made online: routing assigns a ready operation to an eligible machine, and sequencing selects the next waiting operation whenever a machine becomes idle~\cite{luo2025fully}. Letting \key{$\mathrm{ct}_i$} denote the completion time of job $J_i$, we consider four standard objectives:
+A feasible schedule must respect job arrival times, operation precedence and transportation delays~\cite{yi2025dynamic, chen2026reinforcement}. Each operation runs non-preemptively on one eligible machine, and each machine processes at most one operation at a time. Because jobs arrive dynamically, scheduling decisions are made online: routing assigns a ready operation to an eligible machine, and sequencing selects the next waiting operation whenever a machine becomes idle~\cite{luo2025fully}. Letting $c_i$ denote the completion time of job $J_i$, we consider four standard objectives:
 \begin{equation}
 \begin{aligned}
-F_{\max}  &= \max_{J_i\in\mathcal{J}}(\key{\mathrm{ct}_i-\mathrm{at}_i}),\\
-T_{\max}  &= \max_{J_i\in\mathcal{J}}\max(0,\key{\mathrm{ct}_i-\mathrm{dd}_i}),\\
-WF_{\max} &= \max_{J_i\in\mathcal{J}}\omega_i(\key{\mathrm{ct}_i-\mathrm{at}_i}),\\
-WT_{\max} &= \max_{J_i\in\mathcal{J}}\omega_i\max(0,\key{\mathrm{ct}_i-\mathrm{dd}_i}).
+F_{\max}  &= \max_{J_i\in\mathcal{J}}(c_i-r_i),\\
+T_{\max}  &= \max_{J_i\in\mathcal{J}}\max(0,c_i-d_i),\\
+WF_{\max} &= \max_{J_i\in\mathcal{J}}\omega_i(c_i-r_i),\\
+WT_{\max} &= \max_{J_i\in\mathcal{J}}\omega_i\max(0,c_i-d_i).
 \end{aligned}
 \label{eq:dfjss-objectives}
 \end{equation}
@@ -108,7 +108,7 @@ f_2(S(h;\xi))
 \end{equation}
 where the two objectives are minimized jointly to obtain non-dominated heuristics, for which neither objective can be improved without worsening the other~\cite{zychowski2026multiobjective}.
 
-Rather than evolving a separate heuristic for each trade-off, PSLGP learns a single preference-conditioned heuristic $h(\mathbf{s},\boldsymbol{\lambda})$ that takes both the current shop state $\mathbf{s}$ and a preference vector $\boldsymbol{\lambda}\in\Lambda=\{(\lambda_1,\lambda_2)\mid\lambda_1,\lambda_2\geq0,\ \lambda_1+\lambda_2=1\}$. For any fixed $\boldsymbol{\lambda}$, its expected performance is $\mathbf{F}(h,\boldsymbol{\lambda})$. Varying $\boldsymbol{\lambda}$ across $\Lambda$ steers the same sequencing--routing tree pair toward different trade-offs so that one heuristic can approximate the entire Pareto front.
+Rather than evolving a separate heuristic for each trade-off, PSLGP learns a single preference-conditioned heuristic $h(\mathbf{s},\boldsymbol{\lambda})$ that takes both the current shop state $\mathbf{s}$ and a preference vector $\boldsymbol{\lambda}=(w_1,w_2)\in\Lambda=\{(w_1,w_2)\mid w_1,w_2\geq0,\ w_1+w_2=1\}$. For any fixed $\boldsymbol{\lambda}$, its expected performance is $\mathbf{F}(h,\boldsymbol{\lambda})$. Varying $\boldsymbol{\lambda}$ across $\Lambda$ steers the same sequencing--routing tree pair toward different trade-offs so that one heuristic can approximate the entire Pareto front.
 
 \subsection{Multi-task Multi-objective DFJSS Problems}
 In the multitask setting, we consider a collection of scheduling tasks $\mathcal{T}=\{1,\ldots,T\}$~\cite{chen2025optimizing}. Each task $t\in\mathcal{T}$ defines its own instance distribution $\mathcal{D}_t$ and objective pair $(f_{t,1},f_{t,2})$, and tasks may differ in machine utilization, workload characteristics or the objectives being minimized. Evaluating a preference-conditioned heuristic $h$ on task $t$ gives
@@ -120,15 +120,15 @@ In the multitask setting, we consider a collection of scheduling tasks $\mathcal
 F_{t,1}(h,\boldsymbol{\lambda}),
 F_{t,2}(h,\boldsymbol{\lambda})
 \right),\\
-\key{F_{t,\ell}}(h,\boldsymbol{\lambda})
+F_{t,\ell}(h,\boldsymbol{\lambda})
 &=
 \mathbb{E}_{\xi\sim\mathcal{D}_t}
-\left[\key{f_{t,\ell}}(S(h,\boldsymbol{\lambda};\xi))\right],
-\quad \key{\ell}\in\{1,2\}.
+\left[f_{t,\ell}(S(h,\boldsymbol{\lambda};\xi))\right],
+\quad \ell\in\{1,2\}.
 \end{aligned}
 \label{eq:multitask-dfjss}
 \end{equation}
-\key{The preference weights $\lambda_1$ and $\lambda_2$ refer to the first and second objectives of task $t$, respectively; they do not denote fixed scheduling criteria. Thus, the same numerical preference vector can emphasize different criteria on tasks with different objective pairs. For example, $(\lambda_1,\lambda_2)=(0.8,0.2)$ gives more weight to the first objective in both scenario~1 and scenario~8, but that objective is max-flowtime in scenario~1 and max-weighted-flowtime in scenario~8 (Table~\ref{tab:pslgp-scenarios}).}
+The preference weights $w_1$ and $w_2$ refer to the first and second objectives of task $t$, respectively; they do not denote fixed scheduling criteria. Thus, the same numerical preference vector can emphasize different criteria on tasks with different objective pairs. For example, $\boldsymbol{\lambda}=(w_1,w_2)=(0.8,0.2)$ gives more weight to the first objective in both scenario~1 and scenario~8, but that objective is max-flowtime in scenario~1 and max-weighted-flowtime in scenario~8 (Table~\ref{tab:pslgp-scenarios}).
 
 The goal is to jointly evolve a set of task-specific heuristics $(h_1,\ldots,h_T)$ so that, for every task $t\in\mathcal{T}$, sweeping $\boldsymbol{\lambda}$ across $\Lambda$ approximates task $t$'s Pareto front. Evolving these tasks together in a shared population allows useful rule subtrees to transfer across tasks while each heuristic is still evaluated solely on its own shop environment and objectives.
 
@@ -145,16 +145,16 @@ GP and reinforcement learning (RL) are two widely used learning-based approaches
 Both paradigms have distinct strengths. GP maintains a population of candidate heuristics, which promotes search diversity, and produces transparent symbolic rules. RL, on the other hand, receives reward feedback at each decision point, enabling fine-grained sequential optimization, and deep neural networks give RL policies high expressive capacity through their large parameter spaces. In this paper, we focus on advancing GP because its symbolic trees are both interpretable and modular: one can inspect how shop features shape priority scores, and individual subtrees serve as natural building blocks that can be copied or recombined across tasks while keeping each task's full heuristic distinct.
 
 \subsubsection{Multitask GP and Preference-Conditioned Learning}
-Evolutionary multitasking improves search across related problems by sharing genetic material during evolution~\cite{gupta2015multifactorial}. In DFJSS, Zhang \emph{et al.}~\cite{zhang2021surrogate} introduce surrogate-assisted multitask GP, using task-specific phenotypic models to guide both fitness evaluation and cross-task transfer, \key{and further develop task-relatedness-based multitask GP to guide knowledge transfer according to inter-task similarity~\cite{zhang2023task}. Taking a shared-pool perspective closely related to our shared-population design, Huang \emph{et al.}~\cite{huang2024multitask} propose multitask linear GP with shared individuals to reuse scheduling knowledge across dynamic job shop scheduling tasks.} Extending multitask GP to multi-objective DFJSS, Zhang \emph{et al.}~\cite{zhang2023multitask} adopt multipopulation GP with task-oriented knowledge sharing to maintain solution quality and diversity on every task. However, these methods manage transfer at the whole-task level and evolve populations of separate heuristics rather than a single preference-conditioned rule per task.
+Evolutionary multitasking improves search across related problems by sharing genetic material during evolution~\cite{gupta2015multifactorial}. In DFJSS, Zhang \emph{et al.}~\cite{zhang2021surrogate} introduce surrogate-assisted multitask GP, using task-specific phenotypic models to guide both fitness evaluation and cross-task transfer, and further develop task-relatedness-based multitask GP to guide knowledge transfer according to inter-task similarity~\cite{zhang2023task}. Taking a shared-pool perspective closely related to our shared-population design, Huang \emph{et al.}~\cite{huang2024multitask} propose multitask linear GP with shared individuals to reuse scheduling knowledge across dynamic job shop scheduling tasks. Extending multitask GP to multi-objective DFJSS, Zhang \emph{et al.}~\cite{zhang2023multitask} adopt multipopulation GP with task-oriented knowledge sharing to maintain solution quality and diversity on every task. However, these methods manage transfer at the whole-task level and evolve populations of separate heuristics rather than a single preference-conditioned rule per task.
 
-A complementary line of research develops conditioned representations so that one evolved heuristic can adapt to changing requirements. Task-conditioned GP~\cite{xu2026transgp} supplies task descriptors to the rule to help it generalize across shop environments, whereas preference-conditioned GP adjusts decisions \key{to the decision-maker's priorities within a single environment}. PSLGP~\cite{xu2026pslgp} follows the latter design: one sequencing--routing tree pair takes both shop-state features and preference weights, while surrogate estimation across preferences keeps evaluation cost manageable. Because PSLGP trains each task in isolation, it cannot reuse useful rule structures across related scheduling tasks.
+A complementary line of research develops conditioned representations so that one evolved heuristic can adapt to changing requirements. Task-conditioned GP~\cite{xu2026transgp} supplies task descriptors to the rule to help it generalize across shop environments, whereas preference-conditioned GP adjusts decisions to the decision-maker's priorities within a single task. PSLGP~\cite{xu2026pslgp} follows the latter design: one sequencing--routing tree pair takes both shop-state features and preference weights, while surrogate estimation across preferences keeps evaluation cost manageable. Because PSLGP trains each task in isolation, it cannot reuse useful rule structures across related scheduling tasks.
 
 Bringing multitask evolution and preference-conditioned learning together raises a key question: when should subtrees be transferred between tasks, and which donor task actually helps under a given objective preference? Existing multitask GP methods do not account for preference-dependent transfer value, whereas PSLGP does not share knowledge across tasks. MPSLGP bridges this gap by jointly evolving one preference-conditioned heuristic per task and guiding cross-task mating with preference-region-aware utilities updated directly from evaluated offspring.
 
 \section{Proposed Method: MPSLGP}
 \label{sec:method}
 \subsection{Overall Framework}
-MPSLGP evolves task-specific sequencing--routing tree pairs within a single shared population, where every individual receives both shop-state features and objective preferences. Within each task, learning builds directly on PSLGP~\cite{xu2026pslgp}: cross-preference fitness aggregation, a phenotype-based \key{K-nearest-neighbor} (KNN) surrogate~\cite{hildebrandt2015using}, and brood recombination with surrogate preselection. Each individual carries a task label that decides its simulation environment, surrogate pool and normalization reference to its own task, while balanced retention keeps task shares roughly equal across the population. During breeding, all three methods compared in this paper use the same crossover operator, which swaps subtrees at a common tree index and exchanges the other tree as a whole. To decide when and from whom to transfer, MPSLGP maintains directed task-pair utilities separately for each preference region, updating them from whether transferred offspring survive and beat a same-task, same-generation local baseline. Finally, parental node contributions determine which task a child inherits and which directed utility receives the feedback. Fig.~\ref{fig:overall-framework} denotes the overall framework and illustrates how these components interact during training. The top row shows within-task PSLGP learning across preferences, and the bottom row adds preference-region-aware transfer and offspring feedback. \key{Brood preselection reduces the $5N$ candidate pool to $N$ retained individuals: it keeps $E$ protected elites and selects $N-E$ offspring using run-specific task quotas, which divide the population as evenly as possible. Any remainder slots are rotated among tasks across seeds. The retained population is then re-evaluated, and surviving transferred offspring update the transfer utilities before the next breeding cycle.}
+MPSLGP evolves task-specific sequencing--routing tree pairs within a single shared population, where every individual receives both shop-state features and objective preferences. Within each task, learning builds directly on PSLGP~\cite{xu2026pslgp}: cross-preference fitness aggregation, a phenotype-based K-nearest-neighbor (KNN) surrogate~\cite{hildebrandt2015using}, and brood recombination with surrogate preselection. Each individual carries a task label that decides its simulation environment, surrogate pool and normalization reference to its own task, while balanced retention keeps task shares roughly equal across the population. During breeding, all three methods compared in this paper use the same crossover operator, which swaps subtrees at a common tree index and exchanges the other tree as a whole. To decide when and from whom to transfer, MPSLGP maintains directed task-pair utilities separately for each preference region, updating them from whether transferred offspring survive and beat a same-task, same-generation local baseline. Finally, parental node contributions determine which task a child inherits and which directed utility receives the feedback. Fig.~\ref{fig:overall-framework} denotes the overall framework and illustrates how these components interact during training. The top row shows within-task PSLGP learning across preferences, and the bottom row adds preference-region-aware transfer and offspring feedback. Brood preselection reduces the $5N$ candidate pool to $N$ retained individuals by keeping $E$ protected elites and selecting $N-E$ offspring under balanced per-task quotas; when $N$ is not evenly divisible by the number of tasks, the extra individual(s) are assigned to different tasks in turn across independent runs. The retained population is then re-evaluated, and surviving transferred offspring update the transfer utilities before the next breeding cycle.
 
 %and Algorithm~\ref{alg:mpslgp} outlines one transfer-and-feedback cycle.
 
@@ -177,7 +177,7 @@ where $r^{\mathrm{seq}}$ and $r^{\mathrm{route}}$ are the sequencing and routing
     r^{\mathrm{route}}(\mathbf{s},\boldsymbol{\lambda})\right),
     \label{eq:conditioned-heuristic}
 \end{equation}
-where $\mathbf{s}$ encodes the current shop state and $\boldsymbol{\lambda}$ is the bi-objective preference vector, entering both trees through the terminals $w_1$ and $w_2$ \key{(scaled by 100 from $\lambda_1$ and $\lambda_2$, following~\cite{xu2026pslgp})}. Changing $w_1$ and $w_2$ lets the same tree pair produce different scheduling decisions across the preference simplex, while $z$ fixes its evaluation task. Fig.~\ref{fig:individual-representation} shows this representation together with an example of preference-conditioned deployment. As observed, each individual pairs a task label $z=t$ with sequencing and routing trees driven by shop-state features $\mathbf{s}$ and preference weights $w_1,w_2$. Varying $\boldsymbol{\lambda}$ shifts decisions using the same trained tree pair (illustrative expressions and trade-offs).
+where $\mathbf{s}$ encodes the current shop state and $\boldsymbol{\lambda}=(w_1,w_2)$ is the bi-objective preference vector, entering both trees through the terminals $w_1$ and $w_2$ (scaled by 100 inside the GP trees, following~\cite{xu2026pslgp}). Scaling the preference terminals by 100 places them on a numerical scale comparable to shop-state attributes (such as processing times, waiting times, and workloads), preventing $[0,1]$ weights from being overshadowed in additive or $\min$/$\max$ expressions. Changing $w_1$ and $w_2$ lets the same tree pair produce different scheduling decisions across the preference simplex, while $z$ fixes its evaluation task. Fig.~\ref{fig:individual-representation} shows this representation together with an example of preference-conditioned deployment. As observed, each individual pairs a task label $z=t$ with sequencing and routing trees driven by shop-state features $\mathbf{s}$ and preference weights $w_1,w_2$. Varying $\boldsymbol{\lambda}$ shifts decisions using the same trained tree pair (illustrative expressions and trade-offs).
 
 \begin{figure}[t]
 \centering
@@ -188,28 +188,28 @@ where $\mathbf{s}$ encodes the current shop state and $\boldsymbol{\lambda}$ is 
 
 Let
 \begin{equation}
-    \key{\Lambda_{\mathrm{main}}}=\left(\boldsymbol{\lambda}_{\mathrm{main}}^0,
+    \Lambda_{\mathrm{main}}=\left(\boldsymbol{\lambda}_{\mathrm{main}}^0,
     \ldots,\boldsymbol{\lambda}_{\mathrm{main}}^{G-1}\right)
 \end{equation}
 be the sequence of main bi-objective preferences across $G$ generations. At generation $g$, the learner forms the ordered evaluation list
 \begin{equation}
     \mathcal{L}^{g}=\left(\boldsymbol{\lambda}_{\mathrm{main}}^g,
     \bar{\boldsymbol{\lambda}}_1,\ldots,
-    \bar{\boldsymbol{\lambda}}_{\key{L}-1}\right),
+    \bar{\boldsymbol{\lambda}}_{L-1}\right),
     \label{eq:preference-list}
 \end{equation}
 where the auxiliary preferences $\bar{\boldsymbol{\lambda}}_j$ lie on a uniform grid $\bar{\Lambda}$ over the bi-objective interval (and the main preference may coincide with one of those grid points). Each individual is simulated only once, at $\boldsymbol{\lambda}_{\mathrm{main}}^g$, while its objective vectors at the remaining auxiliary preferences are predicted by a phenotype-space KNN surrogate. Those vectors are then aggregated via hypervolume (HV)~\cite{bader2011hype}, inverted generational distance (IGD)~\cite{tian2016multi} or generational distance (GD)~\cite{riquelme2015performance}, alongside preference diversity. Multi-criteria selection combines the main-preference Pareto rank, the cross-preference indicator, scalar performance and diversity. As in PSLGP~\cite{xu2026pslgp}, brood recombination creates an enlarged candidate pool and surrogate preselection filters it down to the individuals sent to full evaluation. MPSLGP runs this entire evaluation and selection cycle separately for each task.
 
 For transfer feedback, however, we rely solely on the real evaluation under the main preference:
 \begin{equation}
-    \phi_t^g(x)=\key{\psi}\left(\widetilde{\mathbf{F}}_t^g(x),
+    \phi_t^g(x)=\psi\left(\widetilde{\mathbf{F}}_t^g(x),
     \boldsymbol{\lambda}_{\mathrm{main}}^g\right),
     \label{eq:scalar}
 \end{equation}
-where \key{$\psi(\cdot,\cdot)$ is the scalarization function,} $\widetilde{\mathbf{F}}_t^g(x)$ is the observed main-preference objective vector of $h_x$, normalized with task-$t$ references in generation $g$, and smaller values are better. Unlike the cross-preference indicator and mean scalar score used for evolutionary selection, $\phi_t^g(x)$ contains no surrogate predictions from auxiliary preferences.
+where $\psi(\cdot,\cdot)$ is the scalarization function, $\widetilde{\mathbf{F}}_t^g(x)$ is the observed main-preference objective vector of $h_x$, normalized with task-$t$ references in generation $g$, and smaller values are better. Unlike the cross-preference indicator and mean scalar score used for evolutionary selection, $\phi_t^g(x)$ contains no surrogate predictions from auxiliary preferences.
 
 \subsection{Task-Local Evaluation and Preselection}
-\key{Here, task-local means that each individual's simulation, surrogate neighbors, fitness comparisons, and objective normalization use only the task assigned to that individual. Evaluations and surrogate records from different tasks are not pooled. Multiple tasks share the population and can exchange tree substructures, but each individual is scored using its own task's shop environment and objectives.}
+Here, task-local means that each individual's simulation, surrogate neighbors, fitness comparisons, and objective normalization use only the task assigned to that individual. Multiple tasks share the population and can exchange tree substructures, but each individual is scored using its own task's shop environment and objectives.
 
 \subsubsection{Task Assignment and Accurate Evaluation}
 Initial task labels are assigned in round-robin order to balance task counts and are inherited by offspring during breeding. Each task maintains its own simulation setup (objectives, machine utilization and random seed) and rotates its training instance every generation, a standard practice in dynamic scheduling GP to avoid overfitting to a single instance~\cite{xu2023genetic}. In generation $g$, every individual in the retained population is evaluated through full evaluation on its assigned task at $\boldsymbol{\lambda}_{\mathrm{main}}^g$, and its objectives are normalized with task-specific references.
@@ -243,9 +243,9 @@ The transfer controller learns how helpful each donor task is for a given receiv
 \end{figure}
 
 \subsubsection{Preference Regions}
-\key{A donor that helps when flowtime gets more weight may not help when tardiness gets more weight. To account for this, MPSLGP divides the preference interval into $K$ equal regions. In generation $g$, the weight on the first objective determines the region $k$:}
+\key{A donor that helps when flowtime gets more weight may not help when tardiness gets more weight. To account for this, MPSLGP divides the preference interval into $K$ equal regions. In generation $g$, the first weight $w_{\mathrm{main},1}^{g}$ of $\boldsymbol{\lambda}_{\mathrm{main}}^{g}=(w_{\mathrm{main},1}^{g},w_{\mathrm{main},2}^{g})$ determines the region $k$:}
 \begin{equation}
-    k=\min\left(K-1,\left\lfloor K\lambda_{\mathrm{main},1}^{g}\right\rfloor\right).
+    k=\min\left(K-1,\left\lfloor K\key{w_{\mathrm{main},1}^{g}}\right\rfloor\right).
 \end{equation}
 Each ordered triple $(r,d,k)$ of receiving task $r$, donor task $d$ and region $k$ has its own utility $U_{r,d,k}$, so the two directions between a task pair evolve independently. Because children bred in generation $g$ will be evaluated in generation $g+1$, the gate queries the region of the upcoming main preference $\boldsymbol{\lambda}_{\mathrm{main}}^{g+1}$, and feedback is recorded under the child's inherited task.
 
@@ -263,17 +263,17 @@ Including the local-mating reference $U_0$ in the denominator allows the gate to
 %%%%%%%%%%%%%%%%%%%%Revised Here 2026.12.8%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsubsection{Crossover and Task Inheritance}
-Crossover provides a natural mechanism for cross-task knowledge transfer in GP. MPSLGP uses all-swap crossover \cite{zhang2018genetic}, which randomly selects one tree type (sequencing or routing) for subtree crossover and swaps the other complete tree between the two parents, subject to standard node-selection probabilities and maximum depth limits. Because swapping an entire tree can shift a child's structure heavily toward the second parent, MPSLGP tracks how many GP nodes each parent contributes across both trees. For a given child, let \key{$\nu_p$} denote the number of nodes retained from its primary parent (the base parent of the crossed tree) and \key{$\nu_d$} the number contributed by its secondary parent (both the inserted subtree and the swapped complete tree). \key{The secondary parent's node contribution is defined as the proportion of all nodes across the child's sequencing and routing trees coming from the secondary parent:}
+Crossover provides a natural mechanism for cross-task knowledge transfer in GP. MPSLGP uses all-swap crossover \cite{zhang2018genetic}, which randomly selects one tree type (sequencing or routing) for subtree crossover and swaps the other complete tree between the two parents, subject to standard node-selection probabilities and maximum depth limits. Because swapping an entire tree can shift a child's structure heavily toward the second parent, MPSLGP tracks how many GP nodes each parent contributes across both trees. For a given child, let $c_p$ denote the number of nodes retained from its primary parent (the base parent of the crossed tree) and $c_d$ the number contributed by its secondary parent (both the inserted subtree and the swapped complete tree). \key{The secondary parent's node contribution is defined as the proportion of all nodes across the child's sequencing and routing trees coming from the secondary parent:}
 \begin{equation}
-    q_d=\frac{\key{\nu_d}}{\key{\nu_p+\nu_d}}.
+    q_d=\frac{c_d}{c_p+c_d}.
 \end{equation}
 
 By default, a child inherits its primary parent's task. With contribution-aware task inheritance enabled, however, if $q_d\geq\theta$, the child inherits the secondary parent's task instead. Whichever task the child inherits becomes the receiving task $r$ for credit assignment, and the other parent's task becomes the donor $d$. Consequently, $r$ may differ from the task $r_0$ that originally queried the gate. This means the child's actual genetic composition determines both where it is evaluated and which transfer direction receives feedback.
 
-An offspring is recorded as a transfer event only when its two parents come from different tasks and both contribute at least one node (\key{$\nu_p>0$} and \key{$\nu_d>0$}). Each recorded transfer child is assigned a unique event identifier and paired with $(r,d,k)$ for the upcoming generation's preference region, so its outcome is counted exactly once during utility updates.
+An offspring is recorded as a transfer event only when its two parents come from different tasks and both contribute at least one node ($c_p>0$ and $c_d>0$). Each recorded transfer child is assigned a unique event identifier and paired with $(r,d,k)$ for the upcoming generation's preference region, so its outcome is counted exactly once during utility updates.
 
 \subsection{Offspring-Based Transfer Feedback}
-Once the new generation has been evaluated, MPSLGP updates the transfer utilities. For a given context $(r,d,k)$, let \key{$e_{\mathrm{tot}}$} be the total number of cross-task children produced during breeding, and let \key{$e_{\mathrm{sur}}$} be the number that survive into the next population with valid, uncleared fitness. The remaining \key{$e_{\mathrm{tot}}-e_{\mathrm{sur}}$} offspring are those discarded during brood preselection, cleared as duplicates, or found infeasible.
+Once the new generation has been evaluated, MPSLGP updates the transfer utilities. For a given context $(r,d,k)$, let $n$ be the total number of cross-task children produced during breeding, and let $s$ be the number that survive into the next population with valid, uncleared fitness. The remaining $n-s$ offspring are those discarded during brood preselection, cleared as duplicates, or found infeasible.
 
 For a receiving task $r$ in generation $g$, the local baseline $b_r^g$ is the best main-preference scalar score among valid individuals carrying no pending transfer tag. Descendants from earlier transfers can therefore set the local baseline in later generations once they become established members of task $r$. For each surviving transferred child $i$ with observed main-preference scalar score \key{$\phi_i = \phi_r^g(x_i)$}, its relative improvement is
 \begin{equation}
@@ -283,19 +283,19 @@ For a receiving task $r$ in generation $g$, the local baseline $b_r^g$ is the be
 \end{equation}
 where $\epsilon > 0$ is a small constant to prevent division by zero. Since \key{$\phi_i$} and $b_r^g$ are evaluated in the same generation on the same task, main preference, training instance, and normalization scale, the comparison is unaffected by generation-to-generation drift.
 
-Denoting by \key{$e_{\mathrm{non}}$} the number of surviving transferred offspring that fail to beat $b_r^g$, the batch feedback signal is
+Denoting by $n_{\mathrm{non}}$ the number of surviving transferred offspring that fail to beat $b_r^g$, the batch feedback signal is
 \begin{equation}
-	\key{Q_{r,d,k}} =
-	\frac{\key{\mu_I}\sum_{i=1}^{\key{e_{\mathrm{sur}}}}I_i + \key{\mu_S e_{\mathrm{sur}}} - \key{\mu_P(e_{\mathrm{tot}} - e_{\mathrm{sur}} + e_{\mathrm{non}})}}{\key{e_{\mathrm{tot}}}},
+	C_{r,d,k} =
+	\frac{w_I\sum_{i=1}^{s}I_i + w_S s - w_P(n - s + n_{\mathrm{non}})}{n},
 	\label{eq:contribution}
 \end{equation}
-where \key{$\mu_I$, $\mu_S$, and $\mu_P$} weight relative improvement, survival, and negative-transfer penalty, respectively. If no local baseline exists in that generation, the improvement sum and \key{$e_{\mathrm{non}}$} are dropped from \eqref{eq:contribution}, leaving only the survival reward and the penalty for the \key{$e_{\mathrm{tot}}-e_{\mathrm{sur}}$} lost offspring. Whenever \key{$e_{\mathrm{tot}} > 0$}, the corresponding utility is then updated with learning rate $\eta$:
+where $w_I$, $w_S$, and $w_P$ weight relative improvement, survival, and negative-transfer penalty, respectively. If no local baseline exists in that generation, the improvement sum and $n_{\mathrm{non}}$ are dropped from \eqref{eq:contribution}, leaving only the survival reward and the penalty for the $n-s$ lost offspring. Whenever $n > 0$, the corresponding utility is then updated with learning rate $\eta$:
 \begin{equation}
-	U_{r,d,k} \leftarrow (1 - \eta)U_{r,d,k} + \eta \key{Q_{r,d,k}}.
+	U_{r,d,k} \leftarrow (1 - \eta)U_{r,d,k} + \eta C_{r,d,k}.
 	\label{eq:update}
 \end{equation}
 
-Because \key{$e_{\mathrm{tot}}$} counts every generated cross-task child rather than only the \key{$e_{\mathrm{sur}}$} survivors, offspring lost to brood preselection, duplicate clearing, or infeasibility still lower the donor's score through both the penalty term and the denominator in \eqref{eq:contribution}. This prevents survivorship bias without extra evaluation cost: filtered brood candidates are never evaluated, while \key{$\phi_i$} and $b_r^g$ reuse the evaluations already run for the retained population.
+Because $n$ counts every generated cross-task child rather than only the $s$ survivors, offspring lost to brood preselection, duplicate clearing, or infeasibility still lower the donor's score through both the penalty term and the denominator in \eqref{eq:contribution}. This prevents survivorship bias without extra evaluation cost: filtered brood candidates are never evaluated, while \key{$\phi_i$} and $b_r^g$ reuse the evaluations already run for the retained population.
 
 
 \subsection{Transfer-Control Procedure}
@@ -315,7 +315,7 @@ Algorithm~\ref{alg:mpslgp} summarizes one transfer-and-feedback cycle. All utili
     \STATE Record each actual cross-task child's ID and $(r,d,k)$
 \ENDFOR
 \STATE Reserve task-wise elites; preselect the remaining offspring and re-evaluate the complete retained population\;
-\FOR{each recorded group $(r,d,k)$ with \key{$e_{\mathrm{tot}}>0$}}
+\FOR{each recorded group $(r,d,k)$ with $n>0$}
     \STATE Compare survivors with the matched local baseline\;
     \STATE Update $U_{r,d,k}$ using offspring feedback \eqref{eq:improvement}--\eqref{eq:update}\;
 \ENDFOR
@@ -453,7 +453,7 @@ Test simulation replications & 30 per target scenario \\
 \end{tabular}
 \end{table*}
 
-To divide the group population of 1,000 across a $T$-task group, task $t$ under seed \key{$\sigma$} is allocated $\lfloor 1000/T \rfloor$ individuals plus one extra slot whenever \key{$(t-\sigma)\bmod T < 1000\bmod T$}, rotating any remainder slots evenly across tasks. The same rule splits the group elite budget $E=10$ into 5/5 for two-task groups and rotating 4/3/3 allocations for three-task groups. MPSLGP selects elites separately within each task, and each independent PSLGP or NSGPII run uses the matching per-task elite count so that single-task baselines are not given ten elites per task while MPSLGP shares ten across all tasks.
+To divide the group population of 1,000 across a $T$-task group, task $t$ under seed \key{$\sigma$} is allocated $\lfloor 1000/T \rfloor$ individuals plus one extra slot whenever \key{$(t-\sigma)\bmod T < 1000\bmod T$}, \key{so that tasks take turns receiving any extra individual across runs}. The same rule splits the group elite budget $E=10$ into 5/5 for two-task groups and rotating 4/3/3 allocations for three-task groups. MPSLGP selects elites separately within each task, and each independent PSLGP or NSGPII run uses the matching per-task elite count so that single-task baselines are not given ten elites per task while MPSLGP shares ten across all tasks.
 
 PSLGP and MPSLGP share the same manual-rule denominators for scalar normalization: SPT for $F_{\max}$, WSPT for $WF_{\max}$, ATC for $T_{\max}$, and WATC for $WT_{\max}$, each paired with WIQ routing. Training uses the 101-entry preference list in Table~\ref{tab:common-parameters}, whereas at test time each preference-conditioned heuristic is evaluated across $\boldsymbol{\lambda}_i=(i/199,1-i/199)$ for $i=0,\ldots,199$. Table~\ref{tab:transfer-parameters} lists MPSLGP's adaptive-transfer hyperparameters; under donor-count scaling, the effective transfer budget $B$ is 0.8 in two-task groups and 0.4 in three-task groups.
 
@@ -476,7 +476,7 @@ Minimum donor probability & 0 \\
 Learning rate $\eta$ & 0.1 \\
 Softmax temperature $\tau$ & 1.0 \\
 No-transfer reference $U_0$ & 0.10 \\
-Feedback weights \key{$(\mu_I,\mu_S,\mu_P)$} & $(1.0,0.1,0.10)$ \\
+Feedback weights $(w_I,w_S,w_P)$ & $(1.0,0.1,0.10)$ \\
 %Contribution-aware inheritance & Enabled \\
 Inheritance threshold $\theta$ & 0.65 \\
 \bottomrule
@@ -603,33 +603,33 @@ Next, we examine how the preference terminals $w_1$ and $w_2$ (scaled by 100 as 
 In S1, the additive $+w_2$ inside $\mathrm{U1}$ and $-w_2$ inside $-\mathrm{A}$ cancel out exactly, reducing the sequencing tree to
 \begin{equation}
 \begin{aligned}
-\key{r_1^{\mathrm{seq}}} &= C_1 + \max[\min(\mathrm{W},w_2),\mathrm{MWT}] + 2\min(\mathrm{PT},w_1) \\
+\key{r_1^{\mathrm{seq}}} &= \key{V_1} + \max[\min(\mathrm{W},w_2),\mathrm{MWT}] + 2\min(\mathrm{PT},w_1) \\
     &\quad - \max(\mathrm{B},w_1) + \max(w_2,\mathrm{W}) - \max(\mathrm{NOR},w_2)\,\mathrm{W},
 \end{aligned}
 \label{eq:case-tree-s1}
 \end{equation}
-where $C_1$ collects all preference-free state terms and $\mathrm{B}=(w_2+\mathrm{WIQ})\,\mathrm{W}$. Every remaining preference term couples $w_1$ or $w_2$ to job-specific features: $\min(\mathrm{PT},w_1)$ caps the processing-time contribution at $w_1$, while $-\max(\mathrm{B},w_1)$ and $-\max(\mathrm{NOR},w_2)\,\mathrm{W}$ adjust how strongly job weight $\mathrm{W}$ affects priority as $w_2$ varies. The S1 routing tree also embeds $w_1$ and $w_2$ nonlinearly within division terms.
+where \key{$V_1$} collects all preference-free state terms and $\mathrm{B}=(w_2+\mathrm{WIQ})\,\mathrm{W}$. Every remaining preference term couples $w_1$ or $w_2$ to job-specific features: $\min(\mathrm{PT},w_1)$ caps the processing-time contribution at $w_1$, while $-\max(\mathrm{B},w_1)$ and $-\max(\mathrm{NOR},w_2)\,\mathrm{W}$ adjust how strongly job weight $\mathrm{W}$ affects priority as $w_2$ varies. The S1 routing tree also embeds $w_1$ and $w_2$ nonlinearly within division terms.
 
 In S3, the routing tree is completely preference-free, so all preference adaptation originates from the sequencing tree:
 \begin{equation}
 \begin{aligned}
-\key{r_3^{\mathrm{seq}}} &= (w_1 - w_2) + C_3 + \min(\mathrm{PT},w_1) - 2\mathrm{B} \\
+\key{r_3^{\mathrm{seq}}} &= (w_1 - w_2) + \key{V_3} + \min(\mathrm{PT},w_1) - 2\mathrm{B} \\
     &\quad - w_2\,\mathrm{NOR} - \mathrm{U3} + \min\bigl\{\max(\mathrm{NIQ},w_2,\mathrm{rDD}), \\
     &\qquad\qquad \mathrm{PT}-w_1-\max(\mathrm{WR},\mathrm{NPT})\bigr\},
 \end{aligned}
 \label{eq:case-tree-s3}
 \end{equation}
-where $C_3$ is preference-free, $\mathrm{B}=(w_2+\mathrm{WIQ})\,\mathrm{W}$, and $\mathrm{U3}=\max[D(\mathrm{MWT},\mathrm{PT}),w_1]\,\mathrm{NOR}$ (with protected division $D$ returning $1$ when the denominator is zero). Although the leading $(w_1 - w_2)$ is a uniform offset that cancels across candidate jobs, the remaining terms directly re-rank candidates: $-2\mathrm{B}$ and $-w_2\,\mathrm{NOR}$ scale job weight $\mathrm{W}$ and remaining operations $\mathrm{NOR}$ with $w_2$, while $\min(\mathrm{PT},w_1)$, $-\mathrm{U3}$, and the nested $\min\{\cdot\}$ term couple $w_1$ and $w_2$ nonlinearly with processing time, queue length, and due-date features.
+where \key{$V_3$} is preference-free, $\mathrm{B}=(w_2+\mathrm{WIQ})\,\mathrm{W}$, and $\mathrm{U3}=\max[D(\mathrm{MWT},\mathrm{PT}),w_1]\,\mathrm{NOR}$ (with protected division $D$ returning $1$ when the denominator is zero). Although the leading $(w_1 - w_2)$ is a uniform offset that cancels across candidate jobs, the remaining terms directly re-rank candidates: $-2\mathrm{B}$ and $-w_2\,\mathrm{NOR}$ scale job weight $\mathrm{W}$ and remaining operations $\mathrm{NOR}$ with $w_2$, while $\min(\mathrm{PT},w_1)$, $-\mathrm{U3}$, and the nested $\min\{\cdot\}$ term couple $w_1$ and $w_2$ nonlinearly with processing time, queue length, and due-date features.
 
 In S5, the routing tree is again preference-free, and the sequencing tree simplifies to
 \begin{equation}
 \begin{aligned}
-\key{r_5^{\mathrm{seq}}} &= (w_1 + w_2) + C_5 + w_2\,\mathrm{NOR} - \mathrm{U5} - \mathrm{B} \\
+\key{r_5^{\mathrm{seq}}} &= (w_1 + w_2) + \key{V_5} + w_2\,\mathrm{NOR} - \mathrm{U5} - \mathrm{B} \\
     &\quad - \max\bigl[D(\mathrm{TR},\mathrm{W}),w_1,w_2,\mathrm{NPT}\bigr]\,\mathrm{NOR},
 \end{aligned}
 \label{eq:case-tree-s5}
 \end{equation}
-where $C_5$ is preference-free and $\mathrm{U5}=\mathrm{MWT}-\min[\mathrm{PT},\max(w_1,w_2)]$. Here too, the constant shift $(w_1 + w_2)$ cancels across candidates, whereas $w_2\,\mathrm{NOR}$, $-\mathrm{U5}$, $-\mathrm{B}$, and the trailing $\max[\cdot]\,\mathrm{NOR}$ term alter job rankings as preferences vary. Moreover, because $\max(w_1,w_2)$ is symmetric around $w_1=w_2$, its two occurrences in \key{$r_5^{\mathrm{seq}}$} introduce a structural transition at the midpoint of the preference sweep. The test evaluations confirm this algebraic analysis: across all 200 preferences, all three R4 heuristics produce 200 distinct objective pairs and generate 8, 10, and 8 nondominated trade-off points on S1, S3, and S5, respectively, with S3 and S5 achieving their entire trade-off fronts solely through their sequencing trees. Overall, this analysis shows how shared preference-coupled modules such as $\mathrm{B}=(w_2+\mathrm{WIQ})\,\mathrm{W}$ combine with task-specific nonlinear terms to make every evolved sequencing rule genuinely responsive to preference inputs.
+where \key{$V_5$} is preference-free and $\mathrm{U5}=\mathrm{MWT}-\min[\mathrm{PT},\max(w_1,w_2)]$. Here too, the constant shift $(w_1 + w_2)$ cancels across candidates, whereas $w_2\,\mathrm{NOR}$, $-\mathrm{U5}$, $-\mathrm{B}$, and the trailing $\max[\cdot]\,\mathrm{NOR}$ term alter job rankings as preferences vary. Moreover, because $\max(w_1,w_2)$ is symmetric around $w_1=w_2$, its two occurrences in \key{$r_5^{\mathrm{seq}}$} introduce a structural transition at the midpoint of the preference sweep. The test evaluations confirm this algebraic analysis: across all 200 preferences, all three R4 heuristics produce 200 distinct objective pairs and generate 8, 10, and 8 nondominated trade-off points on S1, S3, and S5, respectively, with S3 and S5 achieving their entire trade-off fronts solely through their sequencing trees. Overall, this analysis shows how shared preference-coupled modules such as $\mathrm{B}=(w_2+\mathrm{WIQ})\,\mathrm{W}$ combine with task-specific nonlinear terms to make every evolved sequencing rule genuinely responsive to preference inputs.
 
 \subsection{Preference Response Analysis}
 \label{sec:preference-response}
@@ -649,25 +649,25 @@ Consistent with the analysis above, all three R4 heuristics generate 200 distinc
 \label{sec:pareto-attainment}
 To see how task grouping shapes the actual trade-off fronts and how consistently they hold across seeds, we compare the 30-run front collections of R4 and H3 on their two shared scenarios, S1 and S5. Summary metrics like HV, IGD and GD cannot show \emph{where} along the trade-off curve two groups differ, and looking at only one representative seed hides run-to-run spread.
 
-For a fixed scenario, let \key{$A_{\Gamma,u}$} be the nondominated objective set achieved by group \key{$\Gamma\in\{\mathrm{R4},\mathrm{H3}\}$} in run \key{$u\in\{1,\ldots,N_{\mathrm{run}}\}$ ($N_{\mathrm{run}}=30$)}, produced by evaluating one fixed heuristic over 200 preferences. We summarize each 30-run collection \key{$\mathcal{A}_\Gamma=\{A_{\Gamma,1},\ldots,A_{\Gamma,N_{\mathrm{run}}}\}$} via its empirical attainment function:
+For a fixed scenario, let \key{$A_{\Gamma,u}$} be the nondominated objective set achieved by group \key{$\Gamma\in\{\mathrm{R4},\mathrm{H3}\}$} in run \key{$u\in\{1,\ldots,R\}$ ($R=30$)}, produced by evaluating one fixed heuristic over 200 preferences. We summarize each 30-run collection \key{$\mathcal{A}_\Gamma=\{A_{\Gamma,1},\ldots,A_{\Gamma,R}\}$} via its empirical attainment function:
 \begin{equation}
-\key{\widehat{\mathrm{EAF}}_\Gamma(\mathbf{y})}
+\key{\widehat{\Psi}_\Gamma(\mathbf{y})}
 =
-\frac{1}{\key{N_{\mathrm{run}}}}\sum_{\key{u=1}}^{\key{N_{\mathrm{run}}}}
+\frac{1}{\key{R}}\sum_{\key{u=1}}^{\key{R}}
 \mathbb{I}\!\left[
 \exists\,\mathbf{a}\in \key{A_{\Gamma,u}}:
 a_1\leq \key{y_1},\ a_2\leq \key{y_2}
 \right],
 \label{eq:empirical-attainment}
 \end{equation}
-where \key{$\mathbf{y}=(y_1,y_2)$} is a target point and $\mathbb{I}[\cdot]$ is the indicator function. Thus \key{$\widehat{\mathrm{EAF}}_\Gamma(\mathbf{y})$} gives the fraction of runs that reach or beat both thresholds in \key{$\mathbf{y}$}, preserving per-run reliability rather than showing only the best points pooled across runs.
+where \key{$\mathbf{y}=(y_1,y_2)$} is a target point and $\mathbb{I}[\cdot]$ is the indicator function. Thus \key{$\widehat{\Psi}_\Gamma(\mathbf{y})$} gives the fraction of runs that reach or beat both thresholds in \key{$\mathbf{y}$}, preserving per-run reliability rather than showing only the best points pooled across runs.
 
 At a given first-objective threshold \key{$y_1$}, the $\beta$-level attainment boundary is
 \begin{equation}
 \key{\hat{y}_{\Gamma,\beta}(y_1)}
 =
 \inf\left\{\key{y_2}:
-\key{\widehat{\mathrm{EAF}}_\Gamma}\bigl((\key{y_1,y_2})\bigr)\geq\beta
+\key{\widehat{\Psi}_\Gamma}\bigl((\key{y_1,y_2})\bigr)\geq\beta
 \right\}.
 \label{eq:attainment-boundary}
 \end{equation}
