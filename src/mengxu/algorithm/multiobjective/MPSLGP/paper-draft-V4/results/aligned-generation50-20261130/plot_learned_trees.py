@@ -146,8 +146,8 @@ def plot_trees(report, output=ROOT):
                 annotations.append((entry["Scenario"], path, badge))
             plotted.append({"Scenario": entry["Scenario"], "Path": path, "Token": node.token,
                             "X": horizontal, "Y": vertical, "Module": module, "Preference": preference})
-        utilisation = {1: ".70", 3: ".80", 5: ".90"}[entry["Scenario"]]
-        axis.text(0, 1.02, f"({panel}) Scenario {entry['Scenario']}" + r"  $\rho=" + utilisation + "$",
+        utilization = {1: "0.70", 3: "0.80", 5: "0.90"}[entry["Scenario"]]
+        axis.text(0, 1.02, f"({panel}) Scenario {entry['Scenario']} (utilization level {utilization})",
                   transform=axis.transAxes, fontsize=14, fontweight="bold", ha="left", va="bottom", color=INK)
         axis.text(1, 1.025, f"{entry['Nodes']} nodes", transform=axis.transAxes, fontsize=11,
                   ha="right", va="bottom", color=INK)

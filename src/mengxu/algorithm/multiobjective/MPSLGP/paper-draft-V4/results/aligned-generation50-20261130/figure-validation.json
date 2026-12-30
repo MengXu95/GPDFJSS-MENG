@@ -42,6 +42,6 @@
   "TextAndEdgesColour": "#000000",
   "Layout": "bigtree Reingold-Tilford/Walker,ordered children,centred parents,equal-level alignment",
   "Renderer": "Python matplotlib:circle operators,rounded terminal boxes,orthogonal edges",
-  "PDFSHA256": "497e553adc08df813941f9778799684e0786af80051cda20599ec54aa51ef837",
-  "PNGSHA256": "c05422866bdf121d54d6e7656e30e9ec12066c93b4591a737cc307d9e9c4f96a"
+  "PDFSHA256": "6e575277d68cc6edf9acaf619d7ced9d3700edb73d9e1c9ffe07a3989ac7da2f",
+  "PNGSHA256": "ace1118a52d06b4e094463f66a0cd46fce8c975c25936d3728dcb1186e3b5e8f"
 }
