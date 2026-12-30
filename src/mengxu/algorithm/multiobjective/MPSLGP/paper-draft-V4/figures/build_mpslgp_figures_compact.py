@@ -303,7 +303,7 @@ def draw_framework(deck):
 
     # Card 3: concise text only
     label(slide, "Evaluation body", x3 + 0.20, 2.16, w3 - 0.40, 2.16,
-          f"Simulate at main {LAMBDA}\n\nTask-local normalisation", INK)
+          f"Simulate at main {LAMBDA}\n\nTask-local normalization", INK)
 
     # Card 4: concise text only
     label(slide, "Quality body", x4 + 0.20, 2.16, w4 - 0.40, 2.16,
