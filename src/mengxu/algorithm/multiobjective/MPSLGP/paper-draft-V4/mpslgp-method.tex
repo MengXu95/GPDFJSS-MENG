@@ -160,7 +160,7 @@ MPSLGP evolves task-specific sequencing--routing tree pairs within a single shar
 
 \begin{figure}[t]
 \centering
-\includegraphics[page=1,width=\columnwidth]{figures/MPSLGP_Editable_Figures_Compact.pdf}
+\includegraphics[page=1,width=\columnwidth]{figures/MPSLGP_Editable_Figures_SingleCol.pdf}
 \caption{The overall framework of MPSLGP.}
 \label{fig:overall-framework}
 \end{figure}
@@ -181,7 +181,7 @@ where $\mathbf{s}$ encodes the current shop state and $\boldsymbol{\lambda}=(w_1
 
 \begin{figure}[t]
 \centering
-\includegraphics[page=2,width=\columnwidth]{figures/MPSLGP_Editable_Figures_Compact.pdf}
+\includegraphics[page=2,width=\columnwidth]{figures/MPSLGP_Editable_Figures_SingleCol.pdf}
 \caption{The preference-conditioned individual representation and deployment.}
 \label{fig:individual-representation}
 \end{figure}
@@ -233,12 +233,12 @@ During brood preselection, the $5N$ candidate pool consists of $E$ protected eli
 Ideal points, nadir points, objective ranges and normalization denominators are all tracked per task. Likewise, Pareto ranks and the reference fronts needed for HV, IGD and GD are computed within each task's own objective space.
 
 \subsection{Adaptive Knowledge Transfer}
-The transfer controller learns how helpful each donor task is for a given receiving task and preference region. Fig.~\ref{fig:regional-transfer} illustrates the full mechanism: locating the preference region for offspring evaluation, adjusting cross-task mating probabilities in the shared GP space, applying all-swap crossover with task inheritance, and updating utilities from evaluated offspring. In Fig.~\ref{fig:regional-transfer}(a), the region $k$ is the one containing the next generation's main preference. For that region, the controller compares the directed utility $U_{r,d,k}$ (written as $U(r,d,k)$ in Figs.~\ref{fig:overall-framework} and~\ref{fig:regional-transfer}) with the local-mating reference $U_0$. Fig.~\ref{fig:regional-transfer}(b)--(c) contrast two regions within the same explored task spaces $S_1$ and $S_2$ (with overlap $S_1\cap S_2$): a higher utility in region~3 ($U_{1,2,3}>U_0$) shifts more probability toward cross-task mating, whereas a lower utility in region~1 ($U_{1,2,1}<U_0$) favors local mating. In both cases, the softmax gate adjusts mating probabilities rather than making a deterministic switch. Finally, Fig.~\ref{fig:regional-transfer}(d) shows the update step: after all-swap crossover, task inheritance and local evaluation, surviving offspring update $U_{r,d,k}$ against a matched local baseline.
+The transfer controller learns how helpful each donor task is for a given receiving task and preference region. Fig.~\ref{fig:regional-transfer} illustrates the full mechanism: locating the preference region for offspring evaluation, adjusting cross-task mating probabilities in the shared GP space, applying all-swap crossover with task inheritance, and updating utilities from evaluated offspring. In Fig.~\ref{fig:regional-transfer}(a), the region $k$ is the one containing the next generation's main preference. For that region, the controller compares the directed utility $U_{r,d,k}$ with the local-mating reference $U_0$. Fig.~\ref{fig:regional-transfer}(b)--(c) contrast two regions within the same explored task spaces $S_1$ and $S_2$ (with overlap $S_1\cap S_2$): a higher utility in region~3 ($U_{1,2,3}>U_0$) shifts more probability toward cross-task mating, whereas a lower utility in region~1 ($U_{1,2,1}<U_0$) favors local mating. In both cases, the softmax gate adjusts mating probabilities rather than making a deterministic switch. Finally, Fig.~\ref{fig:regional-transfer}(d) shows the update step: after all-swap crossover, task inheritance and local evaluation, surviving offspring update $U_{r,d,k}$ against a matched local baseline.
 
 \begin{figure}[t]
 \centering
-\includegraphics[page=3,width=\columnwidth]{figures/MPSLGP_Editable_Figures_Compact.pdf}
-\caption{The preference-region-aware transfer in the shared GP heuristic space $\mathcal{X}$.}
+\includegraphics[page=3,width=\columnwidth]{figures/MPSLGP_Editable_Figures_SingleCol.pdf}
+\caption{The preference-region-aware transfer in the shared GP heuristic space.}
 \label{fig:regional-transfer}
 \end{figure}
 
