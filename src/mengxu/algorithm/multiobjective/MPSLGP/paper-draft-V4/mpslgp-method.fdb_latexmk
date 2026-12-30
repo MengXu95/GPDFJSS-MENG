@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex mpslgp-method"] 1798610212.00142 "mpslgp-method.aux" "mpslgp-method.bbl" "mpslgp-method" 1798610214.78145 0
+["bibtex mpslgp-method"] 1798614876.27722 "mpslgp-method.aux" "mpslgp-method.bbl" "mpslgp-method" 1798614878.80554 0
   "./reference.bib" 1798606223 18021 d044fad8ae765766888fa4f3416a89e9 ""
   "c:/texlive/2026/texmf-dist/bibtex/bst/ieeetran/IEEEtran.bst" 1778550072 57748 7c8250ecf02814ce6ddc0cdbb63df1dd ""
-  "mpslgp-method.aux" 1798610213 18045 c6eccdeacd39db95cb0f88e12c2113cc "pdflatex"
+  "mpslgp-method.aux" 1798614877 17548 75077eca3f29cf2b5457c12730eff392 "pdflatex"
   (generated)
   "mpslgp-method.bbl"
   "mpslgp-method.blg"
   (rewritten before read)
-["pdflatex"] 1798610212.42544 "mpslgp-method.tex" "mpslgp-method.pdf" "mpslgp-method" 1798610214.78219 0
+["pdflatex"] 1798614876.6848 "mpslgp-method.tex" "mpslgp-method.pdf" "mpslgp-method" 1798614878.80614 0
   "IEEEtai.cls" 1798529750 202461 7683c0112a19d3bb35156a9a1753fcd4 ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc" 1778548983 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "c:/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1778549614 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -146,17 +146,16 @@
   "c:/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1778553374 5619402 ad1310ccf7f36101ef3e8f014a173c46 ""
   "c:/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1778553439 3648453 db3f98ad1868042003bc542959491ea7 ""
   "c:/texlive/2026/texmf.cnf" 1778553357 713 e69b156964470283e0530f5060668171 ""
-  "figures/MPSLGP_Editable_Figures_SingleCol.pdf" 1798610209 198244 f738a101a986ef741d426beee3c052aa ""
-  "mpslgp-method.aux" 1798610213 18045 c6eccdeacd39db95cb0f88e12c2113cc "pdflatex"
-  "mpslgp-method.bbl" 1798610212 13614 a95c81871da955d3a1090423f1179ae2 "bibtex mpslgp-method"
-  "mpslgp-method.out" 1798610213 6852 50975d8fdacf976fda6f2738f3557994 "pdflatex"
-  "mpslgp-method.tex" 1798609944 81857 45119cadfab16a6bdc09081273c036f8 ""
+  "figures/MPSLGP_Editable_Figures_SingleCol.pdf" 1798614012 245505 6ef6e80e22b4d3aa135709a0c9620e75 ""
+  "mpslgp-method.aux" 1798614877 17548 75077eca3f29cf2b5457c12730eff392 "pdflatex"
+  "mpslgp-method.bbl" 1798614876 13614 a95c81871da955d3a1090423f1179ae2 "bibtex mpslgp-method"
+  "mpslgp-method.out" 1798614877 6852 50975d8fdacf976fda6f2738f3557994 "pdflatex"
+  "mpslgp-method.tex" 1798614867 81465 d12492723cbef9d9144e711ee7ba0792 ""
   "results/aligned-generation50-20261130/ablation-full-no-transfer/table-rows.tex" 1796346123 2826 bc61c2997050de03b672cc5ca4225794 ""
-  "results/aligned-generation50-20261130/latest-preference-response.pdf" 1798596009 58857 d9390c0c3293724d8fecd4a312934ca0 ""
+  "results/aligned-generation50-20261130/latest-preference-response.pdf" 1798614548 58760 f4e928314530bd6077df4f4ababb47bb ""
   "results/aligned-generation50-20261130/learned-sequencing-trees.pdf" 1798609301 93348 9ec6c55dbfaa289df73221a7e25cd3b6 ""
   "results/aligned-generation50-20261130/mpslgp-empirical-attainment.pdf" 1798608469 70047 45c506933092399b8c267c84f3d96102 ""
   "results/aligned-generation50-20261130/table-rows.tex" 1797216132 4229 793a8a1829952e654b2dde05c0c44d55 ""
-  "results/aligned-generation50-20261130/table-vi-quality.pdf" 1797216139 48688 328c6b75d7377a429ff780dc32592ceb ""
   (generated)
   "mpslgp-method.aux"
   "mpslgp-method.log"

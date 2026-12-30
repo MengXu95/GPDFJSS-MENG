@@ -519,15 +519,8 @@ Following PSLGP~\cite{xu2026pslgp}, both distance indicators use arithmetic mean
 	}
 \end{table*}
 
-\begin{figure*}[t]
-	\centering
-	\includegraphics[width=\textwidth]{results/aligned-generation50-20261130/table-vi-quality.pdf}
-	\caption{Test performance corresponding to Table~\ref{tab:latest-main-quality}. Points and horizontal bars show means and standard deviations over 30 runs.}
-	\label{fig:latest-main-quality}
-\end{figure*}
-
 \subsection{Test Performance}
-Table~\ref{tab:latest-main-quality} and Fig.~\ref{fig:latest-main-quality} report the test performance (mean and standard deviation over 30 runs) of the trained heuristics across all 18 group--scenario cases. For each scenario, the normalization bounds and empirical reference front are constructed from all valid outcomes produced by the three methods. MPSLGP is compared against each baseline using the paired Wilcoxon test at $\alpha=0.05$, with results reported as better ($\uparrow$)/worse ($\downarrow$)/no significant difference ($=$).
+Table~\ref{tab:latest-main-quality} reports the test performance (mean and standard deviation over 30 runs) of the trained heuristics across all 18 group--scenario cases. For each scenario, the normalization bounds and empirical reference front are constructed from all valid outcomes produced by the three methods. MPSLGP is compared against each baseline using the paired Wilcoxon test at $\alpha=0.05$, with results reported as better ($\uparrow$)/worse ($\downarrow$)/no significant difference ($=$).
 
 MPSLGP clearly outperforms NSGPII across all three indicators. It achieves a higher mean HV in 15 of the 18 cases and lower mean IGD and GD in all 18. In the paired Wilcoxon tests, MPSLGP obtains 12/0/6 on HV and 18/0/0 on both IGD and GD, with no statistically significant losses. On R1/S1, for example, MPSLGP reduces IGD from 0.050 (0.012) to 0.031 (0.014) and GD from 0.069 (0.035) to 0.036 (0.013). The only three cases where MPSLGP trails NSGPII in mean HV all occur in scenario~5 (R4, H2, and H3), and none of these differences is statistically significant. On R4/S5, for instance, MPSLGP has a marginally lower HV of 0.916 (0.024) than NSGPII at 0.918 (0.027), while still achieving better IGD and GD. This occurs because HV measures dominated volume, whereas IGD and GD measure distance to the reference front.
 
